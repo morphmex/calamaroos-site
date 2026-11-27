@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="logo.png">
     <title>Guida NVIDIA | CalamaroOS</title>
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -10,13 +11,13 @@
             font-family: 'Segoe UI', Tahoma, Geneva, sans-serif;
             color: #fff; min-height: 100vh;
             background:
-                linear-gradient(160deg, rgba(0,0,0,0.78) 0%, rgba(5,10,25,0.92) 100%),
-                url('logo.png') no-repeat center center fixed;
+                linear-gradient(160deg, rgba(1,8,14,0.80) 0%, rgba(1,10,16,0.90) 100%),
+                url('wallpaper-dark.jpg') no-repeat center center fixed;
             background-size: cover; overflow-x: hidden; line-height: 1.6;
         }
         body::before {
             content: ''; position: fixed; inset: 0;
-            background-image: radial-gradient(rgba(0,170,255,0.04) 1px, transparent 1px);
+            background-image: radial-gradient(rgba(30,200,192,0.04) 1px, transparent 1px);
             background-size: 32px 32px; pointer-events: none; z-index: 0;
         }
         nav, main, footer { position: relative; z-index: 1; }
@@ -26,17 +27,17 @@
             position: fixed; top: 0; left: 0; right: 0;
             display: flex; align-items: center; justify-content: space-between;
             padding: 14px 32px; background: rgba(0,0,0,0.55);
-            backdrop-filter: blur(18px); border-bottom: 1px solid rgba(0,170,255,0.12); z-index: 1000;
+            backdrop-filter: blur(18px); border-bottom: 1px solid rgba(30,200,192,0.12); z-index: 1000;
         }
-        .nav-brand { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.04em; color: #fff; text-decoration: none; text-shadow: 0 0 20px rgba(0,170,255,0.5); }
-        .nav-brand span { color: #00aaff; }
+        .nav-brand { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.04em; color: #fff; text-decoration: none; text-shadow: 0 0 20px rgba(30,200,192,0.5); }
+        .nav-brand span { color: #1ec8c0; }
         .nav-right { display: flex; align-items: center; gap: 12px; }
         .nav-link {
-            background: rgba(0,170,255,0.12); border: 1px solid rgba(0,170,255,0.4);
-            color: #7fd4ff; padding: 7px 16px; border-radius: 20px; text-decoration: none;
+            background: rgba(30,200,192,0.12); border: 1px solid rgba(30,200,192,0.4);
+            color: #8ef0e4; padding: 7px 16px; border-radius: 20px; text-decoration: none;
             font-weight: 700; font-size: 0.82rem; letter-spacing: 0.04em; transition: 0.25s;
         }
-        .nav-link:hover { background: #00aaff; color: #fff; transform: translateY(-1px); }
+        .nav-link:hover { background: #1ec8c0; color: #fff; transform: translateY(-1px); }
         #langSwitcher {
             background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.3);
             color: #fff; padding: 7px 16px; border-radius: 20px; cursor: pointer;
@@ -75,11 +76,11 @@
 
         .steps { display: flex; flex-direction: column; gap: 24px; }
         .step {
-            background: rgba(10,20,40,0.72); border: 1px solid rgba(0,170,255,0.18);
+            background: rgba(10,20,40,0.72); border: 1px solid rgba(30,200,192,0.18);
             border-radius: 16px; padding: 26px 28px; backdrop-filter: blur(14px);
             transition: border-color 0.25s, box-shadow 0.25s;
         }
-        .step:hover { border-color: rgba(0,170,255,0.4); box-shadow: 0 8px 32px rgba(0,170,255,0.15); }
+        .step:hover { border-color: rgba(30,200,192,0.4); box-shadow: 0 8px 32px rgba(30,200,192,0.15); }
         .step-header { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
         .step-number {
             width: 38px; height: 38px; border-radius: 10px;
@@ -94,14 +95,14 @@
         .step-desc strong { color: #fff; }
 
         .code-block {
-            background: rgba(0,0,0,0.5); border: 1px solid rgba(0,170,255,0.2);
+            background: rgba(0,0,0,0.5); border: 1px solid rgba(30,200,192,0.2);
             border-left: 3px solid #76b900; border-radius: 8px; padding: 14px 18px;
             font-family: 'Consolas', 'Courier New', monospace; font-size: 0.88rem;
             color: #e0e8f0; overflow-x: auto; line-height: 1.65; white-space: pre; margin: 12px 0;
         }
         .code-block .cmd-prompt { color: #76b900; user-select: none; }
         .code-block .cmd-comment { color: #778899; font-style: italic; }
-        .code-block .cmd-key { color: #7fd4ff; }
+        .code-block .cmd-key { color: #8ef0e4; }
         .code-block .cmd-string { color: #ffd080; }
 
         .warning-box {
@@ -120,7 +121,7 @@
 
         footer {
             text-align: center; margin-top: 60px; padding: 30px 20px;
-            border-top: 1px solid rgba(0,170,255,0.1);
+            border-top: 1px solid rgba(30,200,192,0.1);
         }
         footer p { font-size: 0.85rem; color: #556677; line-height: 1.7; }
         footer a { color: #4488bb; text-decoration: none; border-bottom: 1px solid rgba(68,136,187,0.3); transition: 0.2s; }
@@ -245,11 +246,11 @@
                     <span class="lang-en">Update your world profile to install the correct NVIDIA drivers.</span>
                 </p>
                 <div class="code-block"><span class="cmd-prompt"># </span>emerge -DNuag @world</div>
-                <div class="warning-box" style="background:rgba(5,20,35,0.85);border-color:rgba(0,170,255,0.4);">
-                    <span class="warn-icon" style="background:rgba(0,170,255,0.2);color:#7fd4ff;">i</span>
+                <div class="warning-box" style="background:rgba(5,20,35,0.85);border-color:rgba(30,200,192,0.4);">
+                    <span class="warn-icon" style="background:rgba(30,200,192,0.2);color:#8ef0e4;">i</span>
                     <p style="color:#a8c8e0;">
-                        <span class="lang-it"><strong style="color:#7fd4ff">Nota:</strong> se il kernel viene aggiornato durante questa fase, reinstalla i driver sul kernel attivo con <code style="color:#7fd4ff">emerge --oneshot x11-drivers/nvidia-drivers</code>.</span>
-                        <span class="lang-en"><strong style="color:#7fd4ff">Note:</strong> if the kernel gets updated during this process, rebuild the drivers for the active kernel with <code style="color:#7fd4ff">emerge --oneshot x11-drivers/nvidia-drivers</code>.</span>
+                        <span class="lang-it"><strong style="color:#8ef0e4">Nota:</strong> se il kernel viene aggiornato durante questa fase, reinstalla i driver sul kernel attivo con <code style="color:#8ef0e4">emerge --oneshot x11-drivers/nvidia-drivers</code>.</span>
+                        <span class="lang-en"><strong style="color:#8ef0e4">Note:</strong> if the kernel gets updated during this process, rebuild the drivers for the active kernel with <code style="color:#8ef0e4">emerge --oneshot x11-drivers/nvidia-drivers</code>.</span>
                     </p>
                 </div>
             </div>

@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="logo.png">
     <title>CalamaroOS | Gentoo Linux per tutti</title>
     <style>
         /* ═══════════════════════════════════════════
@@ -15,8 +16,8 @@
             color: #fff;
             min-height: 100vh;
             background:
-                linear-gradient(160deg, rgba(0,0,0,0.78) 0%, rgba(5,10,25,0.92) 100%),
-                url('logo.png') no-repeat center center fixed;
+                radial-gradient(ellipse 80% 50% at 50% 0%, rgba(30,200,192,0.10), transparent 70%),
+                linear-gradient(170deg, #03141c 0%, #021017 45%, #01070c 100%) fixed;
             background-size: cover;
             overflow-x: hidden;
         }
@@ -25,7 +26,7 @@
         body::before {
             content: '';
             position: fixed; inset: 0;
-            background-image: radial-gradient(rgba(0,170,255,0.04) 1px, transparent 1px);
+            background-image: radial-gradient(rgba(30,200,192,0.04) 1px, transparent 1px);
             background-size: 32px 32px;
             pointer-events: none;
             z-index: 0;
@@ -46,21 +47,21 @@
             padding: 12px 24px;
             background: rgba(0,0,0,0.45);
             backdrop-filter: blur(18px);
-            border-bottom: 1px solid rgba(0,170,255,0.12);
+            border-bottom: 1px solid rgba(30,200,192,0.12);
             z-index: 1000;
         }
         .nav-brand {
             font-size: 1.15rem; font-weight: 800;
             letter-spacing: 0.04em; color: #fff;
-            text-shadow: 0 0 20px rgba(0,170,255,0.5);
+            text-shadow: 0 0 20px rgba(30,200,192,0.5);
         }
-        .nav-brand span { color: #00aaff; }
+        .nav-brand span { color: #1ec8c0; }
         .nav-right { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
 
         .nav-link {
-            background: rgba(0,170,255,0.12);
-            border: 1px solid rgba(0,170,255,0.4);
-            color: #7fd4ff; padding: 6px 13px;
+            background: rgba(30,200,192,0.12);
+            border: 1px solid rgba(30,200,192,0.4);
+            color: #8ef0e4; padding: 6px 13px;
             border-radius: 20px; text-decoration: none;
             font-weight: 700; font-size: 0.8rem;
             letter-spacing: 0.03em;
@@ -69,25 +70,42 @@
             white-space: nowrap;
         }
         .nav-link:hover {
-            background: #00aaff; color: #fff;
+            background: #1ec8c0; color: #fff;
             transform: translateY(-1px);
         }
-        .nav-kofi {
-            background: rgba(255,110,60,0.14);
-            border-color: rgba(255,110,60,0.45);
+        /* Dona dropdown */
+        .nav-donate-wrap { position: relative; }
+        .nav-donate {
+            background: rgba(255,110,60,0.16);
+            border-color: rgba(255,110,60,0.5);
             color: #ffab8a;
+            cursor: pointer;
+            font-family: inherit;
         }
-        .nav-kofi:hover {
+        .nav-donate:hover, .nav-donate.open {
             background: #ff7043; color: #fff;
         }
-        .nav-sponsor {
-            background: rgba(219,112,190,0.14);
-            border-color: rgba(219,112,190,0.45);
-            color: #f0a8dc;
+        .nav-donate-menu {
+            position: absolute; top: calc(100% + 8px); right: 0;
+            display: none; flex-direction: column; gap: 6px;
+            background: rgba(14,20,34,0.97);
+            border: 1px solid rgba(255,110,60,0.4);
+            border-radius: 14px; padding: 8px;
+            box-shadow: 0 14px 40px rgba(0,0,0,0.55);
+            backdrop-filter: blur(16px);
+            z-index: 1200; min-width: 190px;
         }
-        .nav-sponsor:hover {
-            background: #db70be; color: #fff;
+        .nav-donate-menu.open { display: flex; }
+        .donate-opt {
+            display: block; text-decoration: none;
+            padding: 9px 14px; border-radius: 10px;
+            font-weight: 700; font-size: 0.85rem;
+            transition: 0.2s; white-space: nowrap;
         }
+        .donate-opt-kofi { color: #ffab8a; background: rgba(255,110,60,0.1); }
+        .donate-opt-kofi:hover { background: #ff7043; color: #fff; }
+        .donate-opt-sponsor { color: #f0a8dc; background: rgba(219,112,190,0.1); }
+        .donate-opt-sponsor:hover { background: #db70be; color: #fff; }
         .nav-news {
             background: rgba(46,204,113,0.12);
             border-color: rgba(46,204,113,0.45);
@@ -125,29 +143,25 @@
             inset: -10px;
             border-radius: 22px;
             background: radial-gradient(ellipse at center,
-                rgba(0,170,255,0.18) 0%, transparent 72%);
+                rgba(30,200,192,0.18) 0%, transparent 72%);
             pointer-events: none;
         }
         .main-logo {
-            max-width: 200px; width: 100%;
-            border-radius: 18px;
-            box-shadow:
-                0 0 0 1px rgba(0,170,255,0.2),
-                0 12px 50px rgba(0,170,255,0.35),
-                0 4px 12px rgba(0,0,0,0.6);
-            display: block;
+            max-width: 250px; width: 100%;
+            display: block; margin: 0 auto;
+            filter: drop-shadow(0 10px 30px rgba(30,200,192,0.35)) drop-shadow(0 3px 8px rgba(0,0,0,0.6));
         }
         .hero-tagline {
             font-size: 0.78rem; font-weight: 700;
             letter-spacing: 0.22em; text-transform: uppercase;
-            color: #00aaff; margin-bottom: 14px;
+            color: #1ec8c0; margin-bottom: 14px;
             opacity: 0.85;
         }
         .hero-title {
             font-size: clamp(2.2rem, 5vw, 3.4rem);
             font-weight: 900; line-height: 1.1;
             letter-spacing: -0.01em;
-            background: linear-gradient(100deg, #ffffff 30%, #7fd4ff 70%, #00aaff 100%);
+            background: linear-gradient(100deg, #ffffff 30%, #8ef0e4 70%, #1ec8c0 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -166,9 +180,9 @@
         }
         .pill {
             font-size: 0.8rem;
-            background: rgba(0,170,255,0.1);
-            border: 1px solid rgba(0,170,255,0.3);
-            color: #a8d8ff;
+            background: rgba(30,200,192,0.1);
+            border: 1px solid rgba(30,200,192,0.3);
+            color: #b0efe8;
             padding: 5px 16px; border-radius: 20px;
             font-size: 0.82rem; font-weight: 600;
             letter-spacing: 0.03em;
@@ -186,12 +200,12 @@
         .section-sep::after {
             content: ''; flex: 1;
             height: 1px;
-            background: linear-gradient(to right, transparent, rgba(0,170,255,0.25), transparent);
+            background: linear-gradient(to right, transparent, rgba(30,200,192,0.25), transparent);
         }
         .section-sep-label {
             font-size: 0.75rem; font-weight: 700;
             letter-spacing: 0.18em; text-transform: uppercase;
-            color: #5588aa; white-space: nowrap;
+            color: #4f9a96; white-space: nowrap;
         }
 
         /* ═══════════════════════════════════════════
@@ -214,12 +228,12 @@
             display: inline-block;
             font-size: 0.72rem; font-weight: 800;
             letter-spacing: 0.22em; text-transform: uppercase;
-            color: #00aaff; opacity: 0.85; margin-bottom: 10px;
+            color: #1ec8c0; opacity: 0.85; margin-bottom: 10px;
         }
         .download-hub-header h2 {
             font-size: clamp(1.6rem, 3.5vw, 2.2rem);
             font-weight: 900; margin-bottom: 8px;
-            background: linear-gradient(100deg, #fff 30%, #7fd4ff 100%);
+            background: linear-gradient(100deg, #fff 30%, #8ef0e4 100%);
             -webkit-background-clip: text; -webkit-text-fill-color: transparent;
             background-clip: text;
         }
@@ -255,10 +269,10 @@
 
         .tile-systemd {
             background: rgba(4,18,42,0.9);
-            border: 1.5px solid rgba(0,170,255,0.55);
-            box-shadow: 0 10px 40px rgba(0,170,255,0.2);
+            border: 1.5px solid rgba(30,200,192,0.55);
+            box-shadow: 0 10px 40px rgba(30,200,192,0.2);
         }
-        .tile-systemd:hover { box-shadow: 0 20px 60px rgba(0,170,255,0.35); }
+        .tile-systemd:hover { box-shadow: 0 20px 60px rgba(30,200,192,0.35); }
 
         .tile-openrc {
             background: rgba(18,10,38,0.9);
@@ -273,7 +287,7 @@
             letter-spacing: -0.01em; margin-bottom: 8px;
         }
         .tile-systemd .tile-name {
-            background: linear-gradient(100deg,#fff 30%,#7fd4ff 100%);
+            background: linear-gradient(100deg,#fff 30%,#8ef0e4 100%);
             -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
         }
         .tile-openrc .tile-name {
@@ -289,7 +303,7 @@
             font-size: 0.85rem; font-weight: 600;
             letter-spacing: 0.02em;
         }
-        .tile-systemd .tile-count { color: #7fd4ff; }
+        .tile-systemd .tile-count { color: #8ef0e4; }
         .tile-openrc  .tile-count { color: #c8a8f0; }
         .tile-cta {
             display: inline-flex; align-items: center; gap: 8px;
@@ -298,8 +312,8 @@
             letter-spacing: 0.06em; text-transform: uppercase;
         }
         .tile-systemd .tile-cta {
-            background: linear-gradient(135deg,#0099ee,#006bb5);
-            color: #fff; box-shadow: 0 4px 14px rgba(0,153,238,0.4);
+            background: linear-gradient(135deg,#17b3aa,#0b7f7a);
+            color: #fff; box-shadow: 0 4px 14px rgba(23,179,170,0.4);
         }
         .tile-openrc  .tile-cta {
             background: linear-gradient(135deg,#8e44ad,#6c3483);
@@ -315,12 +329,12 @@
             letter-spacing: 0.03em;
         }
         .init-systemd {
-            background: rgba(0,170,255,0.1);
-            border: 1px solid rgba(0,170,255,0.35);
-            color: #7fd4ff;
+            background: rgba(30,200,192,0.1);
+            border: 1px solid rgba(30,200,192,0.35);
+            color: #8ef0e4;
         }
         .init-both {
-            background: linear-gradient(135deg, rgba(0,170,255,0.1), rgba(155,89,182,0.15));
+            background: linear-gradient(135deg, rgba(30,200,192,0.1), rgba(155,89,182,0.15));
             border: 1px solid rgba(155,89,182,0.4);
             color: #b8b5e0;
         }
@@ -331,7 +345,7 @@
         }
         .pw-info-inner {
             background: rgba(15,25,45,0.7);
-            border: 1px solid rgba(0,170,255,0.2);
+            border: 1px solid rgba(30,200,192,0.2);
             border-radius: 14px;
             padding: 16px 22px;
             display: flex; align-items: center; gap: 14px;
@@ -339,7 +353,7 @@
             font-size: 0.9rem;
             color: #a8c8e0;
         }
-        .pw-info-inner strong { color: #7fd4ff; }
+        .pw-info-inner strong { color: #8ef0e4; }
         .pw-info-inner code {
             background: rgba(0,0,0,0.4); color: #ffd080;
             padding: 2px 9px; border-radius: 5px;
@@ -399,10 +413,10 @@
 
         .rcard-plasma {
             background: rgba(4,14,36,0.86);
-            border: 1.5px solid rgba(0,170,255,0.55);
-            box-shadow: 0 8px 32px rgba(0,170,255,0.18);
+            border: 1.5px solid rgba(30,200,192,0.55);
+            box-shadow: 0 8px 32px rgba(30,200,192,0.18);
         }
-        .rcard-plasma:hover { box-shadow: 0 18px 48px rgba(0,170,255,0.32); }
+        .rcard-plasma:hover { box-shadow: 0 18px 48px rgba(30,200,192,0.32); }
 
         .rcard-gnome {
             background: rgba(38,12,8,0.88);
@@ -435,7 +449,7 @@
         .badge-lxqt   { background: rgba(155,89,182,0.18); border: 1px solid rgba(155,89,182,0.5); color: #c39be0; }
         .badge-mate   { background: rgba(230,126,34,0.18);  border: 1px solid rgba(230,126,34,0.5); color: #f0a050; }
         .badge-xfce   { background: rgba(46,204,113,0.18);  border: 1px solid rgba(46,204,113,0.5); color: #5de89a; }
-        .badge-plasma { background: rgba(0,170,255,0.15);   border: 1px solid rgba(0,170,255,0.45); color: #55ccff; }
+        .badge-plasma { background: rgba(30,200,192,0.15);   border: 1px solid rgba(30,200,192,0.45); color: #5ee0d4; }
         .badge-gnome  { background: rgba(231,76,60,0.18); border: 1px solid rgba(231,76,60,0.5); color: #ff8a75; }
         .badge-cinnamon { background: rgba(212,49,108,0.18); border: 1px solid rgba(212,49,108,0.5); color: #f06090; }
         .badge-lxde     { background: rgba(26,188,156,0.18); border: 1px solid rgba(26,188,156,0.5); color: #4fd1b8; }
@@ -454,7 +468,7 @@
         .name-lxqt   { color: #c39be0; }
         .name-mate   { color: #f0a050; }
         .name-xfce   { color: #5de89a; }
-        .name-plasma { color: #55ccff; }
+        .name-plasma { color: #5ee0d4; }
         .name-gnome  { color: #ff8a75; }
         .name-cinnamon { color: #f06090; }
         .name-lxde     { color: #4fd1b8; }
@@ -504,7 +518,7 @@
         .feat-lxqt   li::before { color: #9b59b6; }
         .feat-mate   li::before { color: #e67e22; }
         .feat-xfce   li::before { color: #27ae60; }
-        .feat-plasma li::before { color: #00aaff; }
+        .feat-plasma li::before { color: #1ec8c0; }
         .feat-gnome  li::before { color: #e74c3c; }
         .feat-cinnamon li::before { color: #d4316c; }
         .feat-lxde     li::before { color: #16a085; }
@@ -529,7 +543,7 @@
         .dl-lxde   { background: linear-gradient(135deg, #16a085, #0d6b56); color: #fff; box-shadow: 0 4px 18px rgba(22,160,133,0.45); }
         .dl-gnome  { background: linear-gradient(135deg, #e74c3c, #a93226); color: #fff; box-shadow: 0 4px 18px rgba(231,76,60,0.45); }
         .dl-xfce   { background: linear-gradient(135deg, #27ae60, #1e8449); color: #fff; box-shadow: 0 4px 18px rgba(39,174,96,0.4);  }
-        .dl-plasma { background: linear-gradient(135deg, #0099ee, #006bb5); color: #fff; box-shadow: 0 4px 18px rgba(0,153,238,0.4);  }
+        .dl-plasma { background: linear-gradient(135deg, #17b3aa, #0b7f7a); color: #fff; box-shadow: 0 4px 18px rgba(23,179,170,0.4);  }
 
         .dl-soon {
             background: rgba(255,255,255,0.05);
@@ -569,18 +583,18 @@
             backdrop-filter: blur(14px);
             padding: 24px 22px;
             border-radius: 16px;
-            border: 1px solid rgba(0,170,255,0.14);
+            border: 1px solid rgba(30,200,192,0.14);
             transition: border-color 0.25s, transform 0.25s;
         }
         .common-card:hover {
-            border-color: rgba(0,170,255,0.4);
+            border-color: rgba(30,200,192,0.4);
             transform: translateY(-4px);
         }
         .common-card-icon {
             font-size: 1.6rem; margin-bottom: 12px; display: block;
         }
         .common-card h3 {
-            color: #55ccff; font-size: 1.02rem;
+            color: #5ee0d4; font-size: 1.02rem;
             font-weight: 700; margin-bottom: 10px;
         }
         .common-card p {
@@ -595,7 +609,7 @@
             margin-top: 70px;
             padding: 40px 24px;
             background: rgba(0,0,0,0.7);
-            border-top: 1px solid rgba(0,170,255,0.1);
+            border-top: 1px solid rgba(30,200,192,0.1);
             text-align: center;
         }
         .footer-logo {
@@ -653,7 +667,7 @@
             transform: translateX(-50%);
             width: 900px; height: 700px;
             background:
-                radial-gradient(ellipse 40% 50% at 30% 40%, rgba(0,170,255,0.16), transparent 70%),
+                radial-gradient(ellipse 40% 50% at 30% 40%, rgba(30,200,192,0.16), transparent 70%),
                 radial-gradient(ellipse 40% 40% at 70% 30%, rgba(155,89,182,0.14), transparent 70%),
                 radial-gradient(ellipse 50% 40% at 50% 70%, rgba(46,204,113,0.10), transparent 70%);
             filter: blur(40px);
@@ -670,7 +684,7 @@
         /* Shimmer sweep across the hero title */
         .hero-title {
             position: relative;
-            background: linear-gradient(100deg, #ffffff 20%, #7fd4ff 50%, #00aaff 70%, #ffffff 90%);
+            background: linear-gradient(100deg, #ffffff 20%, #8ef0e4 50%, #1ec8c0 70%, #ffffff 90%);
             background-size: 200% auto;
             -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
             animation: shimmer 6s linear infinite;
@@ -681,7 +695,7 @@
 
         /* Init pill highlighted (Systemd · OpenRC) */
         .pill-init {
-            background: linear-gradient(135deg, rgba(0,170,255,0.15), rgba(155,89,182,0.18)) !important;
+            background: linear-gradient(135deg, rgba(30,200,192,0.15), rgba(155,89,182,0.18)) !important;
             border: 1px solid rgba(155,89,182,0.5) !important;
             color: #d0c4f0 !important;
             font-weight: 700 !important;
@@ -692,8 +706,8 @@
         .pill { transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease; }
         .pill:hover {
             transform: translateY(-2px);
-            background: rgba(0,170,255,0.18);
-            box-shadow: 0 4px 14px rgba(0,170,255,0.25);
+            background: rgba(30,200,192,0.18);
+            box-shadow: 0 4px 14px rgba(30,200,192,0.25);
         }
 
         /* Cards appaiono statiche, senza salti */
@@ -747,7 +761,7 @@
             position: relative;
             border-radius: 24px;
             overflow: hidden;
-            border: 1.5px solid rgba(0,170,255,0.25);
+            border: 1.5px solid rgba(30,200,192,0.25);
             box-shadow: 0 20px 70px rgba(0,10,30,0.6),
                         0 0 0 1px rgba(255,255,255,0.04) inset;
             aspect-ratio: 1384 / 728;
@@ -825,7 +839,7 @@
             display: inline-flex; align-items: center; gap: 8px;
             font-size: 0.72rem; font-weight: 800;
             letter-spacing: 0.18em; text-transform: uppercase;
-            color: #7fd4ff; margin-bottom: 12px;
+            color: #8ef0e4; margin-bottom: 12px;
             text-shadow: 0 2px 12px rgba(0,0,0,0.8);
         }
         .showcase-title {
@@ -836,7 +850,7 @@
         }
         .showcase-title em {
             font-style: normal;
-            background: linear-gradient(100deg, #7fd4ff, #00aaff);
+            background: linear-gradient(100deg, #8ef0e4, #1ec8c0);
             -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
         }
         .showcase-text {
@@ -849,11 +863,11 @@
             margin-top: 18px;
             background: rgba(0,0,0,0.4);
             backdrop-filter: blur(8px);
-            border: 1px solid rgba(0,170,255,0.35);
+            border: 1px solid rgba(30,200,192,0.35);
             border-radius: 30px;
             padding: 9px 20px;
             font-size: 0.9rem; font-weight: 700;
-            color: #a8d8ff;
+            color: #b0efe8;
             box-shadow: 0 4px 20px rgba(0,0,0,0.4);
         }
         .showcase-locality .beacon {
@@ -1016,7 +1030,7 @@
         .init-title h2 {
             font-size: clamp(1.6rem, 3.5vw, 2.2rem);
             font-weight: 900; margin-bottom: 10px;
-            background: linear-gradient(100deg, #fff 30%, #7fd4ff 100%);
+            background: linear-gradient(100deg, #fff 30%, #8ef0e4 100%);
             -webkit-background-clip: text; -webkit-text-fill-color: transparent;
             background-clip: text;
         }
@@ -1058,10 +1072,10 @@
 
         .init-card.init-systemd {
             background: rgba(4,18,42,0.9);
-            border: 1.5px solid rgba(0,170,255,0.55);
-            box-shadow: 0 10px 40px rgba(0,170,255,0.2);
+            border: 1.5px solid rgba(30,200,192,0.55);
+            box-shadow: 0 10px 40px rgba(30,200,192,0.2);
         }
-        .init-card.init-systemd:hover { box-shadow: 0 20px 60px rgba(0,170,255,0.35); }
+        .init-card.init-systemd:hover { box-shadow: 0 20px 60px rgba(30,200,192,0.35); }
         .init-card.init-openrc {
             background: rgba(18,10,38,0.9);
             border: 1.5px solid rgba(155,89,182,0.55);
@@ -1080,7 +1094,7 @@
             letter-spacing: -0.01em; margin-bottom: 5px;
         }
         .init-systemd .init-name {
-            background: linear-gradient(100deg,#fff 30%,#7fd4ff 100%);
+            background: linear-gradient(100deg,#fff 30%,#8ef0e4 100%);
             -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
         }
         .init-openrc .init-name {
@@ -1092,7 +1106,7 @@
             letter-spacing: 0.05em; text-transform: uppercase;
             margin-bottom: 12px;
         }
-        .init-systemd .init-tagline { color: #6bb8e8; }
+        .init-systemd .init-tagline { color: #6dd3ca; }
         .init-openrc  .init-tagline { color: #b59ee0; }
 
         .init-desc {
@@ -1108,7 +1122,7 @@
             margin-bottom: 16px;
         }
         .init-availability strong { color: #fff; }
-        .init-systemd .init-availability { border-left: 3px solid rgba(0,170,255,0.5); }
+        .init-systemd .init-availability { border-left: 3px solid rgba(30,200,192,0.5); }
         .init-openrc  .init-availability { border-left: 3px solid rgba(155,89,182,0.5); }
 
         .init-btn {
@@ -1121,8 +1135,8 @@
         }
         .init-btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
         .init-systemd .init-btn {
-            background: linear-gradient(135deg,#0099ee,#006bb5);
-            color: #fff; box-shadow: 0 4px 18px rgba(0,153,238,0.4);
+            background: linear-gradient(135deg,#17b3aa,#0b7f7a);
+            color: #fff; box-shadow: 0 4px 18px rgba(23,179,170,0.4);
         }
         .init-openrc .init-btn {
             background: linear-gradient(135deg,#8e44ad,#6c3483);
@@ -1133,14 +1147,14 @@
         .pw-info { max-width: 880px; margin: 24px auto 0; padding: 0; }
         .pw-info-inner {
             background: rgba(15,25,45,0.7);
-            border: 1px solid rgba(0,170,255,0.2);
+            border: 1px solid rgba(30,200,192,0.2);
             border-radius: 14px;
             padding: 16px 22px;
             display: flex; align-items: center; gap: 14px;
             backdrop-filter: blur(12px);
             font-size: 0.9rem; color: #a8c8e0;
         }
-        .pw-info-inner strong { color: #7fd4ff; }
+        .pw-info-inner strong { color: #8ef0e4; }
         .pw-info-inner code {
             background: rgba(0,0,0,0.4); color: #ffd080;
             padding: 2px 9px; border-radius: 5px;
@@ -1158,7 +1172,7 @@
             margin: 6px auto 0;
             border-radius: 14px;
             overflow: hidden;
-            border: 1px solid rgba(0,170,255,0.3);
+            border: 1px solid rgba(30,200,192,0.3);
             box-shadow: 0 6px 26px rgba(0,120,220,0.18);
             text-decoration: none;
             display: block;
@@ -1210,7 +1224,7 @@
             display: flex; align-items: center; gap: 7px;
             height: 100%;
             padding: 0 16px;
-            background: linear-gradient(135deg, #0099ee, #006bb5);
+            background: linear-gradient(135deg, #17b3aa, #0b7f7a);
             color: #fff; font-weight: 800;
             font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
             z-index: 3;
@@ -1268,7 +1282,7 @@
             display: block;
         }
         .ticker-wave path {
-            fill: rgba(0,170,255,0.35);
+            fill: rgba(30,200,192,0.35);
             animation: waveShift 5s linear infinite;
         }
         @keyframes waveShift {
@@ -1467,6 +1481,37 @@
             .donate-icon, .donate-inner::after, .donate-btn .kofi-cup { animation: none; }
         }
 
+
+        .hero-motto {
+            font-size: 0.95rem; font-style: italic; letter-spacing: 0.05em;
+            color: #8ef0e4; opacity: 0.85; margin: -8px 0 22px;
+        }
+        /* ═══ BANNER REEF (apertura) ═══ */
+        .reef-banner { max-width: 1180px; margin: 0 auto 34px; padding: 0 4%; position: relative; z-index: 1; }
+        .reef-banner img {
+            width: 100%; height: auto; display: block;
+            aspect-ratio: 2560 / 1397; object-fit: cover;
+            border-radius: 24px;
+            border: 1.5px solid rgba(30,200,192,0.3);
+            box-shadow: 0 20px 70px rgba(0,10,20,0.6), 0 0 60px rgba(30,200,192,0.12);
+        }
+        @media (max-width: 640px) { .showcase-frame { aspect-ratio: 3 / 4; } }
+        html { scroll-behavior: smooth; }
+        #sostieni { scroll-margin-top: 90px; }
+        .donate-why { margin: 22px 0 20px; }
+        .donate-why-lead { color: #c8d8e0; font-size: 0.95rem; margin-bottom: 14px; }
+        .donate-why-lead strong { color: #ffab8a; }
+        .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+        .why-card {
+            display: flex; flex-direction: column; align-items: center; gap: 3px;
+            background: rgba(30,200,192,0.07); border: 1px solid rgba(30,200,192,0.25);
+            border-radius: 14px; padding: 14px 10px; font-size: 0.82rem; color: #a8c8d0;
+            transition: transform 0.25s, border-color 0.25s;
+        }
+        .why-card:hover { transform: translateY(-3px); border-color: rgba(30,200,192,0.6); }
+        .why-card strong { color: #8ef0e4; font-size: 0.92rem; }
+        .why-ico { font-size: 1.7rem; line-height: 1.2; }
+        @media (max-width: 560px) { .why-grid { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
@@ -1476,16 +1521,24 @@
     <nav>
         <div class="nav-brand">Calamaro<span>OS</span></div>
         <div class="nav-right">
-            <a href="novita.html" class="nav-link nav-news">
-                <span class="lang-it">📰 Novità</span>
-                <span class="lang-en">📰 News</span>
+            <a href="blog.html" class="nav-link nav-news">
+                <span class="lang-it">📝 Blog</span>
+                <span class="lang-en">📝 Blog</span>
             </a>
             <a href="nvidia.html" class="nav-link" id="nvidiaLink">
                 <span class="lang-it">📘 Guida NVIDIA</span>
                 <span class="lang-en">📘 NVIDIA Guide</span>
             </a>
-            <a href="https://ko-fi.com/B1C1247WTD" target="_blank" rel="noopener" class="nav-link nav-kofi">☕ Ko-fi</a>
-            <a href="https://github.com/sponsors/morphmex" target="_blank" rel="noopener" class="nav-link nav-sponsor">💜 Sponsor</a>
+            <div class="nav-donate-wrap">
+                <button type="button" class="nav-link nav-donate" id="donateToggle" aria-haspopup="true" aria-expanded="false">
+                    <span class="lang-it">☕ Dona ▾</span>
+                    <span class="lang-en">☕ Donate ▾</span>
+                </button>
+                <div class="nav-donate-menu" id="donateMenu">
+                    <a href="https://ko-fi.com/B1C1247WTD" target="_blank" rel="noopener" class="donate-opt donate-opt-kofi">☕ Ko-fi</a>
+                    <a href="https://github.com/sponsors/morphmex" target="_blank" rel="noopener" class="donate-opt donate-opt-sponsor">💜 GitHub Sponsors</a>
+                </div>
+            </div>
             <button id="langSwitcher">🌐 EN / IT</button>
         </div>
     </nav>
@@ -1500,12 +1553,13 @@
             <span class="lang-en">Gentoo for everyone</span>
         </p>
         <h1 class="hero-title">CalamaroOS</h1>
+        <p class="hero-motto">Powered by Community, Inspired by the Deep</p>
         <p class="hero-sub">
             <span class="lang-it">
-                Una distribuzione universale costruita su <strong style="color:#7fd4ff">Gentoo Stage 3 + Systemd</strong>, ora disponibile anche con <strong style="color:#c8a8f0">OpenRC</strong> su tutte le edizioni, e l'installer grafico <strong style="color:#7fd4ff">Calamares</strong> per rendere Gentoo accessibile a chiunque. Ogni edizione include <strong style="color:#7fd4ff">Flatpak</strong>, i repository della community <strong style="color:#7fd4ff">GURU</strong>, <strong style="color:#ffab8a">Brave</strong> e <strong style="color:#a8d0f0">LibreWolf</strong> abilitati di default, <strong style="color:#7fd4ff">cifratura del disco</strong> in installazione, rilevamento automatico di altri sistemi operativi installati (<strong style="color:#7fd4ff">OS Prober</strong>) e supporto a <strong style="color:#7fd4ff">EXT4 · BTRFS · XFS · F2FS</strong>. <strong style="color:#7fd4ff">7 ambienti desktop</strong> tra cui scegliere: la potenza di Gentoo, senza barriere — e una volta installato, personalizzi tutto secondo le tue esigenze.
+                Una distribuzione universale costruita su <strong style="color:#8ef0e4">Gentoo Stage 3 + Systemd</strong>, ora disponibile anche con <strong style="color:#c8a8f0">OpenRC</strong> su tutte le edizioni, e l'installer grafico <strong style="color:#8ef0e4">Calamares</strong> per rendere Gentoo accessibile a chiunque. Ogni edizione include <strong style="color:#8ef0e4">Flatpak</strong>, i repository della community <strong style="color:#8ef0e4">GURU</strong>, <strong style="color:#ffab8a">Brave</strong> e <strong style="color:#a8d0f0">LibreWolf</strong> abilitati di default, <strong style="color:#8ef0e4">cifratura del disco</strong> in installazione, rilevamento automatico di altri sistemi operativi installati (<strong style="color:#8ef0e4">OS Prober</strong>) e supporto a <strong style="color:#8ef0e4">EXT4 · BTRFS · XFS · F2FS</strong>. <strong style="color:#8ef0e4">7 ambienti desktop</strong> tra cui scegliere: la potenza di Gentoo, senza barriere — e una volta installato, personalizzi tutto secondo le tue esigenze.
             </span>
             <span class="lang-en">
-                A universal distribution built on <strong style="color:#7fd4ff">Gentoo Stage 3 + Systemd</strong>, now also available with <strong style="color:#c8a8f0">OpenRC</strong> on every edition, and the <strong style="color:#7fd4ff">Calamares</strong> graphical installer to make Gentoo accessible to everyone. Every edition ships with <strong style="color:#7fd4ff">Flatpak</strong>, the community <strong style="color:#7fd4ff">GURU</strong>, <strong style="color:#ffab8a">Brave</strong> and <strong style="color:#a8d0f0">LibreWolf</strong> repositories enabled by default, <strong style="color:#7fd4ff">disk encryption</strong> at install, automatic detection of other installed operating systems (<strong style="color:#7fd4ff">OS Prober</strong>) and support for <strong style="color:#7fd4ff">EXT4 · BTRFS · XFS · F2FS</strong>. <strong style="color:#7fd4ff">7 desktop environments</strong> to choose from: the power of Gentoo, without barriers — and once installed, you customize everything to your needs.
+                A universal distribution built on <strong style="color:#8ef0e4">Gentoo Stage 3 + Systemd</strong>, now also available with <strong style="color:#c8a8f0">OpenRC</strong> on every edition, and the <strong style="color:#8ef0e4">Calamares</strong> graphical installer to make Gentoo accessible to everyone. Every edition ships with <strong style="color:#8ef0e4">Flatpak</strong>, the community <strong style="color:#8ef0e4">GURU</strong>, <strong style="color:#ffab8a">Brave</strong> and <strong style="color:#a8d0f0">LibreWolf</strong> repositories enabled by default, <strong style="color:#8ef0e4">disk encryption</strong> at install, automatic detection of other installed operating systems (<strong style="color:#8ef0e4">OS Prober</strong>) and support for <strong style="color:#8ef0e4">EXT4 · BTRFS · XFS · F2FS</strong>. <strong style="color:#8ef0e4">7 desktop environments</strong> to choose from: the power of Gentoo, without barriers — and once installed, you customize everything to your needs.
             </span>
         </p>
         <div class="hero-pills">
@@ -1521,30 +1575,33 @@
         </div>
     </header>
 
+    <!-- ══ BANNER REEF ══ -->
+    <div class="reef-banner">
+        <img src="wallpaper-reef.jpg" alt="CalamaroOS — Powered by Community, Inspired by the Deep" decoding="async">
+    </div>
+
     <!-- ══ NEWS TICKER ══ -->
     <div class="ticker-wrap">
-        <a href="https://sourceforge.net/projects/calamaroos/files/" target="_blank" class="ticker" aria-label="Ultime novità CalamaroOS">
+        <a href="https://ko-fi.com/B1C1247WTD" target="_blank" rel="noopener" class="ticker" id="donateTicker" aria-label="Sostieni CalamaroOS">
             <div class="ticker-inner">
                 <span class="ticker-label"><span class="live-dot"></span>
-                    <span class="lang-it">Novità</span><span class="lang-en">News</span>
+                    <span class="lang-it">Sostienici</span><span class="lang-en">Support us</span>
                 </span>
                 <div class="ticker-track-wrap">
                     <div class="ticker-track">
                         <span class="ticker-group">
-                            <span class="ticker-item"><span class="new-badge">NEW</span> <span class="lang-it">🎉 GNOME OpenRC disponibile da oggi (24/08/2026) · famiglia OpenRC completa: 14 ISO!</span><span class="lang-en">🎉 GNOME OpenRC available today (Aug 24, 2026) · OpenRC family complete: 14 ISOs!</span></span>
-                            <span class="ticker-item"><span class="sep">✦</span> <span class="lang-it ticker-openrc-count-it"></span><span class="lang-en ticker-openrc-count-en"></span></span>
-                            <span class="ticker-item"><span class="sep">✦</span> <span class="lang-it ticker-coming-it"></span><span class="lang-en ticker-coming-en"></span></span>
-                            <span class="ticker-item"><span class="new-badge">NEW</span> <span class="lang-it">Tutte le edizioni systemd aggiornate ad agosto 2026 · repository Brave aggiunto</span><span class="lang-en">All systemd editions updated to August 2026 · Brave repository added</span></span>
-                            <span class="ticker-item"><span class="sep">✦</span> <span class="lang-it">Prossime ISO: Firefox con uBlock Origin e telemetria off · repository Brave e LibreWolf</span><span class="lang-en">Upcoming ISOs: Firefox with uBlock Origin and telemetry off · Brave and LibreWolf repositories</span></span>
-                            <span class="ticker-item"><span class="sep">✦</span> <span class="lang-it">Scarica ora dalla cartella SourceForge</span><span class="lang-en">Download now from the SourceForge folder</span></span>
+                            <span class="ticker-item">💙 <span class="lang-it">Vuoi contribuire? Basta 1 € — anche poco fa la differenza</span><span class="lang-en">Want to help? Just $1 — even a little makes a difference</span></span>
+                            <span class="ticker-item"><span class="sep">✦</span> 🧠 <span class="lang-it">Più RAM per costruire le ISO più velocemente</span><span class="lang-en">More RAM to build ISOs faster</span></span>
+                            <span class="ticker-item"><span class="sep">✦</span> 💾 <span class="lang-it">Più spazio su disco per tutte le 14 edizioni</span><span class="lang-en">More disk space for all 14 editions</span></span>
+                            <span class="ticker-item"><span class="sep">✦</span> 🤖 <span class="lang-it">Più controlli sulla produzione delle ISO con l'IA Claude</span><span class="lang-en">More checks on ISO production with Claude AI</span></span>
+                            <span class="ticker-item"><span class="sep">✦</span> <span class="lang-it">Grazie di cuore 🦑</span><span class="lang-en">Thank you so much 🦑</span></span>
                         </span>
                         <span class="ticker-group">
-                            <span class="ticker-item"><span class="new-badge">NEW</span> <span class="lang-it">🎉 GNOME OpenRC disponibile da oggi (24/08/2026) · famiglia OpenRC completa: 14 ISO!</span><span class="lang-en">🎉 GNOME OpenRC available today (Aug 24, 2026) · OpenRC family complete: 14 ISOs!</span></span>
-                            <span class="ticker-item"><span class="sep">✦</span> <span class="lang-it ticker-openrc-count-it"></span><span class="lang-en ticker-openrc-count-en"></span></span>
-                            <span class="ticker-item"><span class="sep">✦</span> <span class="lang-it ticker-coming-it"></span><span class="lang-en ticker-coming-en"></span></span>
-                            <span class="ticker-item"><span class="new-badge">NEW</span> <span class="lang-it">Tutte le edizioni systemd aggiornate ad agosto 2026 · repository Brave aggiunto</span><span class="lang-en">All systemd editions updated to August 2026 · Brave repository added</span></span>
-                            <span class="ticker-item"><span class="sep">✦</span> <span class="lang-it">Prossime ISO: Firefox con uBlock Origin e telemetria off · repository Brave e LibreWolf</span><span class="lang-en">Upcoming ISOs: Firefox with uBlock Origin and telemetry off · Brave and LibreWolf repositories</span></span>
-                            <span class="ticker-item"><span class="sep">✦</span> <span class="lang-it">Scarica ora dalla cartella SourceForge</span><span class="lang-en">Download now from the SourceForge folder</span></span>
+                            <span class="ticker-item">💙 <span class="lang-it">Vuoi contribuire? Basta 1 € — anche poco fa la differenza</span><span class="lang-en">Want to help? Just $1 — even a little makes a difference</span></span>
+                            <span class="ticker-item"><span class="sep">✦</span> 🧠 <span class="lang-it">Più RAM per costruire le ISO più velocemente</span><span class="lang-en">More RAM to build ISOs faster</span></span>
+                            <span class="ticker-item"><span class="sep">✦</span> 💾 <span class="lang-it">Più spazio su disco per tutte le 14 edizioni</span><span class="lang-en">More disk space for all 14 editions</span></span>
+                            <span class="ticker-item"><span class="sep">✦</span> 🤖 <span class="lang-it">Più controlli sulla produzione delle ISO con l'IA Claude</span><span class="lang-en">More checks on ISO production with Claude AI</span></span>
+                            <span class="ticker-item"><span class="sep">✦</span> <span class="lang-it">Grazie di cuore 🦑</span><span class="lang-en">Thank you so much 🦑</span></span>
                         </span>
                     </div>
                 </div>
@@ -1794,34 +1851,6 @@
 
 
     
-    <!-- ══ DONATE / RINGRAZIAMENTI ══ -->
-    <section class="donate">
-        <div class="donate-inner">
-            <h2 class="donate-title">
-                <span class="lang-it">🙏 Grazie a chi ci sostiene</span>
-                <span class="lang-en">🙏 Thanks to our supporters</span>
-            </h2>
-            <div class="donors-list">
-                <span class="donor-chip">🩷 higleync2018</span>
-                <span class="donor-chip">🩷 Silvia</span>
-            </div>
-            <p class="donors-total">
-                <span class="lang-it">Totale raccolto finora: <strong>21$</strong> — grazie di cuore! 🦑</span>
-                <span class="lang-en">Total raised so far: <strong>$21</strong> — thank you so much! 🦑</span>
-            </p>
-            <div class="donate-links">
-                <a href="https://ko-fi.com/B1C1247WTD" target="_blank" rel="noopener" class="donate-link-small">
-                    <span class="lang-it">☕ Offrici un caffè su Ko-fi</span>
-                    <span class="lang-en">☕ Buy us a coffee on Ko-fi</span>
-                </a>
-                <a href="https://github.com/sponsors/morphmex" target="_blank" rel="noopener" class="donate-link-small donate-link-sponsor">
-                    <span class="lang-it">💜 Sostienici su GitHub Sponsors</span>
-                    <span class="lang-en">💜 Support us on GitHub Sponsors</span>
-                </a>
-            </div>
-        </div>
-    </section>
-
     <!-- ── COMMON FEATURES ── -->
     <section class="common-section">
         <div class="section-sep">
@@ -1907,17 +1936,18 @@
                 <span class="lang-en">Based on</span>
                 <strong>Gentoo Linux</strong>
             </p>
-            <p style="margin-top:18px;padding:14px 18px;background:rgba(0,170,255,0.06);border:1px solid rgba(0,170,255,0.18);border-radius:10px;color:#a8c8e0;">
-                <span class="lang-it">🐛 <strong style="color:#7fd4ff">Segnalazione bug:</strong> scrivi a</span>
-                <span class="lang-en">🐛 <strong style="color:#7fd4ff">Bug reports:</strong> write to</span>
-                <a href="mailto:resorno@gmail.com" style="color:#7fd4ff;border-bottom:1px solid rgba(127,212,255,0.4);text-decoration:none;font-weight:600;">resorno@gmail.com</a>
+            <p style="margin-top:18px;padding:14px 18px;background:rgba(30,200,192,0.06);border:1px solid rgba(30,200,192,0.18);border-radius:10px;color:#a8c8e0;">
+                <span class="lang-it">🐛 <strong style="color:#8ef0e4">Segnalazione bug:</strong> scrivi a</span>
+                <span class="lang-en">🐛 <strong style="color:#8ef0e4">Bug reports:</strong> write to</span>
+                <a href="mailto:resorno@gmail.com" style="color:#8ef0e4;border-bottom:1px solid rgba(127,212,255,0.4);text-decoration:none;font-weight:600;">resorno@gmail.com</a>
             </p>
             <p style="margin-top:18px;">
                 <span class="lang-it">🎵 Musica di sottofondo:</span>
                 <span class="lang-en">🎵 Background music:</span>
-                <strong>Adventure Beyond</strong>
+                <strong>Planning</strong>
                 <span class="lang-it">di</span><span class="lang-en">by</span>
                 <strong>Alexander Nakarada</strong>
+                (<a href="https://creatorchords.com/" target="_blank">CreatorChords</a>)
             </p>
             <p>
                 <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank">Creative Commons BY 3.0</a>
@@ -1979,8 +2009,8 @@
                 btnText.innerHTML = '<span class="lang-it">🔊 Musica: ON</span><span class="lang-en">🔊 Music: ON</span>';
                 statusText.style.display  = 'none';
                 btn.style.background      = 'rgba(0,40,80,0.7)';
-                btn.style.borderColor     = 'rgba(0,170,255,0.6)';
-                btn.style.color           = '#55ccff';
+                btn.style.borderColor     = 'rgba(30,200,192,0.6)';
+                btn.style.color           = '#5ee0d4';
             } else {
                 audio.pause();
                 btnText.innerHTML = '<span class="lang-it">🔇 Attiva musica</span><span class="lang-en">🔇 Enable music</span>';
@@ -2276,5 +2306,29 @@
     })();
     </script>
 
+    <script>
+        (function(){
+            const t = document.getElementById('donateToggle');
+            const m = document.getElementById('donateMenu');
+            if (!t || !m) return;
+            function close(){ m.classList.remove('open'); t.classList.remove('open'); t.setAttribute('aria-expanded','false'); }
+            t.addEventListener('click', function(e){
+                e.stopPropagation();
+                const open = m.classList.toggle('open');
+                t.classList.toggle('open', open);
+                t.setAttribute('aria-expanded', open ? 'true' : 'false');
+            });
+            document.addEventListener('click', function(e){
+                if (!m.contains(e.target) && e.target !== t) close();
+            });
+            document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
+            // Cliccando la striscia "Sostienici" si apre il menu Dona (Ko-fi / GitHub Sponsors)
+            const tk = document.getElementById('donateTicker');
+            if (tk) tk.addEventListener('click', function(e){
+                e.preventDefault(); e.stopPropagation();
+                m.classList.add('open'); t.classList.add('open'); t.setAttribute('aria-expanded','true');
+            });
+        })();
+    </script>
 </body>
 </html>

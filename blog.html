@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="logo.png">
+    <title>Blog | CalamaroOS</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body, html {
+            font-family: 'Segoe UI', Tahoma, Geneva, sans-serif;
+            color: #fff; min-height: 100vh;
+            background:
+                linear-gradient(160deg, rgba(1,8,14,0.80) 0%, rgba(1,10,16,0.90) 100%),
+                url('wallpaper-dark.jpg') no-repeat center center fixed;
+            background-size: cover; overflow-x: hidden; line-height: 1.6;
+        }
+        body::before {
+            content: ''; position: fixed; inset: 0;
+            background-image: radial-gradient(rgba(30,200,192,0.04) 1px, transparent 1px);
+            background-size: 32px 32px; pointer-events: none; z-index: 0;
+        }
+        nav, main, footer { position: relative; z-index: 1; }
+        .lang-en { display: none; }
+
+        nav {
+            position: fixed; top: 0; left: 0; right: 0;
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 8px;
+            padding: 12px 24px; background: rgba(0,0,0,0.55);
+            backdrop-filter: blur(18px); border-bottom: 1px solid rgba(30,200,192,0.12); z-index: 1000;
+        }
+        .nav-brand { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.04em; color: #fff; text-decoration: none; text-shadow: 0 0 20px rgba(30,200,192,0.5); }
+        .nav-brand span { color: #1ec8c0; }
+        .nav-right { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+        .nav-link {
+            background: rgba(30,200,192,0.12); border: 1px solid rgba(30,200,192,0.4);
+            color: #8ef0e4; padding: 6px 13px; border-radius: 20px; text-decoration: none;
+            font-weight: 700; font-size: 0.8rem; letter-spacing: 0.03em; transition: 0.25s; white-space: nowrap;
+        }
+        .nav-link:hover { background: #1ec8c0; color: #fff; transform: translateY(-1px); }
+        #langSwitcher {
+            background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.3);
+            color: #fff; padding: 6px 13px; border-radius: 20px; cursor: pointer;
+            font-weight: 700; font-size: 0.8rem; letter-spacing: 0.04em; transition: 0.25s;
+        }
+        #langSwitcher:hover { background: #fff; color: #000; }
+
+        main { max-width: 920px; margin: 0 auto; padding: 120px 24px 60px; }
+        .blog-head { text-align: center; margin-bottom: 44px; }
+        .blog-head .page-tag {
+            display: inline-block; background: rgba(30,200,192,0.15);
+            border: 1px solid rgba(30,200,192,0.45); color: #8ef0e4;
+            padding: 5px 16px; border-radius: 20px; font-size: 0.78rem;
+            font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 18px;
+        }
+        .blog-head h1 {
+            font-size: clamp(2rem, 4.5vw, 2.8rem); font-weight: 900; line-height: 1.15;
+            background: linear-gradient(100deg, #fff 30%, #8ef0e4 70%, #1ec8c0 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+
+        /* Post */
+        .post { margin-bottom: 30px; }
+        .post-meta {
+            display: inline-block; font-size: 0.78rem; font-weight: 700;
+            letter-spacing: 0.06em; color: #8ef0e4; text-transform: uppercase;
+            background: rgba(30,200,192,0.1); border: 1px solid rgba(30,200,192,0.3);
+            padding: 4px 14px; border-radius: 20px; margin-bottom: 16px;
+        }
+        .post-title {
+            font-size: clamp(1.6rem, 3.6vw, 2.2rem); font-weight: 900; line-height: 1.2; margin-bottom: 20px;
+            background: linear-gradient(100deg, #fff 30%, #8ef0e4 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .intro-box {
+            background: rgba(10,22,42,0.8); border: 1.5px solid rgba(30,200,192,0.4);
+            border-radius: 16px; padding: 22px 26px; margin-bottom: 36px;
+            backdrop-filter: blur(14px); box-shadow: 0 8px 32px rgba(30,200,192,0.12);
+        }
+        .intro-box p { color: #c8d4e4; font-size: 0.98rem; line-height: 1.75; }
+
+        .section { margin-bottom: 38px; }
+        .section-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+        .section-head .ic { font-size: 1.4rem; line-height: 1; flex-shrink: 0; }
+        .section-head h2 {
+            font-size: clamp(1.2rem, 2.8vw, 1.55rem); font-weight: 900;
+            background: linear-gradient(100deg, #fff 30%, #8ef0e4 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .section > p { color: #c0cdda; font-size: 0.97rem; line-height: 1.75; margin-bottom: 12px; }
+        .section > p strong { color: #fff; }
+
+        .feat-list { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+        .feat-list li {
+            background: rgba(10,20,40,0.6); border: 1px solid rgba(30,200,192,0.16);
+            border-left: 3px solid rgba(30,200,192,0.55);
+            border-radius: 12px; padding: 13px 17px; backdrop-filter: blur(10px);
+            font-size: 0.94rem; color: #c8d4e2; line-height: 1.6;
+        }
+        .feat-list li strong { color: #8ef0e4; font-weight: 700; }
+        .feat-list li code {
+            background: rgba(0,0,0,0.4); padding: 1px 6px; border-radius: 5px;
+            font-family: 'Consolas', 'Courier New', monospace; font-size: 0.86em; color: #ffd080;
+        }
+        /* green accent variant (security / new feature) */
+        .feat-list.accent-green li { border-left-color: rgba(46,204,113,0.55); }
+        .feat-list.accent-green li strong { color: #7fe8a8; }
+        /* purple accent variant (look) */
+        .feat-list.accent-purple li { border-left-color: rgba(155,89,182,0.6); }
+        .feat-list.accent-purple li strong { color: #c8a8f0; }
+        /* coral accent (tentacle) */
+        .feat-list.accent-coral li { border-left-color: rgba(255,110,60,0.6); }
+        .feat-list.accent-coral li strong { color: #ffab8a; }
+
+        .highlight-box {
+            background: rgba(46,204,113,0.08); border: 1.5px solid rgba(46,204,113,0.4);
+            border-radius: 14px; padding: 18px 22px; margin: 6px 0 4px;
+        }
+        .highlight-box strong { color: #7fe8a8; }
+        .highlight-box p { color: #c8e4d2; font-size: 0.97rem; line-height: 1.7; }
+
+        .status-grid { display: flex; flex-direction: column; gap: 11px; }
+        .status-row {
+            background: rgba(10,20,40,0.6); border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px; padding: 13px 17px; backdrop-filter: blur(10px);
+            display: flex; align-items: flex-start; gap: 14px;
+        }
+        .status-badge {
+            flex-shrink: 0; font-size: 0.68rem; font-weight: 800;
+            letter-spacing: 0.06em; text-transform: uppercase;
+            padding: 4px 11px; border-radius: 20px; margin-top: 2px; white-space: nowrap;
+        }
+        .st-done { background: rgba(46,204,113,0.15); border: 1px solid rgba(46,204,113,0.5); color: #5de89a; }
+        .st-prog { background: rgba(30,200,192,0.12); border: 1px solid rgba(30,200,192,0.45); color: #8ef0e4; }
+        .st-redo { background: rgba(155,89,182,0.14); border: 1px solid rgba(155,89,182,0.5); color: #c8a8f0; }
+        .status-row .st-text { font-size: 0.93rem; color: #c8d4e2; line-height: 1.6; }
+        .status-row .st-text strong { color: #fff; }
+
+        .next-list { counter-reset: nx; list-style: none; display: flex; flex-direction: column; gap: 11px; }
+        .next-list li {
+            position: relative; padding: 13px 17px 13px 44px;
+            background: rgba(10,20,40,0.5); border: 1px solid rgba(30,200,192,0.14);
+            border-radius: 12px; font-size: 0.94rem; color: #c8d4e2; line-height: 1.6;
+        }
+        .next-list li::before {
+            counter-increment: nx; content: counter(nx);
+            position: absolute; left: 12px; top: 12px;
+            width: 24px; height: 24px; border-radius: 50%;
+            background: linear-gradient(135deg, #17b3aa, #0b7f7a); color: #fff;
+            font-weight: 800; font-size: 0.8rem;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .closing {
+            text-align: center; font-size: 1.05rem; color: #d8e4f0;
+            margin-top: 10px; padding: 18px; line-height: 1.7;
+        }
+        .closing strong { color: #8ef0e4; }
+
+        .post-divider {
+            display: flex; align-items: center; gap: 16px;
+            margin: 20px 0 36px; color: #556677; font-size: 0.8rem;
+            font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+        }
+        .post-divider::before, .post-divider::after {
+            content: ''; flex: 1; height: 1px;
+            background: linear-gradient(to right, transparent, rgba(30,200,192,0.25), transparent);
+        }
+
+        /* Callout */
+        .callout {
+            background: rgba(255,110,60,0.08); border: 1px solid rgba(255,110,60,0.35);
+            border-radius: 14px; padding: 20px 24px; margin-top: 40px; text-align: center;
+        }
+        .callout p { color: #e0d4c8; font-size: 0.97rem; line-height: 1.7; margin-bottom: 14px; }
+        .callout .donate-btn {
+            display: inline-flex; align-items: center; gap: 10px;
+            background: linear-gradient(135deg, #ff7043, #e8542e); color: #fff;
+            font-weight: 800; font-size: 1rem; text-decoration: none;
+            padding: 12px 28px; border-radius: 40px;
+            box-shadow: 0 8px 28px rgba(255,110,60,0.4); transition: transform 0.25s, filter 0.25s;
+        }
+        .callout .donate-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+
+        footer {
+            text-align: center; margin-top: 60px; padding: 30px 20px;
+            border-top: 1px solid rgba(30,200,192,0.1);
+        }
+        footer p { font-size: 0.85rem; color: #556677; line-height: 1.7; }
+        footer a { color: #4488bb; text-decoration: none; border-bottom: 1px solid rgba(68,136,187,0.3); transition: 0.2s; }
+        footer a:hover { color: #66aadd; border-color: rgba(100,170,220,0.6); }
+
+        @media (max-width: 640px) {
+            nav { padding: 10px 14px; }
+            .nav-brand { font-size: 1rem; }
+            .nav-link, #langSwitcher { font-size: 0.72rem; padding: 5px 10px; }
+            .nav-right { gap: 6px; }
+            main { padding: 130px 16px 40px; }
+            .intro-box { padding: 18px 16px; }
+            .status-row { flex-direction: column; gap: 8px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ── NAV ── -->
+    <nav>
+        <a href="index.html" class="nav-brand">Calamaro<span>OS</span></a>
+        <div class="nav-right">
+            <a href="index.html" class="nav-link">
+                <span class="lang-it">← Home</span>
+                <span class="lang-en">← Home</span>
+            </a>
+            <button id="langSwitcher">🌐 EN / IT</button>
+        </div>
+    </nav>
+
+    <main>
+        <!-- BLOG HEADER -->
+        <div class="blog-head">
+            <span class="page-tag">
+                <span class="lang-it">Blog · Aggiornamenti</span>
+                <span class="lang-en">Blog · Updates</span>
+            </span>
+            <h1>CalamaroOS Blog</h1>
+        </div>
+
+        <!-- ═══════ POST 22/11/2026 ═══════ -->
+        <article class="post">
+            <span class="post-meta">22/11/2026</span>
+            <h2 class="post-title">
+                <span class="lang-it">CalamaroOS: a che punto siamo</span>
+                <span class="lang-en">CalamaroOS: where we stand</span>
+            </h2>
+
+            <div class="intro-box">
+                <p>
+                    <span class="lang-it">In queste settimane stiamo rifinendo una per una tutte e 14 le ISO di CalamaroOS: 7 desktop (Plasma, XFCE, MATE, LXQt, LXDE, Cinnamon e GNOME), ciascuno con OpenRC e con systemd. Non aggiungiamo cose a caso: vogliamo che ogni ISO sia più affidabile, più curata e uguale alle altre nelle cose che contano.</span>
+                    <span class="lang-en">In these weeks we're refining all 14 CalamaroOS ISOs one by one: 7 desktops (Plasma, XFCE, MATE, LXQt, LXDE, Cinnamon and GNOME), each with OpenRC and systemd. We don't add things at random: we want every ISO to be more reliable, more polished and consistent with the others in the things that matter.</span>
+                </p>
+            </div>
+
+            <!-- Più controlli -->
+            <div class="section">
+                <div class="section-head">
+                    <span class="ic">🛡️</span>
+                    <h2>
+                        <span class="lang-it">Più controlli, più qualità</span>
+                        <span class="lang-en">More checks, more quality</span>
+                    </h2>
+                </div>
+                <p>
+                    <span class="lang-it">Il cuore di questo lavoro sono i sistemi di controllo che abbiamo messo nella costruzione delle ISO:</span>
+                    <span class="lang-en">At the heart of this work are the control systems we've built into the ISO build process:</span>
+                </p>
+                <ul class="feat-list">
+                    <li>
+                        <span class="lang-it"><strong>Guardiani durante il build:</strong> controllano che ogni correzione sia davvero dentro l'immagine. Se manca qualcosa, la ISO non viene prodotta.</span>
+                        <span class="lang-en"><strong>Build-time guardians:</strong> they verify every fix is actually inside the image. If something is missing, the ISO is not produced.</span>
+                    </li>
+                    <li>
+                        <span class="lang-it"><strong>Autocontrollo dello script di costruzione:</strong> prima di partire, lo script verifica di essere integro.</span>
+                        <span class="lang-en"><strong>Self-check of the build script:</strong> before starting, the script verifies its own integrity.</span>
+                    </li>
+                    <li>
+                        <span class="lang-it"><strong>Collaudo automatico del sistema installato:</strong> oltre 90 controlli su utente, pulizia dopo l'installazione, avvio, GRUB, lingua, servizi e altro ancora.</span>
+                        <span class="lang-en"><strong>Automatic testing of the installed system:</strong> over 90 checks on user, post-install cleanup, boot, GRUB, language, services and more.</span>
+                    </li>
+                </ul>
+                <p style="margin-top:14px;">
+                    <span class="lang-it">Ogni ISO viene installata e collaudata in macchina virtuale e su un PC reale, cambiando le condizioni: UEFI e BIOS, disco cifrato con LUKS, filesystem diversi, Modalità Sicura. Esce solo quando tutti i controlli sono verdi.</span>
+                    <span class="lang-en">Each ISO is installed and tested in a virtual machine and on a real PC, changing the conditions: UEFI and BIOS, LUKS-encrypted disk, different filesystems, Safe Mode. It ships only when all checks are green.</span>
+                </p>
+            </div>
+
+            <!-- Sicurezza -->
+            <div class="section">
+                <div class="section-head">
+                    <span class="ic">🔒</span>
+                    <h2>
+                        <span class="lang-it">Sicurezza, ma semplice</span>
+                        <span class="lang-en">Security, but simple</span>
+                    </h2>
+                </div>
+                <p>
+                    <span class="lang-it">Abbiamo aggiunto alcune protezioni che non chiedono niente all'utente:</span>
+                    <span class="lang-en">We've added some protections that ask nothing of the user:</span>
+                </p>
+                <ul class="feat-list accent-green">
+                    <li>
+                        <span class="lang-it"><strong>home private,</strong> che gli altri utenti non possono leggere;</span>
+                        <span class="lang-en"><strong>private home folders,</strong> that other users can't read;</span>
+                    </li>
+                    <li>
+                        <span class="lang-it"><strong>accesso SSH più prudente;</strong></span>
+                        <span class="lang-en"><strong>more cautious SSH access;</strong></span>
+                    </li>
+                    <li>
+                        <span class="lang-it"><strong>impostazioni di rete del kernel più sicure.</strong></span>
+                        <span class="lang-en"><strong>safer kernel network settings.</strong></span>
+                    </li>
+                </ul>
+                <p style="margin-top:14px;">
+                    <span class="lang-it">Più avanti arriverà anche un firewall. La regola resta sempre la stessa: sicurezza sì, ma senza complicare la vita a chi usa il computer.</span>
+                    <span class="lang-en">A firewall will come later too. The rule stays the same: security yes, but without complicating life for whoever uses the computer.</span>
+                </p>
+            </div>
+
+            <!-- Look -->
+            <div class="section">
+                <div class="section-head">
+                    <span class="ic">🎨</span>
+                    <h2>
+                        <span class="lang-it">Un look tutto nuovo</span>
+                        <span class="lang-en">A brand-new look</span>
+                    </h2>
+                </div>
+                <p>
+                    <span class="lang-it">CalamaroOS ha cambiato faccia, e lo vedrete arrivare con ogni nuovo rilascio:</span>
+                    <span class="lang-en">CalamaroOS has a new face, and you'll see it arrive with every new release:</span>
+                </p>
+                <ul class="feat-list accent-purple">
+                    <li>
+                        <span class="lang-it"><strong>sfondo scuro con il calamaro</strong> per il menu di avvio e per la schermata di accesso;</span>
+                        <span class="lang-en"><strong>dark squid background</strong> for the boot menu and the login screen;</span>
+                    </li>
+                    <li>
+                        <span class="lang-it"><strong>un wallpaper colorato</strong> per la scrivania;</span>
+                        <span class="lang-en"><strong>a colorful wallpaper</strong> for the desktop;</span>
+                    </li>
+                    <li>
+                        <span class="lang-it"><strong>un'icona nuova;</strong></span>
+                        <span class="lang-en"><strong>a new icon;</strong></span>
+                    </li>
+                    <li>
+                        <span class="lang-it"><strong>un installatore rinnovato,</strong> con barra laterale blu notte, slide in italiano e in inglese e pagina di benvenuto scura;</span>
+                        <span class="lang-en"><strong>a redesigned installer,</strong> with a midnight-blue sidebar, slides in Italian and English and a dark welcome page;</span>
+                    </li>
+                    <li>
+                        <span class="lang-it"><strong>temi chiaro e scuro</strong> tra cui scegliere, dove il desktop lo permette.</span>
+                        <span class="lang-en"><strong>light and dark themes</strong> to choose from, where the desktop allows it.</span>
+                    </li>
+                </ul>
+                <p style="margin-top:14px;">
+                    <span class="lang-it">Un solo marchio per tutte e 14 le edizioni.</span>
+                    <span class="lang-en">One single brand across all 14 editions.</span>
+                </p>
+            </div>
+
+            <!-- Cinnamon OpenRC -->
+            <div class="section">
+                <div class="section-head">
+                    <span class="ic">🍂</span>
+                    <h2>
+                        <span class="lang-it">Cinnamon OpenRC è pronta</span>
+                        <span class="lang-en">Cinnamon OpenRC is ready</span>
+                    </h2>
+                </div>
+                <div class="highlight-box">
+                    <p>
+                        <span class="lang-it">La prima edizione completa del nuovo giro è <strong>Cinnamon OpenRC</strong>, pubblicata il <strong>22 novembre</strong>. Seguiranno Cinnamon systemd, GNOME OpenRC e GNOME systemd, poi tutte le altre.</span>
+                        <span class="lang-en">The first complete edition of the new round is <strong>Cinnamon OpenRC</strong>, published on <strong>November 22</strong>. Next will come Cinnamon systemd, GNOME OpenRC and GNOME systemd, then all the others.</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Tentacle -->
+            <div class="section">
+                <div class="section-head">
+                    <span class="ic">🐙</span>
+                    <h2>
+                        <span class="lang-it">Tentacle: la manutenzione a portata di mano</span>
+                        <span class="lang-en">Tentacle: maintenance within reach</span>
+                    </h2>
+                </div>
+                <p>
+                    <span class="lang-it">Stiamo lavorando a <strong>Tentacle</strong>, uno strumento che aiuterà a tenere in ordine CalamaroOS. Con Tentacle sarà possibile:</span>
+                    <span class="lang-en">We're working on <strong>Tentacle</strong>, a tool that will help keep CalamaroOS tidy. With Tentacle you'll be able to:</span>
+                </p>
+                <ul class="feat-list accent-coral">
+                    <li>
+                        <span class="lang-it"><strong>aggiornare il sistema;</strong></span>
+                        <span class="lang-en"><strong>update the system;</strong></span>
+                    </li>
+                    <li>
+                        <span class="lang-it"><strong>cercare, installare e rimuovere programmi;</strong></span>
+                        <span class="lang-en"><strong>search, install and remove programs;</strong></span>
+                    </li>
+                    <li>
+                        <span class="lang-it"><strong>pulire i kernel vecchi;</strong></span>
+                        <span class="lang-en"><strong>clean up old kernels;</strong></span>
+                    </li>
+                    <li>
+                        <span class="lang-it"><strong>in futuro, installare i driver NVIDIA</strong> in modo guidato e sicuro.</span>
+                        <span class="lang-en"><strong>in the future, install NVIDIA drivers</strong> in a guided, safe way.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- ArtCraft -->
+            <div class="section">
+                <div class="section-head">
+                    <span class="ic">🎭</span>
+                    <h2>
+                        <span class="lang-it">Novità: il repository ArtCraft</span>
+                        <span class="lang-en">New: the ArtCraft repository</span>
+                    </h2>
+                </div>
+                <p>
+                    <span class="lang-it">Dalla prossima ISO, <strong>Cinnamon systemd</strong>, in GNOME Software e Discover troverete anche il repository Flatpak di <strong>ArtCraft</strong>. È una raccolta di applicazioni creative open source, nate come alternative libere a programmi commerciali molto conosciuti. Aggiungiamo solo la sorgente, non installiamo niente: siete voi a scegliere cosa provare. Se non vi interessa, potete ignorarla o disattivarla con un clic.</span>
+                    <span class="lang-en">From the next ISO, <strong>Cinnamon systemd</strong>, in GNOME Software and Discover you'll also find the <strong>ArtCraft</strong> Flatpak repository. It's a collection of open-source creative apps, born as free alternatives to well-known commercial software. We only add the source, we install nothing: you choose what to try. If it's not for you, you can ignore it or disable it with one click.</span>
+                </p>
+            </div>
+
+            <p class="closing">
+                <span class="lang-it">Grazie a chi ci segue e prova CalamaroOS. <strong>Il calamaro cresce!</strong> 🦑</span>
+                <span class="lang-en">Thanks to everyone who follows and tries CalamaroOS. <strong>The squid is growing!</strong> 🦑</span>
+            </p>
+        </article>
+
+        <!-- ═══════ DIVIDER ═══════ -->
+        <div class="post-divider">
+            <span class="lang-it">Post precedenti</span>
+            <span class="lang-en">Previous posts</span>
+        </div>
+
+        <!-- ═══════ POST 02/11/2026 ═══════ -->
+        <article class="post">
+            <span class="post-meta">02/11/2026</span>
+            <h2 class="post-title">
+                <span class="lang-it">A che punto è CalamaroOS</span>
+                <span class="lang-en">Where CalamaroOS stands</span>
+            </h2>
+
+            <div class="intro-box">
+                <p>
+                    <span class="lang-it">In queste settimane stiamo portando tutte e 14 le edizioni allo stesso livello. Ogni correzione trovata su un'edizione viene applicata a tutte, e ogni ISO deve passare gli stessi controlli. L'obiettivo è che non ci siano più differenze di qualità fra un desktop e l'altro.</span>
+                    <span class="lang-en">In these weeks we're bringing all 14 editions up to the same level. Every fix found on one edition is applied to all of them, and every ISO must pass the same checks. The goal is that there are no more quality differences from one desktop to another.</span>
+                </p>
+            </div>
+
+            <div class="section">
+                <div class="section-head">
+                    <span class="ic">✨</span>
+                    <h2>
+                        <span class="lang-it">Cosa nota l'utente</span>
+                        <span class="lang-en">What the user notices</span>
+                    </h2>
+                </div>
+                <ul class="feat-list">
+                    <li>
+                        <span class="lang-it"><strong>Fuso orario giusto.</strong> L'installer usa il tuo fuso orario e, se non c'è rete, ripiega su <code>Europe/Rome</code>.</span>
+                        <span class="lang-en"><strong>Correct time zone.</strong> The installer uses your time zone and, with no network, falls back to <code>Europe/Rome</code>.</span>
+                    </li>
+                    <li>
+                        <span class="lang-it"><strong>Pulsanti di Calamares funzionanti,</strong> sistema installato pulito, un solo gestore di rete.</span>
+                        <span class="lang-en"><strong>Working Calamares buttons,</strong> clean installed system, a single network manager.</span>
+                    </li>
+                    <li>
+                        <span class="lang-it"><strong>Disco cifrato (LUKS)</strong> con swap cifrata, Safe Mode per le schede video, tema scuro coerente.</span>
+                        <span class="lang-en"><strong>Encrypted disk (LUKS)</strong> with encrypted swap, Safe Mode for graphics cards, consistent dark theme.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <div class="section-head">
+                    <span class="ic">📊</span>
+                    <h2>
+                        <span class="lang-it">Metodo e collaudo</span>
+                        <span class="lang-en">Method and testing</span>
+                    </h2>
+                </div>
+                <p>
+                    <span class="lang-it">Ogni ISO viene installata due volte — in macchina virtuale e su un PC reale — con avvio BIOS, Safe Mode, disco cifrato e un altro sistema accanto. Dopo il secondo avvio, un controllo automatico verifica oltre 70 punti del sistema installato. Una ISO si pubblica solo se non ci sono errori.</span>
+                    <span class="lang-en">Each ISO is installed twice — in a virtual machine and on a real PC — with BIOS boot, Safe Mode, an encrypted disk and another OS alongside. After the second boot, an automatic check verifies over 70 points of the installed system. An ISO is published only if there are no errors.</span>
+                </p>
+            </div>
+        </article>
+
+        <!-- CALLOUT DONATE -->
+        <div class="callout">
+            <p>
+                <span class="lang-it">☕ Se vuoi sostenere il progetto, trovi il pulsante <strong>Dona</strong> in alto. Ogni contributo aiuta a tenere la barra dritta.</span>
+                <span class="lang-en">☕ If you'd like to support the project, you'll find the <strong>Donate</strong> button at the top. Every contribution helps us keep our course steady.</span>
+            </p>
+            <a href="https://ko-fi.com/B1C1247WTD" target="_blank" rel="noopener" class="donate-btn">
+                <span class="lang-it">Sostieni il progetto</span>
+                <span class="lang-en">Support the project</span>
+            </a>
+        </div>
+    </main>
+
+    <footer>
+        <p>
+            <span class="lang-it">Hai bisogno di aiuto? Apri una segnalazione su</span>
+            <span class="lang-en">Need help? Open an issue on</span>
+            <a href="https://sourceforge.net/projects/calamaroos/" target="_blank">SourceForge</a>
+        </p>
+        <p style="margin-top:12px;">CalamaroOS · 2026 · <a href="index.html"><span class="lang-it">Torna alla home</span><span class="lang-en">Back to home</span></a></p>
+    </footer>
+
+    <script>
+        const langSwitcher = document.getElementById('langSwitcher');
+        let currentLang = 'it';
+        function applyLanguage(lang) {
+            document.querySelectorAll('.lang-it').forEach(el => el.style.display = lang === 'it' ? 'inline' : 'none');
+            document.querySelectorAll('.lang-en').forEach(el => el.style.display = lang === 'en' ? 'inline' : 'none');
+            document.documentElement.lang = lang;
+        }
+        applyLanguage('it');
+        langSwitcher.addEventListener('click', () => {
+            currentLang = currentLang === 'it' ? 'en' : 'it';
+            applyLanguage(currentLang);
+        });
+    </script>
+
+</body>
+</html>
