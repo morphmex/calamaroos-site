@@ -1512,6 +1512,17 @@
         .why-card strong { color: #8ef0e4; font-size: 0.92rem; }
         .why-ico { font-size: 1.7rem; line-height: 1.2; }
         @media (max-width: 560px) { .why-grid { grid-template-columns: 1fr; } }
+        .hero-artcraft {
+            max-width: 720px; margin: -8px auto 28px;
+            display: flex; gap: 14px; align-items: flex-start; text-align: left;
+            background: linear-gradient(135deg, rgba(219,112,190,0.10), rgba(30,200,192,0.08));
+            border: 1px solid rgba(219,112,190,0.35);
+            border-radius: 16px; padding: 14px 18px;
+            font-size: 0.9rem; line-height: 1.6; color: #c8d8e0;
+        }
+        .hero-artcraft strong { color: #f0a8dc; }
+        .ac-ico { font-size: 1.7rem; line-height: 1.2; }
+        .pill-artcraft { border-color: rgba(219,112,190,0.45); color: #f0a8dc; background: rgba(219,112,190,0.1); }
     </style>
 </head>
 <body>
@@ -1556,17 +1567,25 @@
         <p class="hero-motto">Powered by Community, Inspired by the Deep</p>
         <p class="hero-sub">
             <span class="lang-it">
-                Una distribuzione universale costruita su <strong style="color:#8ef0e4">Gentoo Stage 3 + Systemd</strong>, ora disponibile anche con <strong style="color:#c8a8f0">OpenRC</strong> su tutte le edizioni, e l'installer grafico <strong style="color:#8ef0e4">Calamares</strong> per rendere Gentoo accessibile a chiunque. Ogni edizione include <strong style="color:#8ef0e4">Flatpak</strong>, i repository della community <strong style="color:#8ef0e4">GURU</strong>, <strong style="color:#ffab8a">Brave</strong> e <strong style="color:#a8d0f0">LibreWolf</strong> abilitati di default, <strong style="color:#8ef0e4">cifratura del disco</strong> in installazione, rilevamento automatico di altri sistemi operativi installati (<strong style="color:#8ef0e4">OS Prober</strong>) e supporto a <strong style="color:#8ef0e4">EXT4 · BTRFS · XFS · F2FS</strong>. <strong style="color:#8ef0e4">7 ambienti desktop</strong> tra cui scegliere: la potenza di Gentoo, senza barriere — e una volta installato, personalizzi tutto secondo le tue esigenze.
+                Una distribuzione universale costruita su <strong style="color:#8ef0e4">Gentoo Stage 3</strong>, disponibile con <strong style="color:#8ef0e4">Systemd</strong> e <strong style="color:#c8a8f0">OpenRC</strong> su tutte le edizioni, e l'installer grafico <strong style="color:#8ef0e4">Calamares</strong> per rendere Gentoo accessibile a chiunque. Ogni edizione include <strong style="color:#8ef0e4">Flatpak</strong>, i repository della community <strong style="color:#8ef0e4">GURU</strong>, <strong style="color:#ffab8a">Brave</strong> e <strong style="color:#a8d0f0">LibreWolf</strong> abilitati di default, <strong style="color:#8ef0e4">cifratura del disco</strong> in installazione, rilevamento automatico di altri sistemi operativi installati (<strong style="color:#8ef0e4">OS Prober</strong>) e supporto a <strong style="color:#8ef0e4">EXT4 · BTRFS · XFS · F2FS</strong>. <strong style="color:#8ef0e4">7 ambienti desktop</strong> tra cui scegliere: la potenza di Gentoo, senza barriere — e una volta installato, personalizzi tutto secondo le tue esigenze.
             </span>
             <span class="lang-en">
-                A universal distribution built on <strong style="color:#8ef0e4">Gentoo Stage 3 + Systemd</strong>, now also available with <strong style="color:#c8a8f0">OpenRC</strong> on every edition, and the <strong style="color:#8ef0e4">Calamares</strong> graphical installer to make Gentoo accessible to everyone. Every edition ships with <strong style="color:#8ef0e4">Flatpak</strong>, the community <strong style="color:#8ef0e4">GURU</strong>, <strong style="color:#ffab8a">Brave</strong> and <strong style="color:#a8d0f0">LibreWolf</strong> repositories enabled by default, <strong style="color:#8ef0e4">disk encryption</strong> at install, automatic detection of other installed operating systems (<strong style="color:#8ef0e4">OS Prober</strong>) and support for <strong style="color:#8ef0e4">EXT4 · BTRFS · XFS · F2FS</strong>. <strong style="color:#8ef0e4">7 desktop environments</strong> to choose from: the power of Gentoo, without barriers — and once installed, you customize everything to your needs.
+                A universal distribution built on <strong style="color:#8ef0e4">Gentoo Stage 3</strong>, available with <strong style="color:#8ef0e4">Systemd</strong> and <strong style="color:#c8a8f0">OpenRC</strong> on every edition, and the <strong style="color:#8ef0e4">Calamares</strong> graphical installer to make Gentoo accessible to everyone. Every edition ships with <strong style="color:#8ef0e4">Flatpak</strong>, the community <strong style="color:#8ef0e4">GURU</strong>, <strong style="color:#ffab8a">Brave</strong> and <strong style="color:#a8d0f0">LibreWolf</strong> repositories enabled by default, <strong style="color:#8ef0e4">disk encryption</strong> at install, automatic detection of other installed operating systems (<strong style="color:#8ef0e4">OS Prober</strong>) and support for <strong style="color:#8ef0e4">EXT4 · BTRFS · XFS · F2FS</strong>. <strong style="color:#8ef0e4">7 desktop environments</strong> to choose from: the power of Gentoo, without barriers — and once installed, you customize everything to your needs.
             </span>
         </p>
+        <div class="hero-artcraft">
+            <span class="ac-ico">🎭</span>
+            <p>
+                <span class="lang-it"><strong>In arrivo su tutte le ISO: il repository ArtCraft.</strong> Una raccolta di applicazioni creative open source, nate come alternative libere a programmi commerciali molto conosciuti. La trovi in GNOME Software e Discover, a partire dalla prossima Cinnamon systemd. Aggiungiamo solo la sorgente, non installiamo niente: sei tu a scegliere cosa provare.</span>
+                <span class="lang-en"><strong>Coming to every ISO: the ArtCraft repository.</strong> A collection of open-source creative apps, born as free alternatives to well-known commercial software. You'll find it in GNOME Software and Discover, starting with the next Cinnamon systemd. We only add the source, we install nothing: you choose what to try.</span>
+            </p>
+        </div>
         <div class="hero-pills">
             <span class="pill">Gentoo Stage 3</span>
             <span class="pill pill-init">Systemd · OpenRC</span>
             <span class="pill">Calamares</span>
             <span class="pill">Flatpak</span>
+            <span class="pill pill-artcraft">🎭 ArtCraft</span>
             <span class="pill">Repository GURU + Brave + LibreWolf</span>
             <span class="pill">Cifratura disco</span>
             <span class="pill">Rileva altri OS</span>
