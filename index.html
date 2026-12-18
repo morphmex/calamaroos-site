@@ -106,6 +106,12 @@
         .donate-opt-kofi:hover { background: #ff7043; color: #fff; }
         .donate-opt-sponsor { color: #f0a8dc; background: rgba(219,112,190,0.1); }
         .donate-opt-sponsor:hover { background: #db70be; color: #fff; }
+        /* Menu Guide (stesso meccanismo del menu Dona) */
+        .nav-guide { cursor: pointer; font-family: inherit; }
+        .nav-guide:hover, .nav-guide.open { background: #1ec8c0; color: #fff; }
+        .nav-guide-menu { border-color: rgba(30,200,192,0.4); min-width: 200px; left: 0; right: auto; }
+        .guide-opt { color: #8ef0e4; background: rgba(30,200,192,0.1); }
+        .guide-opt:hover { background: #1ec8c0; color: #fff; }
         .nav-news {
             background: rgba(46,204,113,0.12);
             border-color: rgba(46,204,113,0.45);
@@ -1536,9 +1542,19 @@
                 <span class="lang-it">📝 Blog</span>
                 <span class="lang-en">📝 Blog</span>
             </a>
-            <a href="nvidia.html" class="nav-link" id="nvidiaLink">
-                <span class="lang-it">📘 Guida NVIDIA</span>
-                <span class="lang-en">📘 NVIDIA Guide</span>
+            <div class="nav-donate-wrap">
+                <button type="button" class="nav-link nav-guide" id="guideToggle" aria-haspopup="true" aria-expanded="false">
+                    <span class="lang-it">📘 Guide ▾</span>
+                    <span class="lang-en">📘 Guides ▾</span>
+                </button>
+                <div class="nav-donate-menu nav-guide-menu" id="guideMenu">
+                    <a href="nvidia.html" class="donate-opt guide-opt" id="nvidiaLink"><span class="lang-it">🟩 Driver NVIDIA</span><span class="lang-en">🟩 NVIDIA drivers</span></a>
+                    <a href="grub.html" class="donate-opt guide-opt"><span class="lang-it">🧭 Aggiornare GRUB</span><span class="lang-en">🧭 Updating GRUB</span></a>
+                </div>
+            </div>
+            <a href="verifica.html" class="nav-link">
+                <span class="lang-it">🔐 Verifica ISO</span>
+                <span class="lang-en">🔐 Verify ISO</span>
             </a>
             <div class="nav-donate-wrap">
                 <button type="button" class="nav-link nav-donate" id="donateToggle" aria-haspopup="true" aria-expanded="false">
@@ -1573,11 +1589,12 @@
                 A universal distribution built on <strong style="color:#8ef0e4">Gentoo Stage 3</strong>, available with <strong style="color:#8ef0e4">Systemd</strong> and <strong style="color:#c8a8f0">OpenRC</strong> on every edition, and the <strong style="color:#8ef0e4">Calamares</strong> graphical installer to make Gentoo accessible to everyone. Every edition ships with <strong style="color:#8ef0e4">Flatpak</strong>, the community <strong style="color:#8ef0e4">GURU</strong>, <strong style="color:#ffab8a">Brave</strong> and <strong style="color:#a8d0f0">LibreWolf</strong> repositories enabled by default, <strong style="color:#8ef0e4">disk encryption</strong> at install, automatic detection of other installed operating systems (<strong style="color:#8ef0e4">OS Prober</strong>) and support for <strong style="color:#8ef0e4">EXT4 · BTRFS · XFS · F2FS</strong>. <strong style="color:#8ef0e4">7 desktop environments</strong> to choose from: the power of Gentoo, without barriers — and once installed, you customize everything to your needs.
             </span>
         </p>
+        <!-- ArtCraft: quando la LXDE OpenRC 1813 è su SourceForge, aggiungere «e LXDE OpenRC» / "and LXDE OpenRC" (Collaudo n. 12, 18/12). -->
         <div class="hero-artcraft">
             <span class="ac-ico">🎭</span>
             <p>
-                <span class="lang-it"><strong>In arrivo su tutte le ISO: il repository ArtCraft.</strong> Una raccolta di applicazioni creative open source, nate come alternative libere a programmi commerciali molto conosciuti. La trovi in GNOME Software e Discover, a partire dalla prossima Cinnamon systemd. Aggiungiamo solo la sorgente, non installiamo niente: sei tu a scegliere cosa provare.</span>
-                <span class="lang-en"><strong>Coming to every ISO: the ArtCraft repository.</strong> A collection of open-source creative apps, born as free alternatives to well-known commercial software. You'll find it in GNOME Software and Discover, starting with the next Cinnamon systemd. We only add the source, we install nothing: you choose what to try.</span>
+                <span class="lang-it"><strong>Il repository ArtCraft.</strong> Una raccolta di applicazioni creative open source, nate come alternative libere a programmi commerciali molto conosciuti. La trovi in GNOME Software e Discover: è già nelle edizioni Cinnamon systemd e GNOME (OpenRC e systemd); nelle altre arriva con il prossimo aggiornamento. Aggiungiamo solo la sorgente, non installiamo niente: sei tu a scegliere cosa provare.</span>
+                <span class="lang-en"><strong>The ArtCraft repository.</strong> A collection of open-source creative apps, born as free alternatives to well-known commercial software. You'll find it in GNOME Software and Discover: it is already in the Cinnamon systemd and GNOME (OpenRC and systemd) editions; the others get it with their next update. We only add the source, we install nothing: you choose what to try.</span>
             </p>
         </div>
         <div class="hero-pills">
@@ -2115,7 +2132,7 @@
                 ['Applicazioni integrate curate (Nemo, ecc.)', 'Curated integrated apps (Nemo, etc.)'],
                 ['Ottimo per utenti che arrivano da Windows', 'Great for users coming from Windows'],
             ],
-            systemd: '2026-08-06', openrc: '2026-08-10',
+            systemd: '2026-11-27', openrc: '2026-11-22',
         },
         {
             id: 'gnome', name: 'GNOME', icon: '👣',
@@ -2128,7 +2145,7 @@
                 ['Wayland nativo, animazioni fluide', 'Native Wayland, smooth animations'],
                 ['Focus totale sulla produttività', 'Total focus on productivity'],
             ],
-            systemd: '2026-08-06', openrc: '2026-08-24',
+            systemd: '2026-12-11', openrc: '2026-12-06',
         },
         {
             id: 'lxde', name: 'LXDE', icon: '🪶',
@@ -2140,7 +2157,8 @@
                 ['Perfetto per hardware datato', 'Perfect for older hardware'],
                 ['Reattivo anche su VM', 'Responsive even on VMs'],
             ],
-            systemd: '2026-08-06', openrc: '2026-07-26',
+            // LXDE OpenRC: 2026-12-17 quando la ISO è su SourceForge (Collaudo n. 12, 18/12); fino ad allora la data vecchia.
+            systemd: '2026-11-08', openrc: '2026-07-26',
         },
         {
             id: 'lxqt', name: 'LXQt', icon: '⚡',
@@ -2152,7 +2170,7 @@
                 ['Consumi ridotti · avvio rapido', 'Low usage · fast boot'],
                 ['Ideale per hardware modesto', 'Ideal for modest hardware'],
             ],
-            systemd: '2026-08-06', openrc: '2026-07-25',
+            systemd: '2026-11-08', openrc: '2026-11-14',
         },
         {
             id: 'mate', name: 'MATE', icon: '🌿',
@@ -2164,7 +2182,7 @@
                 ['Workflow tradizionale e produttivo', 'Traditional, productive workflow'],
                 ['Basso consumo di risorse', 'Low resource usage'],
             ],
-            systemd: '2026-08-06', openrc: '2026-07-21',
+            systemd: '2026-11-08', openrc: '2026-11-18',
         },
         {
             id: 'plasma', name: 'KDE Plasma', icon: '🖥️',
@@ -2173,10 +2191,9 @@
             desc_en: "Modern, feature-rich desktop. KDE Plasma offers smooth animations and extreme customizability. The first edition to receive the OpenRC flavor. This release fixes automatic localization at boot on the installed system.",
             features: [
                 ['Massima personalizzazione', 'Maximum customization'],
-                ['Massima personalizzazione', 'Maximum customization'],
                 ['Fix localizzazione automatica all\'avvio', 'Automatic localization fix at boot'],
             ],
-            systemd: '2026-08-06', openrc: '2026-07-05',
+            systemd: '2026-11-06', openrc: '2026-11-15',
         },
         {
             id: 'xfce', name: 'XFCE', icon: '🪟',
@@ -2188,7 +2205,7 @@
                 ['Ottimo per hardware datato', 'Great for older hardware'],
                 ['Bilanciato tra leggerezza e completezza', 'Balanced between lightness and completeness'],
             ],
-            systemd: '2026-08-06', openrc: '2026-07-18',
+            systemd: '2026-11-07', openrc: '2026-11-19',
         },
     ];
 
@@ -2341,6 +2358,21 @@
                 if (!m.contains(e.target) && e.target !== t) close();
             });
             document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
+            // Menu Guide: stesso comportamento del menu Dona
+            const gt = document.getElementById('guideToggle');
+            const gm = document.getElementById('guideMenu');
+            if (gt && gm) {
+                const gclose = function(){ gm.classList.remove('open'); gt.classList.remove('open'); gt.setAttribute('aria-expanded','false'); };
+                gt.addEventListener('click', function(e){
+                    e.stopPropagation(); close();
+                    const open = gm.classList.toggle('open');
+                    gt.classList.toggle('open', open);
+                    gt.setAttribute('aria-expanded', open ? 'true' : 'false');
+                });
+                t.addEventListener('click', gclose);
+                document.addEventListener('click', function(e){ if (!gm.contains(e.target) && !gt.contains(e.target)) gclose(); });
+                document.addEventListener('keydown', function(e){ if (e.key === 'Escape') gclose(); });
+            }
             // Cliccando la striscia "Sostienici" si apre il menu Dona (Ko-fi / GitHub Sponsors)
             const tk = document.getElementById('donateTicker');
             if (tk) tk.addEventListener('click', function(e){

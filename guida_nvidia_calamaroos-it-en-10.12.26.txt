@@ -1,0 +1,154 @@
+===============================================================================
+                       CALAMAROOS - NVIDIA DRIVER GUIDE
+===============================================================================
+
+-------------------------------------------------------------------------------
+🇮🇹 VERSIONE ITALIANA
+-------------------------------------------------------------------------------
+
+1) Configurazione di Portage & Masking
+Modifica il file make.conf per accettare le licenze necessarie e impostare la tua scheda video:
+# nano /etc/portage/make.conf
+
+Aggiungi o modifica le seguenti righe (rimuovendo i vecchi driver video):
+ACCEPT_LICENSE="*"
+VIDEO_CARDS="nvidia"
+
+Visto che la serie di driver 595 ha problemi noti con la GTX 1070, blocca le versioni successive alla 580:
+# echo ">=x11-drivers/nvidia-drivers-595" >> /etc/portage/package.mask/nvidia-drivers
+
+Abilita il flag dist-kernel per fare in modo che i driver si ricompilino automaticamente ad ogni aggiornamento del kernel:
+# echo "x11-drivers/nvidia-drivers dist-kernel" >> /etc/portage/package.use/nvidia-drivers
+
+
+2) Rimozione Mirata e Disinstallazione dei Vecchi Driver
+Per evitare che un depclean generico rimuova componenti fondamentali del sistema, disinstalliamo i vecchi driver grafici in modo chirurgico:
+
+# 1. Rimuove i vecchi driver grafici dal file world
+# emerge --deselect x11-drivers/xf86-video-amdgpu x11-drivers/xf86-video-ati x11-drivers/xf86-video-nouveau
+
+# 2. Disinstalla fisicamente ed esclusivamente i driver video deselezionati (evita depclean generici!)
+# emerge --unmerge x11-drivers/xf86-video-amdgpu x11-drivers/xf86-video-ati x11-drivers/xf86-video-nouveau
+
+# 3. Ricompila in sicurezza i pacchetti legati alle vecchie librerie preservate (es. fwupd)
+# emerge @preserved-rebuild
+
+
+3) Installazione dei Driver NVIDIA
+Ora aggiorna il world per installare i driver NVIDIA corretti:
+# emerge -DNuag @world
+
+Nota: Se aggiorni il kernel durante questa fase, reinstalla i driver sul kernel attivo con:
+# emerge --oneshot x11-drivers/nvidia-drivers
+
+
+4) Configurazione di Xorg & Blacklist di Nouveau
+Genera la configurazione di Xorg:
+# nvidia-xconfig
+
+Metti completamente in blacklist il driver open-source nouveau creando il file di configurazione per modprobe:
+# nano /etc/modprobe.d/blacklist-nouveau.conf
+
+Inserisci:
+blacklist nouveau
+options nouveau modeset=0
+
+
+5) Configurazione di Dracut (Initramfs)
+Escludi definitivamente Nouveau dal tuo initramfs e carica la configurazione di blacklist:
+# nano /etc/dracut.conf.d/nouveau.conf
+
+Inserisci:
+omit_drivers+=" nouveau "
+install_optional_items+=" /etc/modprobe.d/blacklist-nouveau.conf "
+hostonly="yes"
+
+
+6) Parametri del Kernel & Generazione Finale
+Apri il file di configurazione di GRUB:
+# nano /etc/default/grub
+
+Trova la riga GRUB_CMDLINE_LINUX_DEFAULT e impostala come segue per disattivare Nouveau e forzare il modesetting NVIDIA:
+GRUB_CMDLINE_LINUX_DEFAULT="rw quiet splash nouveau.modeset=0 rd.driver.blacklist=nouveau nvidia-drm.modeset=1"
+
+Rigenera l'initramfs, aggiorna GRUB e riavvia la macchina:
+# dracut -f
+# grub-mkconfig -o /boot/grub/grub.cfg
+# reboot
+
+
+===============================================================================
+
+-------------------------------------------------------------------------------
+🇬🇧 ENGLISH VERSION
+-------------------------------------------------------------------------------
+
+1) Portage Configuration & Masking
+Edit your make.conf to accept licenses and target your specific video card architecture:
+# nano /etc/portage/make.conf
+
+Add or modify the following lines (removing old video targets):
+ACCEPT_LICENSE="*"
+VIDEO_CARDS="nvidia"
+
+Since the 595 driver series is known to cause issues with the GTX 1070, mask everything starting from version 595:
+# echo ">=x11-drivers/nvidia-drivers-595" >> /etc/portage/package.mask/nvidia-drivers
+
+Enable the dist-kernel USE flag so the Nvidia drivers rebuild automatically upon kernel updates:
+# echo "x11-drivers/nvidia-drivers dist-kernel" >> /etc/portage/package.use/nvidia-drivers
+
+
+2) Targeted Removal & Uninstallation of Old Drivers
+To prevent a generic depclean from aggressively removing core system packages, surgically uninstall the old graphics drivers:
+
+# 1. Remove old graphic drivers from the world file
+# emerge --deselect x11-drivers/xf86-video-amdgpu x11-drivers/xf86-video-ati x11-drivers/xf86-video-nouveau
+
+# 2. Physically and exclusively uninstall the deselected video drivers (avoids generic depclean!)
+# emerge --unmerge x11-drivers/xf86-video-amdgpu x11-drivers/xf86-video-ati x11-drivers/xf86-video-nouveau
+
+# 3. Safely rebuild system packages linked to old preserved libraries (e.g., fwupd)
+# emerge @preserved-rebuild
+
+
+3) Installing NVIDIA Drivers
+Update your world profile to install the correct NVIDIA drivers:
+# emerge -DNuag @world
+
+Note: If the kernel gets updated during this process, manually rebuild the drivers for the active kernel using:
+# emerge --oneshot x11-drivers/nvidia-drivers
+
+
+4) Xorg Configuration & Nouveau Blacklist
+Generate the Xorg configuration file:
+# nvidia-xconfig
+
+Blacklist the open-source nouveau driver completely by creating a modprobe configuration file:
+# nano /etc/modprobe.d/blacklist-nouveau.conf
+
+Add the following content:
+blacklist nouveau
+options nouveau modeset=0
+
+
+5) Dracut Configuration (Initramfs)
+Ensure Nouveau is explicitly excluded from your initramfs and include your modprobe blacklist file:
+# nano /etc/dracut.conf.d/nouveau.conf
+
+Add the following content:
+omit_drivers+=" nouveau "
+install_optional_items+=" /etc/modprobe.d/blacklist-nouveau.conf "
+hostonly="yes"
+
+
+6) Kernel Parameters & Final Generation
+Open your GRUB configuration file:
+# nano /etc/default/grub
+
+Locate the GRUB_CMDLINE_LINUX_DEFAULT line and adjust it to completely disable Nouveau and force NVIDIA modesetting:
+GRUB_CMDLINE_LINUX_DEFAULT="rw quiet splash nouveau.modeset=0 rd.driver.blacklist=nouveau nvidia-drm.modeset=1"
+
+Regenerate your initramfs, update your GRUB menu, and reboot:
+# dracut -f
+# grub-mkconfig -o /boot/grub/grub.cfg
+# reboot

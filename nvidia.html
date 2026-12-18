@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/png" href="logo.png">
     <title>Guida NVIDIA | CalamaroOS</title>
+    <!-- Pagina generata da strumenti/genera-guide.py: il testo viene dalla fonte approvata, non modificarlo a mano. -->
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         body, html {
@@ -48,31 +49,31 @@
         main { max-width: 920px; margin: 0 auto; padding: 120px 24px 60px; }
         .page-header { text-align: center; margin-bottom: 50px; }
         .page-tag {
-            display: inline-block; background: rgba(118,185,0,0.15);
-            border: 1px solid rgba(118,185,0,0.45); color: #a8d860;
+            display: inline-block; background: rgba(30,200,192,0.15);
+            border: 1px solid rgba(30,200,192,0.45); color: #8ef0e4;
             padding: 5px 16px; border-radius: 20px; font-size: 0.78rem;
             font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 18px;
         }
         .page-title {
             font-size: clamp(2rem, 4.5vw, 2.8rem); font-weight: 900; line-height: 1.15;
-            background: linear-gradient(100deg, #fff 30%, #b3e670 70%, #76b900 100%);
+            background: linear-gradient(100deg, #fff 30%, #8ef0e4 70%, #1ec8c0 100%);
             -webkit-background-clip: text; -webkit-text-fill-color: transparent;
             background-clip: text; margin-bottom: 16px;
         }
         .page-sub { font-size: 1.05rem; color: #c8d8e8; max-width: 640px; margin: 0 auto; }
 
         .intro-box {
-            background: rgba(15,30,15,0.8); border: 1.5px solid rgba(118,185,0,0.4);
+            background: rgba(5,20,30,0.8); border: 1.5px solid rgba(30,200,192,0.4);
             border-radius: 16px; padding: 24px 28px; margin-bottom: 40px;
-            backdrop-filter: blur(14px); box-shadow: 0 8px 32px rgba(118,185,0,0.12);
+            backdrop-filter: blur(14px); box-shadow: 0 8px 32px rgba(30,200,192,0.12);
         }
-        .intro-box h3 { color: #a8d860; font-size: 1.05rem; font-weight: 800; margin-bottom: 10px; letter-spacing: 0.02em; }
-        .intro-box p { color: #c8d8b8; font-size: 0.95rem; line-height: 1.7; }
+        .intro-box h3 { color: #8ef0e4; font-size: 1.05rem; font-weight: 800; margin-bottom: 10px; letter-spacing: 0.02em; }
+        .intro-box p { color: #c8d8e8; font-size: 0.95rem; line-height: 1.7; }
         .intro-box code, .step-desc code, .warning-box code, .intro-box code {
             background: rgba(0,0,0,0.4); padding: 1px 7px; border-radius: 5px;
             font-family: 'Consolas', 'Courier New', monospace; font-size: 0.88em;
         }
-        .intro-box code { color: #b3e670; }
+        .intro-box code { color: #8ef0e4; }
 
         .steps { display: flex; flex-direction: column; gap: 24px; }
         .step {
@@ -84,11 +85,11 @@
         .step-header { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
         .step-number {
             width: 38px; height: 38px; border-radius: 10px;
-            background: linear-gradient(135deg, #76b900, #5a8c00); color: #fff;
+            background: linear-gradient(135deg, #1ec8c0, #0e8f8a); color: #fff;
             font-weight: 800; font-size: 1.1rem; display: flex; align-items: center;
-            justify-content: center; flex-shrink: 0; box-shadow: 0 4px 14px rgba(118,185,0,0.35);
+            justify-content: center; flex-shrink: 0; box-shadow: 0 4px 14px rgba(30,200,192,0.35);
         }
-        .step-title { font-size: 1.18rem; font-weight: 700; color: #b3e670; line-height: 1.3; }
+        .step-title { font-size: 1.18rem; font-weight: 700; color: #8ef0e4; line-height: 1.3; }
         .step-desc { color: #c8d0dc; font-size: 0.96rem; line-height: 1.7; margin-bottom: 14px; }
         .step-desc:last-child { margin-bottom: 0; }
         .step-desc code { color: #ffd080; }
@@ -96,11 +97,11 @@
 
         .code-block {
             background: rgba(0,0,0,0.5); border: 1px solid rgba(30,200,192,0.2);
-            border-left: 3px solid #76b900; border-radius: 8px; padding: 14px 18px;
+            border-left: 3px solid #1ec8c0; border-radius: 8px; padding: 14px 18px;
             font-family: 'Consolas', 'Courier New', monospace; font-size: 0.88rem;
             color: #e0e8f0; overflow-x: auto; line-height: 1.65; white-space: pre; margin: 12px 0;
         }
-        .code-block .cmd-prompt { color: #76b900; user-select: none; }
+        .code-block .cmd-prompt { color: #1ec8c0; user-select: none; }
         .code-block .cmd-comment { color: #778899; font-style: italic; }
         .code-block .cmd-key { color: #8ef0e4; }
         .code-block .cmd-string { color: #ffd080; }
@@ -137,9 +138,52 @@
             .step-title { font-size: 1.02rem; }
             .code-block { font-size: 0.78rem; padding: 12px 14px; }
         }
+        .fpr-box {
+            background: rgba(0,0,0,0.45); border: 1px solid rgba(30,200,192,0.3);
+            border-radius: 12px; padding: 16px 20px; margin: 14px 0;
+        }
+        .fpr-box .fpr-label { color: #8ef0e4; font-weight: 700; font-size: 0.92rem; }
+        .fpr-box .fpr {
+            display: block; font-family: 'Consolas', 'Courier New', monospace; font-size: 0.95rem;
+            color: #ffd080; letter-spacing: 0.04em; word-break: break-all; margin: 4px 0 12px;
+        }
+        .fpr-box .fpr:last-child { margin-bottom: 0; }
+        .step-desc a, .intro-box a, .warning-box a { color: #8ef0e4; }
+
+        /* Guide: blocchi interi per lingua (genera-guide.py) */
+        .nav-link { white-space: nowrap; }
+        @media (max-width: 600px) { .nav-right { gap: 6px; flex-wrap: wrap; justify-content: flex-end; } }
+        body.en .lang-it { display: none !important; }
+        body.en span.lang-en { display: inline; }
+        body.en div.lang-en { display: block; }
+        .download-box {
+            display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px;
+            background: rgba(10,20,40,0.72); border: 1px solid rgba(30,200,192,0.3);
+            border-radius: 14px; padding: 16px 22px; margin-bottom: 34px;
+        }
+        .download-box p { color: #c8d0dc; font-size: 0.93rem; margin: 0; flex: 1 1 260px; }
+        .download-btn {
+            display: inline-block; text-decoration: none; white-space: nowrap;
+            background: rgba(30,200,192,0.14); border: 1px solid rgba(30,200,192,0.5);
+            color: #8ef0e4; padding: 8px 18px; border-radius: 20px; font-weight: 700; font-size: 0.85rem;
+            transition: 0.25s;
+        }
+        .download-btn:hover { background: #1ec8c0; color: #fff; }
+        .guide-subtitle { color: #8ef0e4; font-size: 1.25rem; font-weight: 800; margin: 0 0 18px; text-align: center; }
+        .intro-box p + p { margin-top: 10px; }
+        .after-steps { margin-top: 24px; display: flex; flex-direction: column; gap: 14px; }
+        .after-steps .step-desc { margin: 0; }
+        .help-line { text-align: center; color: #c8d0dc; margin-top: 26px; font-size: 0.98rem; }
+        .help-line a { color: #8ef0e4; }
+        .grub .step-number { background: linear-gradient(135deg, #1ec8c0, #0f8f89); box-shadow: 0 4px 14px rgba(30,200,192,0.35); }
+        .grub .step-title { color: #8ef0e4; }
+        .grub .code-block { border-left-color: #1ec8c0; }
+        .grub .page-tag { background: rgba(30,200,192,0.14); border-color: rgba(30,200,192,0.45); color: #8ef0e4; }
+        .grub .page-title { background: linear-gradient(100deg, #fff 30%, #8ef0e4 70%, #1ec8c0 100%); -webkit-background-clip: text; background-clip: text; }
+    
     </style>
 </head>
-<body>
+<body class="nvidia">
 
     <nav>
         <a href="index.html" class="nav-brand">Calamaro<span>OS</span></a>
@@ -148,190 +192,186 @@
                 <span class="lang-it">← Home</span>
                 <span class="lang-en">← Home</span>
             </a>
+            <a href="grub.html" class="nav-link">
+                <span class="lang-it">🧭 Guida GRUB</span>
+                <span class="lang-en">🧭 GRUB Guide</span>
+            </a>
             <button id="langSwitcher">🌐 EN / IT</button>
         </div>
     </nav>
 
     <main>
         <div class="page-header">
-            <span class="page-tag">📘 Guide</span>
-            <h1 class="page-title">
-                <span class="lang-it">Installazione driver NVIDIA</span>
-                <span class="lang-en">NVIDIA Drivers Installation</span>
-            </h1>
-            <p class="page-sub">
-                <span class="lang-it">Guida passo-passo per installare i driver proprietari NVIDIA su CalamaroOS / Gentoo, con rimozione dei vecchi driver, blacklist di Nouveau e configurazione di Xorg, dracut e GRUB.</span>
-                <span class="lang-en">Step-by-step guide to install proprietary NVIDIA drivers on CalamaroOS / Gentoo, with old driver removal, Nouveau blacklisting and Xorg, dracut and GRUB configuration.</span>
-            </p>
+            <span class="page-tag">📘 <span class="lang-it">Guide</span><span class="lang-en">Guides</span></span>
+            <h1 class="page-title">CALAMAROOS - NVIDIA DRIVER GUIDE</h1>
         </div>
 
-        <div class="intro-box">
-            <h3>
-                <span class="lang-it">ℹ️ Prima di iniziare</span>
-                <span class="lang-en">ℹ️ Before you start</span>
-            </h3>
-            <p>
-                <span class="lang-it">Tutti i comandi vanno eseguiti come <strong style="color:#a8d860">root</strong> (oppure preceduti da <code>sudo</code>). Assicurati di avere una connessione internet attiva e di aver effettuato un backup dei file di configurazione che andremo a modificare. La password di default è <code>calamaroos</code>.</span>
-                <span class="lang-en">All commands must be run as <strong style="color:#a8d860">root</strong> (or prefixed with <code>sudo</code>). Make sure you have an active internet connection and have backed up the configuration files we are going to modify. The default password is <code>calamaroos</code>.</span>
-            </p>
+        <div class="download-box">
+            <p><span class="lang-it">La stessa guida, in italiano e inglese, come file di testo (è il file che trovi anche nello zip delle ISO):</span><span class="lang-en">The same guide, in Italian and English, as a text file (it is the file you also find in the ISO zip):</span></p>
+            <a class="download-btn" href="guida_nvidia_calamaroos-it-en-10.12.26.txt" download>⬇ guida_nvidia_calamaroos-it-en-10.12.26.txt</a>
         </div>
 
-        <div class="steps">
-
-            <!-- STEP 1 -->
-            <div class="step">
-                <div class="step-header">
-                    <div class="step-number">1</div>
-                    <div class="step-title">
-                        <span class="lang-it">Configurazione di Portage &amp; Masking</span>
-                        <span class="lang-en">Portage Configuration &amp; Masking</span>
+        <div class="lang-it">
+            <h2 class="guide-subtitle">🇮🇹 VERSIONE ITALIANA</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-header">
+                        <div class="step-title">1) Configurazione di Portage &amp; Masking</div>
                     </div>
+                    <p class="step-desc">Modifica il file make.conf per accettare le licenze necessarie e impostare la tua scheda video:</p>
+                    <div class="code-block"><span class="cmd-prompt"># </span>nano /etc/portage/make.conf</div>
+                    <p class="step-desc">Aggiungi o modifica le seguenti righe (rimuovendo i vecchi driver video):</p>
+                    <div class="code-block">ACCEPT_LICENSE=&quot;*&quot;
+VIDEO_CARDS=&quot;nvidia&quot;</div>
+                    <p class="step-desc">Visto che la serie di driver 595 ha problemi noti con la GTX 1070, blocca le versioni successive alla 580:</p>
+                    <div class="code-block"><span class="cmd-prompt"># </span>echo &quot;&gt;=x11-drivers/nvidia-drivers-595&quot; &gt;&gt; /etc/portage/package.mask/nvidia-drivers</div>
+                    <p class="step-desc">Abilita il flag dist-kernel per fare in modo che i driver si ricompilino automaticamente ad ogni aggiornamento del kernel:</p>
+                    <div class="code-block"><span class="cmd-prompt"># </span>echo &quot;x11-drivers/nvidia-drivers dist-kernel&quot; &gt;&gt; /etc/portage/package.use/nvidia-drivers</div>
                 </div>
-                <p class="step-desc">
-                    <span class="lang-it">Modifica il file <code>make.conf</code> per accettare le licenze necessarie e impostare la tua scheda video (rimuovendo i vecchi target video).</span>
-                    <span class="lang-en">Edit your <code>make.conf</code> to accept the required licenses and target your specific video card (removing old video targets).</span>
-                </p>
-                <div class="code-block"><span class="cmd-prompt"># </span>nano /etc/portage/make.conf</div>
-                <div class="code-block"><span class="cmd-key">ACCEPT_LICENSE</span>=<span class="cmd-string">"*"</span>
-<span class="cmd-key">VIDEO_CARDS</span>=<span class="cmd-string">"nvidia"</span></div>
-                <p class="step-desc">
-                    <span class="lang-it">Dato che la serie di driver <strong>595</strong> ha problemi noti con la GTX 1070, blocca tutte le versioni dalla 595 in poi. Abilita poi il flag <code>dist-kernel</code> per far ricompilare i driver automaticamente ad ogni aggiornamento del kernel.</span>
-                    <span class="lang-en">Since the <strong>595</strong> driver series is known to cause issues with the GTX 1070, mask everything from version 595 onward. Then enable the <code>dist-kernel</code> flag so the drivers rebuild automatically on every kernel update.</span>
-                </p>
-                <div class="code-block"><span class="cmd-prompt"># </span>echo <span class="cmd-string">"&gt;=x11-drivers/nvidia-drivers-595"</span> &gt;&gt; /etc/portage/package.mask/nvidia-drivers
-<span class="cmd-prompt"># </span>echo <span class="cmd-string">"x11-drivers/nvidia-drivers dist-kernel"</span> &gt;&gt; /etc/portage/package.use/nvidia-drivers</div>
-            </div>
-
-            <!-- STEP 2 -->
-            <div class="step">
-                <div class="step-header">
-                    <div class="step-number">2</div>
-                    <div class="step-title">
-                        <span class="lang-it">Rimozione mirata dei vecchi driver</span>
-                        <span class="lang-en">Targeted Removal of Old Drivers</span>
+                <div class="step">
+                    <div class="step-header">
+                        <div class="step-title">2) Rimozione Mirata e Disinstallazione dei Vecchi Driver</div>
                     </div>
-                </div>
-                <p class="step-desc">
-                    <span class="lang-it">Per evitare che un <code>depclean</code> generico rimuova componenti fondamentali del sistema, disinstalla i vecchi driver grafici in modo chirurgico.</span>
-                    <span class="lang-en">To prevent a generic <code>depclean</code> from aggressively removing core system packages, surgically uninstall the old graphics drivers.</span>
-                </p>
-                <div class="code-block"><span class="cmd-comment"># 1. Rimuove i vecchi driver grafici dal file world</span>
-<span class="cmd-prompt"># </span>emerge --deselect x11-drivers/xf86-video-amdgpu x11-drivers/xf86-video-ati x11-drivers/xf86-video-nouveau
-
-<span class="cmd-comment"># 2. Disinstalla esclusivamente i driver deselezionati</span>
-<span class="cmd-prompt"># </span>emerge --unmerge x11-drivers/xf86-video-amdgpu x11-drivers/xf86-video-ati x11-drivers/xf86-video-nouveau
-
-<span class="cmd-comment"># 3. Ricompila i pacchetti legati alle librerie preservate (es. fwupd)</span>
+                    <p class="step-desc">Per evitare che un depclean generico rimuova componenti fondamentali del sistema, disinstalliamo i vecchi driver grafici in modo chirurgico:</p>
+                    <div class="code-block"><span class="cmd-comment"># 1. Rimuove i vecchi driver grafici dal file world</span>
+<span class="cmd-prompt"># </span>emerge --deselect x11-drivers/xf86-video-amdgpu x11-drivers/xf86-video-ati x11-drivers/xf86-video-nouveau</div>
+                    <div class="code-block"><span class="cmd-comment"># 2. Disinstalla fisicamente ed esclusivamente i driver video deselezionati (evita depclean generici!)</span>
+<span class="cmd-prompt"># </span>emerge --unmerge x11-drivers/xf86-video-amdgpu x11-drivers/xf86-video-ati x11-drivers/xf86-video-nouveau</div>
+                    <div class="code-block"><span class="cmd-comment"># 3. Ricompila in sicurezza i pacchetti legati alle vecchie librerie preservate (es. fwupd)</span>
 <span class="cmd-prompt"># </span>emerge @preserved-rebuild</div>
-                <div class="warning-box">
-                    <span class="warn-icon">!</span>
-                    <p>
-                        <span class="lang-it"><strong>Importante:</strong> usa <code>--unmerge</code> sui pacchetti specifici e <strong>non</strong> un <code>depclean</code> generico, che potrebbe rimuovere componenti essenziali del sistema.</span>
-                        <span class="lang-en"><strong>Important:</strong> use <code>--unmerge</code> on the specific packages and <strong>not</strong> a generic <code>depclean</code>, which could remove essential system components.</span>
-                    </p>
                 </div>
-            </div>
-
-            <!-- STEP 3 -->
-            <div class="step">
-                <div class="step-header">
-                    <div class="step-number">3</div>
-                    <div class="step-title">
-                        <span class="lang-it">Installazione dei driver NVIDIA</span>
-                        <span class="lang-en">Installing NVIDIA Drivers</span>
+                <div class="step">
+                    <div class="step-header">
+                        <div class="step-title">3) Installazione dei Driver NVIDIA</div>
                     </div>
+                    <p class="step-desc">Ora aggiorna il world per installare i driver NVIDIA corretti:</p>
+                    <div class="code-block"><span class="cmd-prompt"># </span>emerge -DNuag @world</div>
+                    <p class="step-desc">Nota: Se aggiorni il kernel durante questa fase, reinstalla i driver sul kernel attivo con:</p>
+                    <div class="code-block"><span class="cmd-prompt"># </span>emerge --oneshot x11-drivers/nvidia-drivers</div>
                 </div>
-                <p class="step-desc">
-                    <span class="lang-it">Aggiorna il world per installare i driver NVIDIA corretti.</span>
-                    <span class="lang-en">Update your world profile to install the correct NVIDIA drivers.</span>
-                </p>
-                <div class="code-block"><span class="cmd-prompt"># </span>emerge -DNuag @world</div>
-                <div class="warning-box" style="background:rgba(5,20,35,0.85);border-color:rgba(30,200,192,0.4);">
-                    <span class="warn-icon" style="background:rgba(30,200,192,0.2);color:#8ef0e4;">i</span>
-                    <p style="color:#a8c8e0;">
-                        <span class="lang-it"><strong style="color:#8ef0e4">Nota:</strong> se il kernel viene aggiornato durante questa fase, reinstalla i driver sul kernel attivo con <code style="color:#8ef0e4">emerge --oneshot x11-drivers/nvidia-drivers</code>.</span>
-                        <span class="lang-en"><strong style="color:#8ef0e4">Note:</strong> if the kernel gets updated during this process, rebuild the drivers for the active kernel with <code style="color:#8ef0e4">emerge --oneshot x11-drivers/nvidia-drivers</code>.</span>
-                    </p>
-                </div>
-            </div>
-
-            <!-- STEP 4 -->
-            <div class="step">
-                <div class="step-header">
-                    <div class="step-number">4</div>
-                    <div class="step-title">
-                        <span class="lang-it">Configurazione Xorg &amp; blacklist Nouveau</span>
-                        <span class="lang-en">Xorg Configuration &amp; Nouveau Blacklist</span>
+                <div class="step">
+                    <div class="step-header">
+                        <div class="step-title">4) Configurazione di Xorg &amp; Blacklist di Nouveau</div>
                     </div>
-                </div>
-                <p class="step-desc">
-                    <span class="lang-it">Genera la configurazione di Xorg, poi metti completamente in blacklist il driver open-source <strong>nouveau</strong> creando il file modprobe.</span>
-                    <span class="lang-en">Generate the Xorg configuration, then fully blacklist the open-source <strong>nouveau</strong> driver by creating the modprobe file.</span>
-                </p>
-                <div class="code-block"><span class="cmd-prompt"># </span>nvidia-xconfig</div>
-                <div class="code-block"><span class="cmd-prompt"># </span>nano /etc/modprobe.d/blacklist-nouveau.conf</div>
-                <div class="code-block">blacklist nouveau
+                    <p class="step-desc">Genera la configurazione di Xorg:</p>
+                    <div class="code-block"><span class="cmd-prompt"># </span>nvidia-xconfig</div>
+                    <p class="step-desc">Metti completamente in blacklist il driver open-source nouveau creando il file di configurazione per modprobe:</p>
+                    <div class="code-block"><span class="cmd-prompt"># </span>nano /etc/modprobe.d/blacklist-nouveau.conf</div>
+                    <p class="step-desc">Inserisci:</p>
+                    <div class="code-block">blacklist nouveau
 options nouveau modeset=0</div>
-            </div>
-
-            <!-- STEP 5 -->
-            <div class="step">
-                <div class="step-header">
-                    <div class="step-number">5</div>
-                    <div class="step-title">
-                        <span class="lang-it">Configurazione di Dracut (initramfs)</span>
-                        <span class="lang-en">Dracut Configuration (initramfs)</span>
-                    </div>
                 </div>
-                <p class="step-desc">
-                    <span class="lang-it">Escludi definitivamente Nouveau dall'initramfs e includi il file di blacklist creato in precedenza.</span>
-                    <span class="lang-en">Explicitly exclude Nouveau from your initramfs and include the blacklist file created earlier.</span>
-                </p>
-                <div class="code-block"><span class="cmd-prompt"># </span>nano /etc/dracut.conf.d/nouveau.conf</div>
-                <div class="code-block">omit_dracutmodules+=<span class="cmd-string">" nouveau "</span>
-install_optional_items+=<span class="cmd-string">" /etc/modprobe.d/blacklist-nouveau.conf "</span>
-hostonly=<span class="cmd-string">"yes"</span></div>
-            </div>
-
-            <!-- STEP 6 -->
-            <div class="step">
-                <div class="step-header">
-                    <div class="step-number">6</div>
-                    <div class="step-title">
-                        <span class="lang-it">Parametri kernel &amp; generazione finale</span>
-                        <span class="lang-en">Kernel Parameters &amp; Final Generation</span>
+                <div class="step">
+                    <div class="step-header">
+                        <div class="step-title">5) Configurazione di Dracut (Initramfs)</div>
                     </div>
+                    <p class="step-desc">Escludi definitivamente Nouveau dal tuo initramfs e carica la configurazione di blacklist:</p>
+                    <div class="code-block"><span class="cmd-prompt"># </span>nano /etc/dracut.conf.d/nouveau.conf</div>
+                    <p class="step-desc">Inserisci:</p>
+                    <div class="code-block">omit_drivers+=&quot; nouveau &quot;
+install_optional_items+=&quot; /etc/modprobe.d/blacklist-nouveau.conf &quot;
+hostonly=&quot;yes&quot;</div>
                 </div>
-                <p class="step-desc">
-                    <span class="lang-it">Apri la configurazione di GRUB e modifica la riga <code>GRUB_CMDLINE_LINUX_DEFAULT</code> per disattivare Nouveau e forzare il modesetting NVIDIA.</span>
-                    <span class="lang-en">Open the GRUB configuration and edit the <code>GRUB_CMDLINE_LINUX_DEFAULT</code> line to disable Nouveau and force NVIDIA modesetting.</span>
-                </p>
-                <div class="code-block"><span class="cmd-prompt"># </span>nano /etc/default/grub</div>
-                <div class="code-block"><span class="cmd-key">GRUB_CMDLINE_LINUX_DEFAULT</span>=<span class="cmd-string">"rw quiet splash nouveau.modeset=0 rd.driver.blacklist=nouveau nvidia-drm.modeset=1"</span></div>
-                <p class="step-desc">
-                    <span class="lang-it">Rigenera l'initramfs, aggiorna GRUB e riavvia la macchina.</span>
-                    <span class="lang-en">Regenerate the initramfs, update GRUB and reboot the machine.</span>
-                </p>
-                <div class="code-block"><span class="cmd-prompt"># </span>dracut -f
+                <div class="step">
+                    <div class="step-header">
+                        <div class="step-title">6) Parametri del Kernel &amp; Generazione Finale</div>
+                    </div>
+                    <p class="step-desc">Apri il file di configurazione di GRUB:</p>
+                    <div class="code-block"><span class="cmd-prompt"># </span>nano /etc/default/grub</div>
+                    <p class="step-desc">Trova la riga GRUB_CMDLINE_LINUX_DEFAULT e impostala come segue per disattivare Nouveau e forzare il modesetting NVIDIA:</p>
+                    <div class="code-block">GRUB_CMDLINE_LINUX_DEFAULT=&quot;rw quiet splash nouveau.modeset=0 rd.driver.blacklist=nouveau nvidia-drm.modeset=1&quot;</div>
+                    <p class="step-desc">Rigenera l&#x27;initramfs, aggiorna GRUB e riavvia la macchina:</p>
+                    <div class="code-block"><span class="cmd-prompt"># </span>dracut -f
 <span class="cmd-prompt"># </span>grub-mkconfig -o /boot/grub/grub.cfg
 <span class="cmd-prompt"># </span>reboot</div>
-                <div class="warning-box" style="background:rgba(5,30,15,0.85);border-color:rgba(118,185,0,0.5);">
-                    <span class="warn-icon" style="background:rgba(118,185,0,0.2);color:#b3e670;">OK</span>
-                    <p style="color:#b8e890;">
-                        <span class="lang-it"><strong style="color:#b3e670">Tutto pronto!</strong> Dopo il riavvio i driver NVIDIA proprietari saranno attivi. Verifica con <code style="color:#b3e670">nvidia-smi</code>.</span>
-                        <span class="lang-en"><strong style="color:#b3e670">All set!</strong> After reboot the proprietary NVIDIA drivers will be active. Verify with <code style="color:#b3e670">nvidia-smi</code>.</span>
-                    </p>
                 </div>
             </div>
-
         </div>
+
+        <div class="lang-en">
+            <h2 class="guide-subtitle">🇬🇧 ENGLISH VERSION</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-header">
+                        <div class="step-title">1) Portage Configuration &amp; Masking</div>
+                    </div>
+                    <p class="step-desc">Edit your make.conf to accept licenses and target your specific video card architecture:</p>
+                    <div class="code-block"><span class="cmd-prompt"># </span>nano /etc/portage/make.conf</div>
+                    <p class="step-desc">Add or modify the following lines (removing old video targets):</p>
+                    <div class="code-block">ACCEPT_LICENSE=&quot;*&quot;
+VIDEO_CARDS=&quot;nvidia&quot;</div>
+                    <p class="step-desc">Since the 595 driver series is known to cause issues with the GTX 1070, mask everything starting from version 595:</p>
+                    <div class="code-block"><span class="cmd-prompt"># </span>echo &quot;&gt;=x11-drivers/nvidia-drivers-595&quot; &gt;&gt; /etc/portage/package.mask/nvidia-drivers</div>
+                    <p class="step-desc">Enable the dist-kernel USE flag so the Nvidia drivers rebuild automatically upon kernel updates:</p>
+                    <div class="code-block"><span class="cmd-prompt"># </span>echo &quot;x11-drivers/nvidia-drivers dist-kernel&quot; &gt;&gt; /etc/portage/package.use/nvidia-drivers</div>
+                </div>
+                <div class="step">
+                    <div class="step-header">
+                        <div class="step-title">2) Targeted Removal &amp; Uninstallation of Old Drivers</div>
+                    </div>
+                    <p class="step-desc">To prevent a generic depclean from aggressively removing core system packages, surgically uninstall the old graphics drivers:</p>
+                    <div class="code-block"><span class="cmd-comment"># 1. Remove old graphic drivers from the world file</span>
+<span class="cmd-prompt"># </span>emerge --deselect x11-drivers/xf86-video-amdgpu x11-drivers/xf86-video-ati x11-drivers/xf86-video-nouveau</div>
+                    <div class="code-block"><span class="cmd-comment"># 2. Physically and exclusively uninstall the deselected video drivers (avoids generic depclean!)</span>
+<span class="cmd-prompt"># </span>emerge --unmerge x11-drivers/xf86-video-amdgpu x11-drivers/xf86-video-ati x11-drivers/xf86-video-nouveau</div>
+                    <div class="code-block"><span class="cmd-comment"># 3. Safely rebuild system packages linked to old preserved libraries (e.g., fwupd)</span>
+<span class="cmd-prompt"># </span>emerge @preserved-rebuild</div>
+                </div>
+                <div class="step">
+                    <div class="step-header">
+                        <div class="step-title">3) Installing NVIDIA Drivers</div>
+                    </div>
+                    <p class="step-desc">Update your world profile to install the correct NVIDIA drivers:</p>
+                    <div class="code-block"><span class="cmd-prompt"># </span>emerge -DNuag @world</div>
+                    <p class="step-desc">Note: If the kernel gets updated during this process, manually rebuild the drivers for the active kernel using:</p>
+                    <div class="code-block"><span class="cmd-prompt"># </span>emerge --oneshot x11-drivers/nvidia-drivers</div>
+                </div>
+                <div class="step">
+                    <div class="step-header">
+                        <div class="step-title">4) Xorg Configuration &amp; Nouveau Blacklist</div>
+                    </div>
+                    <p class="step-desc">Generate the Xorg configuration file:</p>
+                    <div class="code-block"><span class="cmd-prompt"># </span>nvidia-xconfig</div>
+                    <p class="step-desc">Blacklist the open-source nouveau driver completely by creating a modprobe configuration file:</p>
+                    <div class="code-block"><span class="cmd-prompt"># </span>nano /etc/modprobe.d/blacklist-nouveau.conf</div>
+                    <p class="step-desc">Add the following content:</p>
+                    <div class="code-block">blacklist nouveau
+options nouveau modeset=0</div>
+                </div>
+                <div class="step">
+                    <div class="step-header">
+                        <div class="step-title">5) Dracut Configuration (Initramfs)</div>
+                    </div>
+                    <p class="step-desc">Ensure Nouveau is explicitly excluded from your initramfs and include your modprobe blacklist file:</p>
+                    <div class="code-block"><span class="cmd-prompt"># </span>nano /etc/dracut.conf.d/nouveau.conf</div>
+                    <p class="step-desc">Add the following content:</p>
+                    <div class="code-block">omit_drivers+=&quot; nouveau &quot;
+install_optional_items+=&quot; /etc/modprobe.d/blacklist-nouveau.conf &quot;
+hostonly=&quot;yes&quot;</div>
+                </div>
+                <div class="step">
+                    <div class="step-header">
+                        <div class="step-title">6) Kernel Parameters &amp; Final Generation</div>
+                    </div>
+                    <p class="step-desc">Open your GRUB configuration file:</p>
+                    <div class="code-block"><span class="cmd-prompt"># </span>nano /etc/default/grub</div>
+                    <p class="step-desc">Locate the GRUB_CMDLINE_LINUX_DEFAULT line and adjust it to completely disable Nouveau and force NVIDIA modesetting:</p>
+                    <div class="code-block">GRUB_CMDLINE_LINUX_DEFAULT=&quot;rw quiet splash nouveau.modeset=0 rd.driver.blacklist=nouveau nvidia-drm.modeset=1&quot;</div>
+                    <p class="step-desc">Regenerate your initramfs, update your GRUB menu, and reboot:</p>
+                    <div class="code-block"><span class="cmd-prompt"># </span>dracut -f
+<span class="cmd-prompt"># </span>grub-mkconfig -o /boot/grub/grub.cfg
+<span class="cmd-prompt"># </span>reboot</div>
+                </div>
+            </div>
+        </div>
+
     </main>
 
     <footer>
         <p>
-            <span class="lang-it">Hai bisogno di aiuto? Apri una segnalazione su</span>
-            <span class="lang-en">Need help? Open an issue on</span>
-            <a href="https://sourceforge.net/projects/calamaroos/" target="_blank">SourceForge</a>
+            <span class="lang-it">Hai bisogno di aiuto? Scrivi a</span>
+            <span class="lang-en">Need help? Write to</span>
+            <a href="mailto:resorno@gmail.com">resorno@gmail.com</a>
         </p>
         <p style="margin-top:12px;">CalamaroOS · 2026 · <a href="index.html"><span class="lang-it">Torna alla home</span><span class="lang-en">Back to home</span></a></p>
     </footer>
@@ -340,8 +380,7 @@ hostonly=<span class="cmd-string">"yes"</span></div>
         const langSwitcher = document.getElementById('langSwitcher');
         let currentLang = 'it';
         function applyLanguage(lang) {
-            document.querySelectorAll('.lang-it').forEach(el => el.style.display = lang === 'it' ? 'inline' : 'none');
-            document.querySelectorAll('.lang-en').forEach(el => el.style.display = lang === 'en' ? 'inline' : 'none');
+            document.body.classList.toggle('en', lang === 'en');
             document.documentElement.lang = lang;
         }
         applyLanguage('it');

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="logo.png">
+    <title>Verifica le ISO | CalamaroOS</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body, html {
+            font-family: 'Segoe UI', Tahoma, Geneva, sans-serif;
+            color: #fff; min-height: 100vh;
+            background:
+                linear-gradient(160deg, rgba(1,8,14,0.80) 0%, rgba(1,10,16,0.90) 100%),
+                url('wallpaper-dark.jpg') no-repeat center center fixed;
+            background-size: cover; overflow-x: hidden; line-height: 1.6;
+        }
+        body::before {
+            content: ''; position: fixed; inset: 0;
+            background-image: radial-gradient(rgba(30,200,192,0.04) 1px, transparent 1px);
+            background-size: 32px 32px; pointer-events: none; z-index: 0;
+        }
+        nav, main, footer { position: relative; z-index: 1; }
+        .lang-en { display: none; }
+
+        nav {
+            position: fixed; top: 0; left: 0; right: 0;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 14px 32px; background: rgba(0,0,0,0.55);
+            backdrop-filter: blur(18px); border-bottom: 1px solid rgba(30,200,192,0.12); z-index: 1000;
+        }
+        .nav-brand { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.04em; color: #fff; text-decoration: none; text-shadow: 0 0 20px rgba(30,200,192,0.5); }
+        .nav-brand span { color: #1ec8c0; }
+        .nav-right { display: flex; align-items: center; gap: 12px; }
+        .nav-link {
+            background: rgba(30,200,192,0.12); border: 1px solid rgba(30,200,192,0.4);
+            color: #8ef0e4; padding: 7px 16px; border-radius: 20px; text-decoration: none;
+            font-weight: 700; font-size: 0.82rem; letter-spacing: 0.04em; transition: 0.25s;
+        }
+        .nav-link:hover { background: #1ec8c0; color: #fff; transform: translateY(-1px); }
+        #langSwitcher {
+            background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.3);
+            color: #fff; padding: 7px 16px; border-radius: 20px; cursor: pointer;
+            font-weight: 700; font-size: 0.82rem; letter-spacing: 0.06em; transition: 0.25s;
+        }
+        #langSwitcher:hover { background: #fff; color: #000; }
+
+        main { max-width: 920px; margin: 0 auto; padding: 120px 24px 60px; }
+        .page-header { text-align: center; margin-bottom: 50px; }
+        .page-tag {
+            display: inline-block; background: rgba(30,200,192,0.15);
+            border: 1px solid rgba(30,200,192,0.45); color: #8ef0e4;
+            padding: 5px 16px; border-radius: 20px; font-size: 0.78rem;
+            font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 18px;
+        }
+        .page-title {
+            font-size: clamp(2rem, 4.5vw, 2.8rem); font-weight: 900; line-height: 1.15;
+            background: linear-gradient(100deg, #fff 30%, #8ef0e4 70%, #1ec8c0 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text; margin-bottom: 16px;
+        }
+        .page-sub { font-size: 1.05rem; color: #c8d8e8; max-width: 640px; margin: 0 auto; }
+
+        .intro-box {
+            background: rgba(5,20,30,0.8); border: 1.5px solid rgba(30,200,192,0.4);
+            border-radius: 16px; padding: 24px 28px; margin-bottom: 40px;
+            backdrop-filter: blur(14px); box-shadow: 0 8px 32px rgba(30,200,192,0.12);
+        }
+        .intro-box h3 { color: #8ef0e4; font-size: 1.05rem; font-weight: 800; margin-bottom: 10px; letter-spacing: 0.02em; }
+        .intro-box p { color: #c8d8e8; font-size: 0.95rem; line-height: 1.7; }
+        .intro-box code, .step-desc code, .warning-box code, .intro-box code {
+            background: rgba(0,0,0,0.4); padding: 1px 7px; border-radius: 5px;
+            font-family: 'Consolas', 'Courier New', monospace; font-size: 0.88em;
+        }
+        .intro-box code { color: #8ef0e4; }
+
+        .steps { display: flex; flex-direction: column; gap: 24px; }
+        .step {
+            background: rgba(10,20,40,0.72); border: 1px solid rgba(30,200,192,0.18);
+            border-radius: 16px; padding: 26px 28px; backdrop-filter: blur(14px);
+            transition: border-color 0.25s, box-shadow 0.25s;
+        }
+        .step:hover { border-color: rgba(30,200,192,0.4); box-shadow: 0 8px 32px rgba(30,200,192,0.15); }
+        .step-header { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+        .step-number {
+            width: 38px; height: 38px; border-radius: 10px;
+            background: linear-gradient(135deg, #1ec8c0, #0e8f8a); color: #fff;
+            font-weight: 800; font-size: 1.1rem; display: flex; align-items: center;
+            justify-content: center; flex-shrink: 0; box-shadow: 0 4px 14px rgba(30,200,192,0.35);
+        }
+        .step-title { font-size: 1.18rem; font-weight: 700; color: #8ef0e4; line-height: 1.3; }
+        .step-desc { color: #c8d0dc; font-size: 0.96rem; line-height: 1.7; margin-bottom: 14px; }
+        .step-desc:last-child { margin-bottom: 0; }
+        .step-desc code { color: #ffd080; }
+        .step-desc strong { color: #fff; }
+
+        .code-block {
+            background: rgba(0,0,0,0.5); border: 1px solid rgba(30,200,192,0.2);
+            border-left: 3px solid #1ec8c0; border-radius: 8px; padding: 14px 18px;
+            font-family: 'Consolas', 'Courier New', monospace; font-size: 0.88rem;
+            color: #e0e8f0; overflow-x: auto; line-height: 1.65; white-space: pre; margin: 12px 0;
+        }
+        .code-block .cmd-prompt { color: #1ec8c0; user-select: none; }
+        .code-block .cmd-comment { color: #778899; font-style: italic; }
+        .code-block .cmd-key { color: #8ef0e4; }
+        .code-block .cmd-string { color: #ffd080; }
+
+        .warning-box {
+            background: rgba(40,20,5,0.85); border: 1.5px solid rgba(230,160,30,0.5);
+            border-radius: 12px; padding: 16px 20px; margin-top: 14px;
+            display: flex; gap: 12px; align-items: flex-start;
+        }
+        .warning-box .warn-icon {
+            font-size: 0.78rem; font-weight: 800; flex-shrink: 0;
+            background: rgba(230,160,30,0.2); color: #ffd060;
+            padding: 3px 9px; border-radius: 6px; letter-spacing: 0.05em;
+        }
+        .warning-box p { color: #f0c890; font-size: 0.92rem; line-height: 1.65; margin: 0; }
+        .warning-box strong { color: #ffd060; }
+        .warning-box code { color: #ffd060; }
+
+        footer {
+            text-align: center; margin-top: 60px; padding: 30px 20px;
+            border-top: 1px solid rgba(30,200,192,0.1);
+        }
+        footer p { font-size: 0.85rem; color: #556677; line-height: 1.7; }
+        footer a { color: #4488bb; text-decoration: none; border-bottom: 1px solid rgba(68,136,187,0.3); transition: 0.2s; }
+        footer a:hover { color: #66aadd; border-color: rgba(100,170,220,0.6); }
+
+        @media (max-width: 600px) {
+            nav { padding: 10px 16px; }
+            .nav-link, #langSwitcher { font-size: 0.72rem; padding: 6px 11px; }
+            main { padding: 110px 16px 40px; }
+            .step { padding: 20px 18px; }
+            .step-header { gap: 10px; }
+            .step-number { width: 32px; height: 32px; font-size: 0.95rem; }
+            .step-title { font-size: 1.02rem; }
+            .code-block { font-size: 0.78rem; padding: 12px 14px; }
+        }
+        .fpr-box {
+            background: rgba(0,0,0,0.45); border: 1px solid rgba(30,200,192,0.3);
+            border-radius: 12px; padding: 16px 20px; margin: 14px 0;
+        }
+        .fpr-box .fpr-label { color: #8ef0e4; font-weight: 700; font-size: 0.92rem; }
+        .fpr-box .fpr {
+            display: block; font-family: 'Consolas', 'Courier New', monospace; font-size: 0.95rem;
+            color: #ffd080; letter-spacing: 0.04em; word-break: break-all; margin: 4px 0 12px;
+        }
+        .fpr-box .fpr:last-child { margin-bottom: 0; }
+        .step-desc a, .intro-box a, .warning-box a { color: #8ef0e4; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="nav-brand">Calamaro<span>OS</span></a>
+        <div class="nav-right">
+            <a href="index.html" class="nav-link">
+                <span class="lang-it">← Home</span>
+                <span class="lang-en">← Home</span>
+            </a>
+            <button id="langSwitcher">🌐 EN / IT</button>
+        </div>
+    </nav>
+
+    <main>
+        <div class="page-header">
+            <span class="page-tag">🔐 Sicurezza / Security</span>
+            <h1 class="page-title">
+                <span class="lang-it">Verifica le ISO</span>
+                <span class="lang-en">Verify the ISOs</span>
+            </h1>
+            <p class="page-sub">
+                <span class="lang-it">Prima di avviare o installare CalamaroOS, controlla che la ISO sia integra e che sia davvero nostra. Ogni ISO ha due firme: una classica, verificabile con gpg, e una post-quantistica, verificabile con Sequoia.</span>
+                <span class="lang-en">Before booting or installing CalamaroOS, check that the ISO is intact and really ours. Every ISO has two signatures: a classic one, verifiable with gpg, and a post-quantum one, verifiable with Sequoia.</span>
+            </p>
+        </div>
+
+        <div class="intro-box">
+            <h3>
+                <span class="lang-it">🔑 Le impronte delle chiavi di CalamaroOS</span>
+                <span class="lang-en">🔑 CalamaroOS key fingerprints</span>
+            </h3>
+            <p>
+                <span class="lang-it">Le chiavi pubbliche si scaricano da SourceForge, ma le impronte qui sotto sono pubblicate <strong>anche</strong> su questo sito. Se l'impronta della chiave che hai scaricato non è identica a questa, <strong>non usare la ISO</strong>.</span>
+                <span class="lang-en">The public keys are downloaded from SourceForge, but the fingerprints below are <strong>also</strong> published on this site. If the fingerprint of the key you downloaded does not match exactly, <strong>do not use the ISO</strong>.</span>
+            </p>
+            <div class="fpr-box">
+                <span class="fpr-label"><span class="lang-it">Chiave classica (gpg), «CalamaroOS firma ISO», Ed25519</span><span class="lang-en">Classic key (gpg), "CalamaroOS firma ISO", Ed25519</span></span>
+                <span class="fpr">A4ED 0261 F8CA E275 3701  8E0E D1D3 0A71 460A 0D8A</span>
+                <span class="fpr-label"><span class="lang-it">Chiave post-quantistica (sq), «CalamaroOS firma ISO post-quantistica», ML-DSA-65+Ed25519</span><span class="lang-en">Post-quantum key (sq), "CalamaroOS firma ISO post-quantistica", ML-DSA-65+Ed25519</span></span>
+                <span class="fpr">A427 9730 D3FF 012C 802B 96FD F37F 5893 828D 2302 E477 1924 B64D 58CE 075F 253D</span>
+            </div>
+            <p>
+                <span class="lang-it">Valide fino al 17/12/2028. Le ISO precedenti al 17/12/2026 hanno solo l'impronta SHA-256, senza firma.</span>
+                <span class="lang-en">Valid until 17/12/2028. ISOs released before 17/12/2026 only have a SHA-256 checksum, without signature.</span>
+            </p>
+        </div>
+
+        <div class="steps">
+
+            <!-- STEP 1 -->
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-number">1</div>
+                    <div class="step-title">
+                        <span class="lang-it">Scarica i file</span>
+                        <span class="lang-en">Download the files</span>
+                    </div>
+                </div>
+                <p class="step-desc">
+                    <span class="lang-it">Dalla cartella della tua edizione su <a href="https://sourceforge.net/projects/calamaroos/files/" target="_blank" rel="noopener">SourceForge</a> scarica, nella stessa cartella: la ISO, il file <code>.iso.sha256</code>, la firma <code>.iso.sha256.asc</code> (classica) e la firma <code>.iso.sha256.sig</code> (post-quantistica). Le due chiavi pubbliche sono nella pagina principale dei file: <a href="https://sourceforge.net/projects/calamaroos/files/calamaroos-chiave-classica.asc/download" target="_blank" rel="noopener"><code>calamaroos-chiave-classica.asc</code></a> e <a href="https://sourceforge.net/projects/calamaroos/files/calamaroos-chiave-pqc.asc/download" target="_blank" rel="noopener"><code>calamaroos-chiave-pqc.asc</code></a>.</span>
+                    <span class="lang-en">From your edition's folder on <a href="https://sourceforge.net/projects/calamaroos/files/" target="_blank" rel="noopener">SourceForge</a>, download into the same folder: the ISO, the <code>.iso.sha256</code> file, the <code>.iso.sha256.asc</code> signature (classic) and the <code>.iso.sha256.sig</code> signature (post-quantum). The two public keys are on the main files page: <a href="https://sourceforge.net/projects/calamaroos/files/calamaroos-chiave-classica.asc/download" target="_blank" rel="noopener"><code>calamaroos-chiave-classica.asc</code></a> and <a href="https://sourceforge.net/projects/calamaroos/files/calamaroos-chiave-pqc.asc/download" target="_blank" rel="noopener"><code>calamaroos-chiave-pqc.asc</code></a>.</span>
+                </p>
+                <p class="step-desc">
+                    <span class="lang-it">Negli esempi uso <code>CalamaroOS-LXDE-openrc-20261217-1813.iso</code>: sostituiscilo con il nome della ISO che hai scaricato.</span>
+                    <span class="lang-en">The examples use <code>CalamaroOS-LXDE-openrc-20261217-1813.iso</code>: replace it with the name of the ISO you downloaded.</span>
+                </p>
+            </div>
+
+            <!-- STEP 2 -->
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-number">2</div>
+                    <div class="step-title">
+                        <span class="lang-it">Controlla l'impronta SHA-256</span>
+                        <span class="lang-en">Check the SHA-256 checksum</span>
+                    </div>
+                </div>
+                <p class="step-desc">
+                    <span class="lang-it">Dimostra che il download è integro. Deve rispondere <code>OK</code>.</span>
+                    <span class="lang-en">Proves the download is intact. It must answer <code>OK</code>.</span>
+                </p>
+                <div class="code-block"><span class="cmd-prompt">$ </span>sha256sum -c CalamaroOS-LXDE-openrc-20261217-1813.iso.sha256
+<span class="cmd-comment">CalamaroOS-LXDE-openrc-20261217-1813.iso: OK</span></div>
+            </div>
+
+            <!-- STEP 3 -->
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-number">3</div>
+                    <div class="step-title">
+                        <span class="lang-it">Verifica la firma classica con gpg</span>
+                        <span class="lang-en">Verify the classic signature with gpg</span>
+                    </div>
+                </div>
+                <p class="step-desc">
+                    <span class="lang-it">Dimostra che l'impronta l'abbiamo firmata noi. Importa la chiave e controlla che la sua impronta sia <strong>A4ED 0261 … 460A 0D8A</strong>, poi verifica.</span>
+                    <span class="lang-en">Proves that we signed the checksum. Import the key, check that its fingerprint is <strong>A4ED 0261 … 460A 0D8A</strong>, then verify.</span>
+                </p>
+                <div class="code-block"><span class="cmd-prompt">$ </span>gpg --import calamaroos-chiave-classica.asc
+<span class="cmd-prompt">$ </span>gpg --fingerprint A4ED0261F8CAE27537018E0ED1D30A71460A0D8A
+<span class="cmd-prompt">$ </span>gpg --verify CalamaroOS-LXDE-openrc-20261217-1813.iso.sha256.asc CalamaroOS-LXDE-openrc-20261217-1813.iso.sha256</div>
+                <p class="step-desc">
+                    <span class="lang-it">Il risultato deve contenere <code>Firma valida da "CalamaroOS firma ISO"</code> (in inglese <code>Good signature</code>).</span>
+                    <span class="lang-en">The output must contain <code>Good signature from "CalamaroOS firma ISO"</code>.</span>
+                </p>
+                <div class="warning-box" style="background:rgba(5,20,35,0.85);border-color:rgba(30,200,192,0.4);">
+                    <span class="warn-icon" style="background:rgba(30,200,192,0.2);color:#8ef0e4;">i</span>
+                    <p style="color:#a8c8e0;">
+                        <span class="lang-it">L'avviso <code style="color:#8ef0e4">questa chiave non è certificata con una firma fidata</code> è normale: vuol dire solo che gpg non conosce ancora la chiave. Per questo confronti l'impronta con quella pubblicata qui. La chiave classica è anche su <a href="https://keys.openpgp.org/search?q=A4ED0261F8CAE27537018E0ED1D30A71460A0D8A" target="_blank" rel="noopener">keys.openpgp.org</a>, ma lì è pubblicata senza nome e gpg non la importa: usa il file <code style="color:#8ef0e4">.asc</code>.</span>
+                        <span class="lang-en">The warning <code style="color:#8ef0e4">This key is not certified with a trusted signature</code> is normal: it only means gpg does not know the key yet. That is why you compare the fingerprint with the one published here. The classic key is also on <a href="https://keys.openpgp.org/search?q=A4ED0261F8CAE27537018E0ED1D30A71460A0D8A" target="_blank" rel="noopener">keys.openpgp.org</a>, but there it is published without a name and gpg will not import it: use the <code style="color:#8ef0e4">.asc</code> file.</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- STEP 4 -->
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-number">4</div>
+                    <div class="step-title">
+                        <span class="lang-it">Verifica la firma post-quantistica con Sequoia (facoltativo)</span>
+                        <span class="lang-en">Verify the post-quantum signature with Sequoia (optional)</span>
+                    </div>
+                </div>
+                <p class="step-desc">
+                    <span class="lang-it">Questa firma resiste anche ai futuri computer quantistici. Serve <code>sq</code> versione 1.5 o più recente, compilato con il backend OpenSSL 3.5 o più recente: controllalo con <code>sq version</code>. gpg non la può leggere.</span>
+                    <span class="lang-en">This signature also withstands future quantum computers. You need <code>sq</code> 1.5 or newer, built with the OpenSSL 3.5 (or newer) backend: check with <code>sq version</code>. gpg cannot read it.</span>
+                </p>
+                <div class="code-block"><span class="cmd-prompt">$ </span>sq verify --signer-file calamaroos-chiave-pqc.asc --signature-file=CalamaroOS-LXDE-openrc-20261217-1813.iso.sha256.sig CalamaroOS-LXDE-openrc-20261217-1813.iso.sha256</div>
+                <p class="step-desc">
+                    <span class="lang-it">Il risultato deve dire <code>1 authenticated signature</code>, con l'impronta <strong>A427 9730 … 075F 253D</strong>.</span>
+                    <span class="lang-en">The output must say <code>1 authenticated signature</code>, with fingerprint <strong>A427 9730 … 075F 253D</strong>.</span>
+                </p>
+                <div class="warning-box">
+                    <span class="warn-icon">!</span>
+                    <p>
+                        <span class="lang-it"><strong>Se un controllo fallisce</strong> (niente <code>OK</code>, firma non valida, impronta diversa) <strong>non usare la ISO</strong>: scaricala di nuovo e, se il problema resta, segnalacelo.</span>
+                        <span class="lang-en"><strong>If any check fails</strong> (no <code>OK</code>, bad signature, different fingerprint) <strong>do not use the ISO</strong>: download it again and, if the problem persists, report it to us.</span>
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+    <footer>
+        <p>
+            <span class="lang-it">Hai bisogno di aiuto? Apri una segnalazione su</span>
+            <span class="lang-en">Need help? Open an issue on</span>
+            <a href="https://sourceforge.net/projects/calamaroos/" target="_blank">SourceForge</a>
+        </p>
+        <p style="margin-top:12px;">CalamaroOS · 2026 · <a href="index.html"><span class="lang-it">Torna alla home</span><span class="lang-en">Back to home</span></a></p>
+    </footer>
+
+    <script>
+        const langSwitcher = document.getElementById('langSwitcher');
+        let currentLang = 'it';
+        function applyLanguage(lang) {
+            document.querySelectorAll('.lang-it').forEach(el => el.style.display = lang === 'it' ? 'inline' : 'none');
+            document.querySelectorAll('.lang-en').forEach(el => el.style.display = lang === 'en' ? 'inline' : 'none');
+            document.documentElement.lang = lang;
+        }
+        applyLanguage('it');
+        langSwitcher.addEventListener('click', () => {
+            currentLang = currentLang === 'it' ? 'en' : 'it';
+            applyLanguage(currentLang);
+        });
+    </script>
+
+</body>
+</html>
