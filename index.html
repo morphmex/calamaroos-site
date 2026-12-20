@@ -100,6 +100,15 @@
         @media (min-width: 901px) { .voce-dona { display: none; } }
         @media (max-width: 480px) { .tasto-dona-barra { padding: 7px 10px; } }
         .tasto-icona[aria-pressed="true"] { color: var(--calamaro); }
+        .tasto-musica {
+            position: fixed; right: 16px; bottom: 16px; z-index: 60; width: 52px; height: 52px; border-radius: 50%;
+            display: grid; place-items: center; font-size: 1.5rem; line-height: 1; cursor: pointer;
+            background: rgba(7,36,51,0.92); color: var(--spuma); border: 1.5px solid rgba(230,242,240,0.3);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+        }
+        .tasto-musica:hover { border-color: var(--calamaro); }
+        .tasto-musica[aria-pressed="true"] { background: var(--calamaro); color: #032228; border-color: var(--calamaro); }
+        .tasto-musica[aria-pressed="false"]::after { content: ''; position: absolute; width: 30px; height: 2px; background: currentColor; transform: rotate(-45deg); opacity: 0.8; }
         @media (max-width: 900px) {
             .voci { display: none; position: absolute; top: 60px; left: 0; right: 0; flex-direction: column; align-items: stretch;
                     background: #0B2D3D; border-bottom: 1px solid var(--linea); padding: 10px 20px 18px; gap: 2px; }
@@ -186,6 +195,9 @@
             border: 1.5px solid rgba(63,216,200,0.45);
             display: grid; gap: 18px; grid-template-columns: 1fr; align-items: center;
         }
+        #passo2, #risultato { scroll-margin-top: 76px; }
+        @keyframes risalto { 0% { box-shadow: 0 0 0 0 rgba(63,216,200,0.7); } 100% { box-shadow: 0 0 0 18px rgba(63,216,200,0); } }
+        .risultato.evidenzia { animation: risalto 0.9s ease-out 2; }
         .risultato.openrc { background: linear-gradient(140deg, rgba(183,156,242,0.16), rgba(3,17,28,0.5) 60%); border-color: rgba(183,156,242,0.5); }
         @media (min-width: 820px) { .risultato { grid-template-columns: 1fr auto; padding: 30px 32px; } }
         .risultato h3 { font-size: clamp(1.5rem, 3.4vw, 2rem); }
@@ -290,7 +302,6 @@
                     </div>
                 </li>
                 <li><button type="button" id="lingua"><span lang="it">English</span><span lang="en">Italiano</span></button></li>
-                <li><button type="button" id="musica" aria-pressed="false"><span lang="it">♪ Musica</span><span lang="en">♪ Music</span></button></li>
             </ul>
             <a class="tasto-dona-barra" href="#sostieni"><span lang="it">Dona</span><span lang="en">Donate</span></a>
             <a class="tasto-scarica" href="#scarica"><span lang="it">Scarica</span><span lang="en">Download</span></a>
@@ -339,7 +350,7 @@
                     <div class="scelte scelte-desktop" id="scelteDesktop"></div>
                 </fieldset>
 
-                <fieldset class="passo">
+                <fieldset class="passo" id="passo2">
                     <legend><span class="passo-num">2</span><span class="passo-titolo"><span lang="it">Scegli il sistema di avvio</span><span lang="en">Choose the init system</span></span></legend>
                     <div class="scelte scelte-avvio">
                         <div class="scelta avvio-systemd">
@@ -557,6 +568,7 @@
         </div>
     </footer>
 
+    <button type="button" class="tasto-musica" id="musica" aria-pressed="false" aria-label="Musica" title="Musica: accendi / spegni">♪</button>
     <audio id="musicaAudio" loop preload="none"><source src="musica.mp3" type="audio/mpeg"></audio>
 
     <script>
@@ -719,7 +731,14 @@ const EDITIONS = [
                                : bi('Questa combinazione non è ancora disponibile.', 'This combination is not available yet.');
             if (ed.note_it && avvio === 'openrc') { nota.innerHTML = bi('✨ ' + esc(ed.note_it), '✨ ' + esc(ed.note_en)); nota.hidden = false; }
         }
-        document.querySelectorAll('input[name="desktop"], input[name="avvio"]').forEach(i => i.addEventListener('change', aggiorna));
+        /* Dopo ogni scelta si vede subito cosa è cambiato: si scorre al passo dopo e il riquadro del download si illumina */
+        const fermo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const passo2 = document.getElementById('passo2');
+        function tuttoVisibile(el) { const r = el.getBoundingClientRect(); return r.top >= 70 && r.bottom <= window.innerHeight; }
+        function vaiA(el, dove) { if (!tuttoVisibile(el)) el.scrollIntoView({ behavior: fermo ? 'auto' : 'smooth', block: dove }); }
+        function risalta() { ris.classList.remove('evidenzia'); void ris.offsetWidth; ris.classList.add('evidenzia'); }
+        document.querySelectorAll('input[name="desktop"]').forEach(i => i.addEventListener('change', () => { aggiorna(); vaiA(passo2, 'start'); risalta(); }));
+        document.querySelectorAll('input[name="avvio"]').forEach(i => i.addEventListener('change', () => { aggiorna(); vaiA(ris, 'center'); risalta(); }));
         aggiorna();
 
         /* ---- Dentro ogni edizione: aperte su schermo largo, chiuse sul telefono ---- */
@@ -747,8 +766,8 @@ const EDITIONS = [
         const audio = document.getElementById('musicaAudio');
         const tMusica = document.getElementById('musica');
         tMusica.addEventListener('click', () => {
-            if (audio.paused) { audio.play().then(() => tMusica.setAttribute('aria-pressed', 'true')).catch(() => {}); }
-            else { audio.pause(); tMusica.setAttribute('aria-pressed', 'false'); }
+            if (audio.paused) { audio.play().then(() => { tMusica.setAttribute('aria-pressed', 'true'); tMusica.title = 'Musica: spegni'; }).catch(() => {}); }
+            else { audio.pause(); tMusica.setAttribute('aria-pressed', 'false'); tMusica.title = 'Musica: accendi'; }
         });
     })();
     </script>
