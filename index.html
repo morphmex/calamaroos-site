@@ -5,6 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CalamaroOS | Gentoo Linux per tutti</title>
     <meta name="description" content="CalamaroOS: Gentoo Stage 3 con l'installer grafico Calamares, sette desktop, systemd o OpenRC. Sviluppato a Livorno.">
+    <link rel="canonical" href="https://calamaroos.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="CalamaroOS">
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:title" content="CalamaroOS | Gentoo Linux per tutti">
+    <meta property="og:description" content="Gentoo Stage 3 con l'installer grafico Calamares: 7 desktop, systemd o OpenRC. Sviluppato a Livorno.">
+    <meta property="og:url" content="https://calamaroos.com/">
+    <meta property="og:image" content="https://calamaroos.com/anteprima-social.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Il fondale di CalamaroOS con calamari e coralli">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/png" href="logo.png">
     <link rel="preload" href="fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -87,7 +100,7 @@
         .tasto-menu { display: none; white-space: nowrap; }
         .marchio { flex-shrink: 0; }
         .marchio span.nome { white-space: nowrap; }
-        @media (max-width: 480px) {
+        @media (max-width: 520px) {
             .barra .contenitore { gap: 6px; width: calc(100% - 24px); }
             .marchio { font-size: 1.05rem; gap: 8px; }
             .marchio img { width: 30px; height: 30px; }
@@ -98,17 +111,11 @@
         .tasto-dona-barra { border: 1.5px solid rgba(242,196,107,0.6); color: var(--faro); font-weight: 700; text-decoration: none; padding: 7px 12px; border-radius: 10px; font-size: 0.95rem; white-space: nowrap; }
         .tasto-dona-barra:hover { background: rgba(242,196,107,0.12); color: var(--faro); }
         @media (min-width: 901px) { .voce-dona { display: none; } }
-        @media (max-width: 480px) { .tasto-dona-barra { padding: 7px 10px; } }
+        @media (max-width: 520px) { .tasto-dona-barra { padding: 7px 10px; } }
         .tasto-icona[aria-pressed="true"] { color: var(--calamaro); }
-        .tasto-musica {
-            position: fixed; right: 16px; bottom: 16px; z-index: 60; width: 52px; height: 52px; border-radius: 50%;
-            display: grid; place-items: center; font-size: 1.5rem; line-height: 1; cursor: pointer;
-            background: rgba(7,36,51,0.92); color: var(--spuma); border: 1.5px solid rgba(230,242,240,0.3);
-            box-shadow: 0 8px 24px rgba(0,0,0,0.45);
-        }
-        .tasto-musica:hover { border-color: var(--calamaro); }
-        .tasto-musica[aria-pressed="true"] { background: var(--calamaro); color: #032228; border-color: var(--calamaro); }
-        .tasto-musica[aria-pressed="false"]::after { content: ''; position: absolute; width: 30px; height: 2px; background: currentColor; transform: rotate(-45deg); opacity: 0.8; }
+        .tasto-lingua { font: inherit; font-size: 0.9rem; font-weight: 700; color: var(--spuma); background: none; cursor: pointer; border: 1.5px solid rgba(230,242,240,0.35); border-radius: 10px; padding: 7px 10px; white-space: nowrap; }
+        .tasto-lingua:hover { border-color: var(--spuma); }
+        @media (max-width: 520px) { .tasto-menu .parola-menu { display: none; } .tasto-lingua { padding: 7px 8px; } }
         @media (max-width: 900px) {
             .voci { display: none; position: absolute; top: 60px; left: 0; right: 0; flex-direction: column; align-items: stretch;
                     background: #0B2D3D; border-bottom: 1px solid var(--linea); padding: 10px 20px 18px; gap: 2px; }
@@ -196,6 +203,7 @@
             display: grid; gap: 18px; grid-template-columns: 1fr; align-items: center;
         }
         #passo2, #risultato { scroll-margin-top: 76px; }
+        section[id] { scroll-margin-top: 56px; }
         @keyframes risalto { 0% { box-shadow: 0 0 0 0 rgba(63,216,200,0.7); } 100% { box-shadow: 0 0 0 18px rgba(63,216,200,0); } }
         .risultato.evidenzia { animation: risalto 0.9s ease-out 2; }
         .risultato.openrc { background: linear-gradient(140deg, rgba(183,156,242,0.16), rgba(3,17,28,0.5) 60%); border-color: rgba(183,156,242,0.5); }
@@ -301,11 +309,11 @@
                         <a href="https://github.com/sponsors/morphmex" target="_blank" rel="noopener">GitHub Sponsors</a>
                     </div>
                 </li>
-                <li><button type="button" id="lingua"><span lang="it">English</span><span lang="en">Italiano</span></button></li>
             </ul>
+            <button type="button" class="tasto-lingua" id="lingua" aria-label="English version / Versione italiana"><span lang="it">EN</span><span lang="en">IT</span></button>
             <a class="tasto-dona-barra" href="#sostieni"><span lang="it">Dona</span><span lang="en">Donate</span></a>
             <a class="tasto-scarica" href="#scarica"><span lang="it">Scarica</span><span lang="en">Download</span></a>
-            <button type="button" class="tasto-icona tasto-menu" id="tastoMenu" aria-expanded="false" aria-controls="voci">☰ <span lang="it">Menu</span><span lang="en">Menu</span></button>
+            <button type="button" class="tasto-icona tasto-menu" id="tastoMenu" aria-expanded="false" aria-controls="voci" aria-label="Menu">☰<span class="parola-menu"> Menu</span></button>
         </div>
     </header>
 
@@ -568,8 +576,6 @@
         </div>
     </footer>
 
-    <button type="button" class="tasto-musica" id="musica" aria-pressed="false" aria-label="Musica" title="Musica: accendi / spegni">♪</button>
-    <audio id="musicaAudio" loop preload="none"><source src="musica.mp3" type="audio/mpeg"></audio>
 
     <script>
     /* EDITIONS: copiato identico da index.html (stesse date, stessi testi). */
@@ -753,7 +759,7 @@ const EDITIONS = [
         tastoMenu.addEventListener('click', () => { const a = voci.classList.toggle('aperta'); tastoMenu.setAttribute('aria-expanded', a); });
         voci.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { voci.classList.remove('aperta'); tastoMenu.setAttribute('aria-expanded', 'false'); }));
         const tendine = document.querySelectorAll('[data-tendina]');
-        function chiudiTendine(tranne) { tendine.forEach(b => { if (b !== tranne) { b.setAttribute('aria-expanded', 'false'); document.getElementById(b.dataset.tendina).classList.remove('aperta'); } }); }
+        function chiudiTendine(tranne) { tendine.forEach(b => { if (b !== tranne && b.isConnected) { b.setAttribute('aria-expanded', 'false'); document.getElementById(b.dataset.tendina).classList.remove('aperta'); } }); }
         tendine.forEach(b => b.addEventListener('click', ev => {
             ev.stopPropagation(); chiudiTendine(b);
             const m = document.getElementById(b.dataset.tendina);
@@ -762,14 +768,8 @@ const EDITIONS = [
         document.addEventListener('click', () => chiudiTendine(null));
         document.addEventListener('keydown', ev => { if (ev.key === 'Escape') { chiudiTendine(null); voci.classList.remove('aperta'); tastoMenu.setAttribute('aria-expanded', 'false'); } });
 
-        /* ---- Musica: parte solo se la chiedi ---- */
-        const audio = document.getElementById('musicaAudio');
-        const tMusica = document.getElementById('musica');
-        tMusica.addEventListener('click', () => {
-            if (audio.paused) { audio.play().then(() => { tMusica.setAttribute('aria-pressed', 'true'); tMusica.title = 'Musica: spegni'; }).catch(() => {}); }
-            else { audio.pause(); tMusica.setAttribute('aria-pressed', 'false'); tMusica.title = 'Musica: accendi'; }
-        });
     })();
     </script>
+    <script src="musica.js" defer></script>
 </body>
 </html>
