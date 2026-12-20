@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A che punto è CalamaroOS | CalamaroOS</title>
+    <meta name="description" content="A che punto è CalamaroOS">
+    <link rel="icon" type="image/png" href="../logo.png">
+    <!-- Pagina generata da strumenti/genera-blog.py: per cambiarla, modifica l'articolo in strumenti/blog-articoli/ e rilancia lo script. -->
+    <style>
+@font-face { font-family: 'Fraunces'; src: url('../fonts/fraunces-latin-wght-normal.woff2') format('woff2'); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: 'Atkinson'; src: url('../fonts/atkinson-hyperlegible-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Atkinson'; src: url('../fonts/atkinson-hyperlegible-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+:root { --superficie:#0E4655; --laguna:#0A3442; --profondo:#072433; --abisso:#03111C; --calamaro:#3FD8C8; --anemone:#B79CF2;
+        --faro:#F2C46B; --spuma:#E6F2F0; --nebbia:#9DB7BC; --linea:rgba(230,242,240,0.14);
+        --display:'Fraunces', Georgia, serif; --testo:'Atkinson', 'Segoe UI', system-ui, sans-serif; }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+body { margin: 0; color: var(--spuma); font-family: var(--testo); font-size: 1.0625rem; line-height: 1.65;
+       background: linear-gradient(180deg, var(--laguna) 0, var(--profondo) 900px, var(--abisso) 100%); background-color: var(--abisso); min-height: 100vh; }
+body.en [lang="it"], body:not(.en) [lang="en"] { display: none !important; }
+a { color: var(--calamaro); text-underline-offset: 3px; } a:hover { color: #8FF0E5; }
+:focus-visible { outline: 3px solid var(--faro); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
+p { margin: 0; }
+.contenitore { width: min(1120px, 100% - 40px); margin-inline: auto; }
+.colonna { width: min(720px, 100% - 40px); margin-inline: auto; }
+.barra { position: sticky; top: 0; z-index: 50; background: rgba(7,36,51,0.86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--linea); }
+.barra .contenitore { display: flex; align-items: center; gap: 12px; height: 60px; }
+.marchio { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--spuma); font-family: var(--display); font-weight: 700; font-size: 1.2rem; margin-right: auto; }
+.marchio img { width: 34px; height: 34px; }
+.voci { display: flex; align-items: center; gap: 4px; list-style: none; margin: 0; padding: 0; }
+.voci a, .voci button, .tasto-icona { font: inherit; font-size: 0.95rem; color: var(--spuma); background: none; border: 0; cursor: pointer; padding: 8px 12px; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.voci a:hover, .voci button:hover, .tasto-icona:hover { background: rgba(230,242,240,0.08); color: var(--spuma); }
+.voci a[aria-current="page"] { color: var(--calamaro); }
+.tendina { position: relative; }
+.tendina-menu { position: absolute; top: calc(100% + 6px); left: 0; min-width: 210px; padding: 6px; background: #0B2D3D; border: 1px solid var(--linea); border-radius: 12px; box-shadow: 0 18px 40px rgba(0,0,0,0.45); display: none; }
+.tendina-menu.aperta { display: block; }
+.tendina-menu a { display: block; padding: 10px 12px; border-radius: 8px; }
+.tasto-scarica { background: var(--calamaro); color: #032228; font-weight: 700; text-decoration: none; padding: 9px 16px; border-radius: 10px; font-size: 0.95rem; white-space: nowrap; }
+.tasto-scarica:hover { background: #7BEBDF; color: #032228; }
+.tasto-menu { display: none; white-space: nowrap; }
+.marchio { flex-shrink: 0; }
+.marchio span.nome { white-space: nowrap; }
+@media (max-width: 480px) { .barra .contenitore { gap: 6px; width: calc(100% - 24px); } .marchio { font-size: 1.05rem; gap: 8px; } .marchio img { width: 30px; height: 30px; } .tasto-scarica { padding: 8px 12px; } .tasto-menu { padding: 8px 8px; } }
+@media (max-width: 399px) { .marchio span.nome { display: none; } }
+.tasto-dona-barra { border: 1.5px solid rgba(242,196,107,0.6); color: var(--faro); font-weight: 700; text-decoration: none; padding: 7px 12px; border-radius: 10px; font-size: 0.95rem; white-space: nowrap; }
+.tasto-dona-barra:hover { background: rgba(242,196,107,0.12); color: var(--faro); }
+@media (min-width: 901px) { .voce-dona { display: none; } }
+@media (max-width: 480px) { .tasto-dona-barra { padding: 7px 10px; } }
+@media (max-width: 900px) {
+  .voci { display: none; position: absolute; top: 60px; left: 0; right: 0; flex-direction: column; align-items: stretch; background: #0B2D3D; border-bottom: 1px solid var(--linea); padding: 10px 20px 18px; gap: 2px; }
+  .voci.aperta { display: flex; }
+  .voci a, .voci button { width: 100%; justify-content: flex-start; padding: 12px; font-size: 1.05rem; }
+  .tendina-menu { position: static; display: block; box-shadow: none; border: 0; background: none; padding: 0 0 0 14px; }
+  .tendina > button { display: none; }
+  .tendina-menu::before { content: attr(data-titolo); display: block; color: var(--nebbia); font-size: 0.85rem; padding: 10px 12px 2px; }
+  .tasto-menu { display: inline-flex; }
+}
+main { padding: 56px 0 72px; }
+.testa h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); font-variation-settings: 'SOFT' 100; }
+.testa p { color: var(--nebbia); margin-top: 12px; max-width: 60ch; }
+.data { color: var(--faro); font-family: var(--display); font-size: 1rem; display: block; margin-bottom: 10px; }
+
+/* Elenco */
+.elenco { list-style: none; margin: 40px 0 0; padding: 0; border-top: 1px solid var(--linea); }
+.elenco li { border-bottom: 1px solid var(--linea); }
+.elenco a { display: block; padding: 26px 0; text-decoration: none; color: var(--spuma); }
+.elenco h2 { font-size: clamp(1.4rem, 3.6vw, 1.85rem); }
+.elenco a:hover h2 { color: var(--calamaro); }
+.anteprima { color: var(--nebbia); margin-top: 10px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.leggi { display: inline-block; margin-top: 12px; color: var(--calamaro); font-weight: 700; }
+
+/* Articolo */
+.articolo { margin-top: 32px; }
+.intro-box { font-size: 1.15rem; color: #D6E6E4; padding-bottom: 28px; border-bottom: 1px solid var(--linea); }
+.section { margin-top: 36px; }
+.section-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.section-head .ic { font-size: 1.5rem; }
+.section-head h2 { font-size: 1.55rem; }
+.section p { color: #C9DADA; }
+.section strong, .intro-box strong { color: var(--spuma); }
+.feat-list { margin: 14px 0 0; padding: 0 0 0 4px; list-style: none; display: grid; gap: 10px; }
+.feat-list li { position: relative; padding-left: 22px; color: #C9DADA; }
+.feat-list li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 9px; height: 9px; border-radius: 50%; background: var(--calamaro); }
+.feat-list.accent-green li::before { background: #7BDB8F; }
+.feat-list.accent-purple li::before { background: var(--anemone); }
+.feat-list.accent-coral li::before { background: #FF9C86; }
+code { font-family: ui-monospace, 'DejaVu Sans Mono', monospace; font-size: 0.92em; color: var(--faro); background: rgba(242,196,107,0.1); padding: 1px 6px; border-radius: 5px; }
+.highlight-box { border-left: 3px solid var(--calamaro); padding: 4px 0 4px 18px; }
+.post-update { margin-top: 16px; padding: 12px 16px; border-left: 3px solid #E27BC6; background: rgba(226,123,198,0.08); border-radius: 0 10px 10px 0; color: #EBD3E4; font-size: 0.97rem; }
+.post-update strong { color: #F0A8DC; }
+.closing { margin-top: 40px; font-family: var(--display); font-size: 1.3rem; }
+.sfoglia { display: grid; gap: 12px; grid-template-columns: 1fr; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--linea); }
+@media (min-width: 640px) { .sfoglia { grid-template-columns: 1fr 1fr; } .sfoglia .dopo { text-align: right; } }
+.sfoglia a { text-decoration: none; color: var(--spuma); display: block; padding: 8px 0; }
+.sfoglia small { display: block; color: var(--nebbia); font-size: 0.9rem; }
+.sfoglia strong { font-family: var(--display); font-weight: 600; font-size: 1.1rem; }
+.sfoglia a:hover strong { color: var(--calamaro); }
+.sostieni { margin-top: 48px; border: 1.5px solid rgba(242,196,107,0.4); border-radius: 18px; padding: 22px 22px; background: rgba(242,196,107,0.05); display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: center; justify-content: space-between; }
+.sostieni p { color: #D6E4E4; max-width: 46ch; }
+.tasto-faro { background: var(--faro); color: #2A1E05; font-weight: 700; text-decoration: none; padding: 12px 20px; border-radius: 12px; }
+.tasto-faro:hover { background: #F7D898; color: #2A1E05; }
+footer { padding: 40px 0 56px; border-top: 1px solid var(--linea); color: var(--nebbia); font-size: 0.93rem; }
+footer p + p { margin-top: 8px; }
+</style>
+</head>
+<body>
+    <header class="barra">
+        <div class="contenitore">
+            <a class="marchio" href="../index.html"><img src="../logo.png" alt="" width="34" height="34"><span class="nome">CalamaroOS</span></a>
+            <ul class="voci" id="voci">
+                <li class="tendina">
+                    <button type="button" aria-expanded="false" aria-controls="menuGuide" data-tendina="menuGuide"><span lang="it">Guide ▾</span><span lang="en">Guides ▾</span></button>
+                    <div class="tendina-menu" id="menuGuide" data-titolo="Guide">
+                        <a href="../nvidia.html"><span lang="it">Driver NVIDIA</span><span lang="en">NVIDIA drivers</span></a>
+                        <a href="../grub.html"><span lang="it">Aggiornare GRUB</span><span lang="en">Updating GRUB</span></a>
+                    </div>
+                </li>
+                <li><a href="../verifica.html"><span lang="it">Verifica ISO</span><span lang="en">Verify ISO</span></a></li>
+                <li><a href="../blog.html" aria-current="page">Blog</a></li>
+                <li class="tendina voce-dona">
+                    <button type="button" aria-expanded="false" aria-controls="menuDona" data-tendina="menuDona"><span lang="it">Dona ▾</span><span lang="en">Donate ▾</span></button>
+                    <div class="tendina-menu" id="menuDona" data-titolo="Dona">
+                        <a href="https://ko-fi.com/B1C1247WTD" target="_blank" rel="noopener">Ko-fi</a>
+                        <a href="https://github.com/sponsors/morphmex" target="_blank" rel="noopener">GitHub Sponsors</a>
+                    </div>
+                </li>
+                <li><button type="button" id="lingua"><span lang="it">English</span><span lang="en">Italiano</span></button></li>
+            </ul>
+            <a class="tasto-dona-barra" href="../index.html#sostieni"><span lang="it">Dona</span><span lang="en">Donate</span></a>
+            <a class="tasto-scarica" href="../index.html#scarica"><span lang="it">Scarica</span><span lang="en">Download</span></a>
+            <button type="button" class="tasto-icona tasto-menu" id="tastoMenu" aria-expanded="false" aria-controls="voci">☰ Menu</button>
+        </div>
+    </header>
+    <main>
+        <article class="colonna">
+            <div class="testa">
+                <span class="data"><span lang="it">2 novembre 2026</span><span lang="en">November 2, 2026</span></span>
+                <h1><span lang="it">A che punto è CalamaroOS</span><span lang="en">Where CalamaroOS stands</span></h1>
+            </div>
+            <div class="articolo">
+<div class="intro-box">
+        <p>
+            <span lang="it">In queste settimane stiamo portando tutte e 14 le edizioni allo stesso livello. Ogni correzione trovata su un'edizione viene applicata a tutte, e ogni ISO deve passare gli stessi controlli. L'obiettivo è che non ci siano più differenze di qualità fra un desktop e l'altro.</span>
+            <span lang="en">In these weeks we're bringing all 14 editions up to the same level. Every fix found on one edition is applied to all of them, and every ISO must pass the same checks. The goal is that there are no more quality differences from one desktop to another.</span>
+        </p>
+    </div>
+
+    <div class="section">
+        <div class="section-head">
+            <span class="ic">✨</span>
+            <h2>
+                <span lang="it">Cosa nota l'utente</span>
+                <span lang="en">What the user notices</span>
+            </h2>
+        </div>
+        <ul class="feat-list">
+            <li>
+                <span lang="it"><strong>Fuso orario giusto.</strong> L'installer usa il tuo fuso orario e, se non c'è rete, ripiega su <code>Europe/Rome</code>.</span>
+                <span lang="en"><strong>Correct time zone.</strong> The installer uses your time zone and, with no network, falls back to <code>Europe/Rome</code>.</span>
+            </li>
+            <li>
+                <span lang="it"><strong>Pulsanti di Calamares funzionanti,</strong> sistema installato pulito, un solo gestore di rete.</span>
+                <span lang="en"><strong>Working Calamares buttons,</strong> clean installed system, a single network manager.</span>
+            </li>
+            <li>
+                <span lang="it"><strong>Disco cifrato (LUKS)</strong> con swap cifrata, Safe Mode per le schede video, tema scuro coerente.</span>
+                <span lang="en"><strong>Encrypted disk (LUKS)</strong> with encrypted swap, Safe Mode for graphics cards, consistent dark theme.</span>
+            </li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <div class="section-head">
+            <span class="ic">📊</span>
+            <h2>
+                <span lang="it">Metodo e collaudo</span>
+                <span lang="en">Method and testing</span>
+            </h2>
+        </div>
+        <p>
+            <span lang="it">Ogni ISO viene installata due volte — in macchina virtuale e su un PC reale — con avvio BIOS, Safe Mode, disco cifrato e un altro sistema accanto. Dopo il secondo avvio, un controllo automatico verifica oltre 70 punti del sistema installato. Una ISO si pubblica solo se non ci sono errori.</span>
+            <span lang="en">Each ISO is installed twice — in a virtual machine and on a real PC — with BIOS boot, Safe Mode, an encrypted disk and another OS alongside. After the second boot, an automatic check verifies over 70 points of the installed system. An ISO is published only if there are no errors.</span>
+        </p>
+    </div>
+            </div>
+        <nav class="sfoglia" aria-label="Altri articoli">
+            <div></div>
+            <div class="dopo"><a href="2026-11-22-a-che-punto-siamo.html"><small><span lang="it">Articolo successivo</span><span lang="en">Next post</span></small><strong><span lang="it">CalamaroOS: a che punto siamo</span><span lang="en">CalamaroOS: where we stand</span></strong></a></div>
+        </nav>
+            <div class="sostieni">
+                <p><span lang="it">Se vuoi sostenere il progetto, ogni contributo aiuta a tenere la barra dritta.</span><span lang="en">If you would like to support the project, every contribution helps us keep our course steady.</span></p>
+                <a class="tasto-faro" href="https://ko-fi.com/B1C1247WTD" target="_blank" rel="noopener"><span lang="it">Dona</span><span lang="en">Donate</span></a>
+            </div>
+        </article>
+    </main>
+    <footer>
+        <div class="colonna">
+            <p><span lang="it">Hai bisogno di aiuto? Scrivi a</span><span lang="en">Need help? Write to</span> <a href="mailto:resorno@gmail.com">resorno@gmail.com</a></p>
+            <p>CalamaroOS · 2026 · <span lang="it">Sviluppato a Livorno, Italia</span><span lang="en">Developed in Livorno, Italy</span> · <a href="../index.html"><span lang="it">Torna alla home</span><span lang="en">Back to home</span></a></p>
+        </div>
+    </footer>
+    <script>
+(function () {
+  'use strict';
+  const corpo = document.body;
+  function lingua(l) { corpo.classList.toggle('en', l === 'en'); document.documentElement.lang = l; try { localStorage.setItem('calamaroos-lingua', l); } catch (e) {} }
+  let lin = 'it'; try { lin = localStorage.getItem('calamaroos-lingua') || 'it'; } catch (e) {}
+  lingua(lin);
+  document.getElementById('lingua').addEventListener('click', () => lingua(corpo.classList.contains('en') ? 'it' : 'en'));
+  const voci = document.getElementById('voci'), tastoMenu = document.getElementById('tastoMenu');
+  tastoMenu.addEventListener('click', () => { const a = voci.classList.toggle('aperta'); tastoMenu.setAttribute('aria-expanded', a); });
+  const tendine = document.querySelectorAll('[data-tendina]');
+  function chiudi(tranne) { tendine.forEach(b => { if (b !== tranne) { b.setAttribute('aria-expanded', 'false'); document.getElementById(b.dataset.tendina).classList.remove('aperta'); } }); }
+  tendine.forEach(b => b.addEventListener('click', ev => { ev.stopPropagation(); chiudi(b); const m = document.getElementById(b.dataset.tendina); b.setAttribute('aria-expanded', m.classList.toggle('aperta')); }));
+  document.addEventListener('click', () => chiudi(null));
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape') { chiudi(null); voci.classList.remove('aperta'); tastoMenu.setAttribute('aria-expanded', 'false'); } });
+})();
+</script>
+</body>
+</html>
