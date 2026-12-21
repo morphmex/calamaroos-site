@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentacle: un aiuto per curare il tuo CalamaroOS, se lo vuoi | CalamaroOS</title>
+    <meta name="description" content="Gentoo dà il pieno controllo del sistema, ma tenerlo aggiornato a volte spaventa. Tentacle è lo strumento che stiamo costruendo per CalamaroOS: ti accompagna nella manutenzione un passo…">
+    <link rel="icon" type="image/png" href="../logo.png">
+    <link rel="canonical" href="https://calamaroos.com/blog/2026-12-21-tentacle-un-aiuto-se-lo-vuoi.html">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="CalamaroOS">
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:title" content="Tentacle: un aiuto per curare il tuo CalamaroOS, se lo vuoi | CalamaroOS">
+    <meta property="og:description" content="Gentoo dà il pieno controllo del sistema, ma tenerlo aggiornato a volte spaventa. Tentacle è lo strumento che stiamo costruendo per CalamaroOS: ti accompagna nella manutenzione un passo…">
+    <meta property="og:url" content="https://calamaroos.com/blog/2026-12-21-tentacle-un-aiuto-se-lo-vuoi.html">
+    <meta property="og:image" content="https://calamaroos.com/anteprima-social.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- Pagina generata da strumenti/genera-blog.py: per cambiarla, modifica l'articolo in strumenti/blog-articoli/ e rilancia lo script. -->
+    <style>
+@font-face { font-family: 'Fraunces'; src: url('../fonts/fraunces-latin-wght-normal.woff2') format('woff2'); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: 'Atkinson'; src: url('../fonts/atkinson-hyperlegible-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Atkinson'; src: url('../fonts/atkinson-hyperlegible-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+:root { --superficie:#0E4655; --laguna:#0A3442; --profondo:#072433; --abisso:#03111C; --calamaro:#3FD8C8; --anemone:#B79CF2;
+        --faro:#F2C46B; --spuma:#E6F2F0; --nebbia:#9DB7BC; --linea:rgba(230,242,240,0.14);
+        --display:'Fraunces', Georgia, serif; --testo:'Atkinson', 'Segoe UI', system-ui, sans-serif; }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+body { margin: 0; color: var(--spuma); font-family: var(--testo); font-size: 1.0625rem; line-height: 1.65;
+       background: linear-gradient(180deg, var(--laguna) 0, var(--profondo) 900px, var(--abisso) 100%); background-color: var(--abisso); min-height: 100vh; }
+body.en [lang="it"], body:not(.en) [lang="en"] { display: none !important; }
+a { color: var(--calamaro); text-underline-offset: 3px; } a:hover { color: #8FF0E5; }
+:focus-visible { outline: 3px solid var(--faro); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
+p { margin: 0; }
+.contenitore { width: min(1120px, 100% - 40px); margin-inline: auto; }
+.colonna { width: min(720px, 100% - 40px); margin-inline: auto; }
+.barra { position: sticky; top: 0; z-index: 50; background: rgba(7,36,51,0.86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--linea); }
+.barra .contenitore { display: flex; align-items: center; gap: 12px; height: 60px; }
+.marchio { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--spuma); font-family: var(--display); font-weight: 700; font-size: 1.2rem; margin-right: auto; }
+.marchio img { width: 34px; height: 34px; }
+.voci { display: flex; align-items: center; gap: 4px; list-style: none; margin: 0; padding: 0; }
+.voci a, .voci button, .tasto-icona { font: inherit; font-size: 0.95rem; color: var(--spuma); background: none; border: 0; cursor: pointer; padding: 8px 12px; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.voci a:hover, .voci button:hover, .tasto-icona:hover { background: rgba(230,242,240,0.08); color: var(--spuma); }
+.voci a[aria-current="page"] { color: var(--calamaro); }
+.tendina { position: relative; }
+.tendina-menu { position: absolute; top: calc(100% + 6px); left: 0; min-width: 210px; padding: 6px; background: #0B2D3D; border: 1px solid var(--linea); border-radius: 12px; box-shadow: 0 18px 40px rgba(0,0,0,0.45); display: none; }
+.tendina-menu.aperta { display: block; }
+.tendina-menu a { display: block; padding: 10px 12px; border-radius: 8px; }
+.tasto-scarica { background: var(--calamaro); color: #032228; font-weight: 700; text-decoration: none; padding: 9px 16px; border-radius: 10px; font-size: 0.95rem; white-space: nowrap; }
+.tasto-scarica:hover { background: #7BEBDF; color: #032228; }
+.tasto-menu { display: none; white-space: nowrap; }
+.marchio { flex-shrink: 0; }
+.marchio span.nome { white-space: nowrap; }
+@media (max-width: 520px) { .barra .contenitore { gap: 6px; width: calc(100% - 24px); } .marchio { font-size: 1.05rem; gap: 8px; } .marchio img { width: 30px; height: 30px; } .tasto-scarica { padding: 8px 12px; } .tasto-menu { padding: 8px 8px; } }
+@media (max-width: 399px) { .marchio span.nome { display: none; } }
+.tasto-dona-barra { border: 1.5px solid rgba(242,196,107,0.6); color: var(--faro); font-weight: 700; text-decoration: none; padding: 7px 12px; border-radius: 10px; font-size: 0.95rem; white-space: nowrap; }
+.tasto-dona-barra:hover { background: rgba(242,196,107,0.12); color: var(--faro); }
+@media (min-width: 901px) { .voce-dona { display: none; } }
+@media (max-width: 520px) { .tasto-dona-barra { padding: 7px 10px; } }
+@media (max-width: 900px) {
+  .voci { display: none; position: absolute; top: 60px; left: 0; right: 0; flex-direction: column; align-items: stretch; background: #0B2D3D; border-bottom: 1px solid var(--linea); padding: 10px 20px 18px; gap: 2px; }
+  .voci.aperta { display: flex; }
+  .voci a, .voci button { width: 100%; justify-content: flex-start; padding: 12px; font-size: 1.05rem; }
+  .tendina-menu { position: static; display: block; box-shadow: none; border: 0; background: none; padding: 0 0 0 14px; }
+  .tendina > button { display: none; }
+  .tendina-menu::before { content: attr(data-titolo); display: block; color: var(--nebbia); font-size: 0.85rem; padding: 10px 12px 2px; }
+  .tasto-menu { display: inline-flex; }
+}
+main { padding: 56px 0 72px; }
+.testa h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); font-variation-settings: 'SOFT' 100; }
+.testa p { color: var(--nebbia); margin-top: 12px; max-width: 60ch; }
+.data { color: var(--faro); font-family: var(--display); font-size: 1rem; display: block; margin-bottom: 10px; }
+
+/* Elenco */
+.elenco { list-style: none; margin: 40px 0 0; padding: 0; border-top: 1px solid var(--linea); }
+.elenco li { border-bottom: 1px solid var(--linea); }
+.elenco a { display: block; padding: 26px 0; text-decoration: none; color: var(--spuma); }
+.elenco h2 { font-size: clamp(1.4rem, 3.6vw, 1.85rem); }
+.elenco a:hover h2 { color: var(--calamaro); }
+.anteprima { color: var(--nebbia); margin-top: 10px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.leggi { display: inline-block; margin-top: 12px; color: var(--calamaro); font-weight: 700; }
+
+/* Articolo */
+.articolo { margin-top: 32px; }
+.intro-box { font-size: 1.15rem; color: #D6E6E4; padding-bottom: 28px; border-bottom: 1px solid var(--linea); }
+.section { margin-top: 36px; }
+.section-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.section-head .ic { font-size: 1.5rem; }
+.section-head h2 { font-size: 1.55rem; }
+.section p { color: #C9DADA; }
+.section strong, .intro-box strong { color: var(--spuma); }
+.feat-list { margin: 14px 0 0; padding: 0 0 0 4px; list-style: none; display: grid; gap: 10px; }
+.feat-list li { position: relative; padding-left: 22px; color: #C9DADA; }
+.feat-list li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 9px; height: 9px; border-radius: 50%; background: var(--calamaro); }
+.feat-list.accent-green li::before { background: #7BDB8F; }
+.feat-list.accent-purple li::before { background: var(--anemone); }
+.feat-list.accent-coral li::before { background: #FF9C86; }
+code { font-family: ui-monospace, 'DejaVu Sans Mono', monospace; font-size: 0.92em; color: var(--faro); background: rgba(242,196,107,0.1); padding: 1px 6px; border-radius: 5px; }
+.highlight-box { border-left: 3px solid var(--calamaro); padding: 4px 0 4px 18px; }
+.post-update { margin-top: 16px; padding: 12px 16px; border-left: 3px solid #E27BC6; background: rgba(226,123,198,0.08); border-radius: 0 10px 10px 0; color: #EBD3E4; font-size: 0.97rem; }
+.post-update strong { color: #F0A8DC; }
+.closing { margin-top: 40px; font-family: var(--display); font-size: 1.3rem; }
+.sfoglia { display: grid; gap: 12px; grid-template-columns: 1fr; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--linea); }
+@media (min-width: 640px) { .sfoglia { grid-template-columns: 1fr 1fr; } .sfoglia .dopo { text-align: right; } }
+.sfoglia a { text-decoration: none; color: var(--spuma); display: block; padding: 8px 0; }
+.sfoglia small { display: block; color: var(--nebbia); font-size: 0.9rem; }
+.sfoglia strong { font-family: var(--display); font-weight: 600; font-size: 1.1rem; }
+.sfoglia a:hover strong { color: var(--calamaro); }
+.sostieni { margin-top: 48px; border: 1.5px solid rgba(242,196,107,0.4); border-radius: 18px; padding: 22px 22px; background: rgba(242,196,107,0.05); display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: center; justify-content: space-between; }
+.sostieni p { color: #D6E4E4; max-width: 46ch; }
+.tasto-faro { background: var(--faro); color: #2A1E05; font-weight: 700; text-decoration: none; padding: 12px 20px; border-radius: 12px; }
+.tasto-faro:hover { background: #F7D898; color: #2A1E05; }
+.tasto-lingua { font: inherit; font-size: 0.9rem; font-weight: 700; color: var(--spuma); background: none; cursor: pointer; border: 1.5px solid rgba(230,242,240,0.35); border-radius: 10px; padding: 7px 10px; white-space: nowrap; }
+.tasto-lingua:hover { border-color: var(--spuma); }
+@media (max-width: 520px) { .tasto-menu .parola-menu { display: none; } .tasto-lingua { padding: 7px 8px; } }
+footer { padding: 40px 0 56px; border-top: 1px solid var(--linea); color: var(--nebbia); font-size: 0.93rem; }
+footer p + p { margin-top: 8px; }
+</style>
+</head>
+<body>
+    <header class="barra">
+        <div class="contenitore">
+            <a class="marchio" href="../index.html"><img src="../logo.png" alt="" width="34" height="34"><span class="nome">CalamaroOS</span></a>
+            <ul class="voci" id="voci">
+                <li class="tendina">
+                    <button type="button" aria-expanded="false" aria-controls="menuGuide" data-tendina="menuGuide"><span lang="it">Guide ▾</span><span lang="en">Guides ▾</span></button>
+                    <div class="tendina-menu" id="menuGuide" data-titolo="Guide">
+                        <a href="../nvidia.html"><span lang="it">Driver NVIDIA</span><span lang="en">NVIDIA drivers</span></a>
+                        <a href="../grub.html"><span lang="it">Aggiornare GRUB</span><span lang="en">Updating GRUB</span></a>
+                    </div>
+                </li>
+                <li><a href="../verifica.html"><span lang="it">Verifica ISO</span><span lang="en">Verify ISO</span></a></li>
+                <li><a href="../blog.html" aria-current="page">Blog</a></li>
+                <li class="tendina voce-dona">
+                    <button type="button" aria-expanded="false" aria-controls="menuDona" data-tendina="menuDona"><span lang="it">Dona ▾</span><span lang="en">Donate ▾</span></button>
+                    <div class="tendina-menu" id="menuDona" data-titolo="Dona">
+                        <a href="https://ko-fi.com/B1C1247WTD" target="_blank" rel="noopener">Ko-fi</a>
+                        <a href="https://github.com/sponsors/morphmex" target="_blank" rel="noopener">GitHub Sponsors</a>
+                    </div>
+                </li>
+            </ul>
+            <button type="button" class="tasto-lingua" id="lingua" aria-label="English version / Versione italiana"><span lang="it">EN</span><span lang="en">IT</span></button>
+            <a class="tasto-dona-barra" href="../index.html#sostieni"><span lang="it">Dona</span><span lang="en">Donate</span></a>
+            <a class="tasto-scarica" href="../index.html#scarica"><span lang="it">Scarica</span><span lang="en">Download</span></a>
+            <button type="button" class="tasto-icona tasto-menu" id="tastoMenu" aria-expanded="false" aria-controls="voci" aria-label="Menu">☰<span class="parola-menu"> Menu</span></button>
+        </div>
+    </header>
+    <main>
+        <article class="colonna">
+            <div class="testa">
+                <span class="data"><span lang="it">21 dicembre 2026</span><span lang="en">December 21, 2026</span></span>
+                <h1><span lang="it">Tentacle: un aiuto per curare il tuo CalamaroOS, se lo vuoi</span><span lang="en">Tentacle: a helping hand for your CalamaroOS, if you want one</span></h1>
+            </div>
+            <div class="articolo">
+<div class="intro-box">
+    <p>
+        <span lang="it">Gentoo dà il pieno controllo del sistema, ma tenerlo aggiornato a volte spaventa. Tentacle è lo strumento che stiamo costruendo per CalamaroOS: ti accompagna nella manutenzione un passo alla volta, ti spiega cosa sta per succedere e non fa niente senza chiedertelo. Ecco a che punto siamo.</span>
+        <span lang="en">Gentoo gives you full control of your system, but keeping it up to date can feel daunting. Tentacle is the tool we are building for CalamaroOS: it guides you through maintenance one step at a time, tells you what is about to happen, and never does anything without asking you first. Here is where we are.</span>
+    </p>
+</div>
+
+<div class="section">
+    <div class="section-head">
+        <span class="ic">🐙</span>
+        <h2>
+            <span lang="it">Cosa fa Tentacle</span>
+            <span lang="en">What Tentacle does</span>
+        </h2>
+    </div>
+    <p>
+        <span lang="it">Tentacle si usa dal terminale e fa per te i lavori di manutenzione di Gentoo:</span>
+        <span lang="en">You run Tentacle from the terminal, and it takes care of Gentoo's maintenance work for you:</span>
+    </p>
+    <ul class="feat-list">
+        <li>
+            <span lang="it">tiene aggiornato il sistema e ti dice prima quali pacchetti arrivano già pronti e quali vanno compilati, e perché;</span>
+            <span lang="en">it keeps your system up to date, and tells you in advance which packages arrive ready-made and which ones have to be compiled, and why;</span>
+        </li>
+        <li>
+            <span lang="it">se un pacchetto pesante sta per arrivare già pronto, ti propone di aspettare;</span>
+            <span lang="en">if a heavy package is about to arrive ready-made, it suggests waiting for it;</span>
+        </li>
+        <li>
+            <span lang="it">pulisce quello che non serve più e controlla kernel e GRUB;</span>
+            <span lang="en">it cleans up what is no longer needed and checks the kernel and GRUB;</span>
+        </li>
+        <li>
+            <span lang="it">cerca, installa e toglie i programmi, sia da Portage sia da Flatpak.</span>
+            <span lang="en">it searches, installs and removes programs, both from Portage and from Flatpak.</span>
+        </li>
+    </ul>
+    <p style="margin-top:14px;">
+        <span lang="it">Prima di ogni passo ti mostra il comando e ti chiede conferma. A fine lavoro resta aperto con un piccolo menu, così puoi cercare o installare un programma senza ricordarti nessun comando.</span>
+        <span lang="en">Before every step it shows you the command and asks for confirmation. When the work is done it stays open with a small menu, so you can search for or install a program without remembering any command.</span>
+    </p>
+</div>
+
+<div class="section">
+    <div class="section-head">
+        <span class="ic">🖥️</span>
+        <h2>
+            <span lang="it">Un primo successo su un computer vero</span>
+            <span lang="en">A first success on a real computer</span>
+        </h2>
+    </div>
+    <p>
+        <span lang="it">Tentacle può anche installare i driver Nvidia seguendo la guida di CalamaroOS. Prima di cambiare qualcosa fa una copia dei file che toccherà e prepara la strada per tornare indietro. Abbiamo appena provato questa installazione su un computer reale, con CalamaroOS LXDE: è andata a buon fine, e al riavvio il desktop è partito con i driver Nvidia. È un passo importante, ma è ancora una prova.</span>
+        <span lang="en">Tentacle can also install the Nvidia drivers, following the CalamaroOS guide. Before changing anything, it copies the files it will touch and prepares a way back. We have just tried this installation on a real computer running CalamaroOS LXDE: it worked, and after the restart the desktop came up with the Nvidia drivers. It's an important step, but it is still a test.</span>
+    </p>
+</div>
+
+<div class="section">
+    <div class="section-head">
+        <span class="ic">🤝</span>
+        <h2>
+            <span lang="it">Non ancora disponibile, e mai imposto</span>
+            <span lang="en">Not available yet, and never forced on you</span>
+        </h2>
+    </div>
+    <p>
+        <span lang="it">Tentacle oggi è una versione di prova: lo stiamo usando e controllando sui nostri computer, con l'aiuto di chi ci dà una mano a provarlo. Quando saremo sicuri che è affidabile, lo metteremo nel repository di CalamaroOS. Non sarà preinstallato. Pensiamo che ognuno debba essere padrone del proprio sistema: chi vuole una mano lo installa, chi preferisce Gentoo com'è, nudo e crudo dal terminale, continua così.</span>
+        <span lang="en">Tentacle is a test version for now: we are using it and checking it on our own computers, with help from people who are testing it with us. When we are sure it is reliable, we will put it in the CalamaroOS repository. It will not be preinstalled. We believe everyone should be in charge of their own system: if you want a helping hand, you install it; if you prefer Gentoo as it is, straight from the terminal, you carry on that way.</span>
+    </p>
+</div>
+
+<div class="section">
+    <div class="section-head">
+        <span class="ic">🧭</span>
+        <h2>
+            <span lang="it">Cosa arriva dopo</span>
+            <span lang="en">What comes next</span>
+        </h2>
+    </div>
+    <p>
+        <span lang="it">Nelle prossime versioni:</span>
+        <span lang="en">In the next versions:</span>
+    </p>
+    <ul class="feat-list accent-green">
+        <li>
+            <span lang="it">un «paracadute» per i driver Nvidia: una voce di emergenza nel menu di avvio per tornare indietro se qualcosa va storto, e un controllo al primo riavvio;</span>
+            <span lang="en">a "safety net" for the Nvidia drivers: an emergency entry in the boot menu to go back if something goes wrong, and a check at the first restart;</span>
+        </li>
+        <li>
+            <span lang="it">dopo, una grafica nel terminale, con menu da scegliere con le frecce, così Tentacle diventa ancora più facile da usare.</span>
+            <span lang="en">after that, a graphical look inside the terminal, with menus you choose with the arrow keys, to make Tentacle even easier to use.</span>
+        </li>
+    </ul>
+</div>
+            </div>
+        <nav class="sfoglia" aria-label="Altri articoli">
+            <div><a href="2026-12-20-dicembre-iso-firme-tentacle.html"><small><span lang="it">Articolo precedente</span><span lang="en">Previous post</span></small><strong><span lang="it">Dicembre: ISO allineate, doppia firma e Tentacle</span><span lang="en">December: aligned ISOs, double signature and Tentacle</span></strong></a></div>
+            <div class="dopo"><a href="../blog.html"><small><span lang="it">Tutti gli articoli</span><span lang="en">All posts</span></small><strong>Blog</strong></a></div>
+        </nav>
+            <div class="sostieni">
+                <p><span lang="it">Se vuoi sostenere il progetto, ogni contributo aiuta a tenere la barra dritta.</span><span lang="en">If you would like to support the project, every contribution helps us keep our course steady.</span></p>
+                <a class="tasto-faro" href="https://ko-fi.com/B1C1247WTD" target="_blank" rel="noopener"><span lang="it">Dona</span><span lang="en">Donate</span></a>
+            </div>
+        </article>
+    </main>
+    <footer>
+        <div class="colonna">
+            <p><span lang="it">Hai bisogno di aiuto? Scrivi a</span><span lang="en">Need help? Write to</span> <a href="mailto:resorno@gmail.com">resorno@gmail.com</a></p>
+            <p>CalamaroOS · 2026 · <span lang="it">Sviluppato a Livorno, Italia</span><span lang="en">Developed in Livorno, Italy</span> · <a href="../index.html"><span lang="it">Torna alla home</span><span lang="en">Back to home</span></a></p>
+        </div>
+    </footer>
+    <script>
+(function () {
+  'use strict';
+  const corpo = document.body;
+  function lingua(l) { corpo.classList.toggle('en', l === 'en'); document.documentElement.lang = l; try { localStorage.setItem('calamaroos-lingua', l); } catch (e) {} }
+  let lin = 'it'; try { lin = localStorage.getItem('calamaroos-lingua') || 'it'; } catch (e) {}
+  lingua(lin);
+  document.getElementById('lingua').addEventListener('click', () => lingua(corpo.classList.contains('en') ? 'it' : 'en'));
+  const voci = document.getElementById('voci'), tastoMenu = document.getElementById('tastoMenu');
+  tastoMenu.addEventListener('click', () => { const a = voci.classList.toggle('aperta'); tastoMenu.setAttribute('aria-expanded', a); });
+  const tendine = document.querySelectorAll('[data-tendina]');
+  function chiudi(tranne) { tendine.forEach(b => { if (b !== tranne && b.isConnected) { b.setAttribute('aria-expanded', 'false'); document.getElementById(b.dataset.tendina).classList.remove('aperta'); } }); }
+  tendine.forEach(b => b.addEventListener('click', ev => { ev.stopPropagation(); chiudi(b); const m = document.getElementById(b.dataset.tendina); b.setAttribute('aria-expanded', m.classList.toggle('aperta')); }));
+  document.addEventListener('click', () => chiudi(null));
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape') { chiudi(null); voci.classList.remove('aperta'); tastoMenu.setAttribute('aria-expanded', 'false'); } });
+})();
+</script>
+    <script src="../musica.js" defer></script>
+</body>
+</html>
