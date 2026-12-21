@@ -227,6 +227,8 @@
         .dopo a strong { display: block; font-family: var(--display); font-weight: 600; font-size: 1.2rem; color: var(--calamaro); }
         .dopo a span.descr { display: block; color: var(--nebbia); font-size: 0.95rem; margin-top: 6px; }
         .dopo a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+        .dopo-nota { margin-top: 20px; max-width: 64ch; color: var(--nebbia); font-size: 0.95rem; }
+        .dopo-nota a { color: var(--calamaro); text-underline-offset: 3px; }
 
         /* ───────── Dentro ogni edizione ───────── */
         .dentro { display: grid; grid-template-columns: 1fr; gap: 0 56px; }
@@ -430,6 +432,10 @@
                         <span class="descr"><span lang="it">Cosa fare quando Portage aggiorna GRUB, per il PC con UEFI o BIOS.</span><span lang="en">What to do when Portage updates GRUB, for UEFI or BIOS PCs.</span></span>
                     </a>
                 </nav>
+                <p class="dopo-nota">
+                    <span lang="it">La manutenzione si fa dal terminale, come su ogni Gentoo. Quando sarà pronto potrai anche installare Tentacle, un aiuto facoltativo che ti guida passo passo: non è preinstallato e non lo sarà. <a href="blog/2026-12-21-tentacle-un-aiuto-se-lo-vuoi.html">Cos'è Tentacle</a></span>
+                    <span lang="en">Maintenance is done from the terminal, as on any Gentoo. When it's ready you will also be able to install Tentacle, an optional helper that guides you step by step: it isn't preinstalled and won't be. <a href="blog/2026-12-21-tentacle-un-aiuto-se-lo-vuoi.html">What Tentacle is</a></span>
+                </p>
             </div>
         </section>
 

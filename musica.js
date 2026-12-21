@@ -31,7 +31,7 @@
     document.head.appendChild(stile);
 
     const audio = document.createElement('audio');
-    audio.preload = 'none';
+    audio.preload = 'metadata';                 // solo l'intestazione (pochi KB): il primo tocco parte prima
     audio.src = base + 'musica.mp3';
     const tasto = document.createElement('button');
     tasto.type = 'button';
@@ -41,7 +41,7 @@
     document.body.appendChild(tasto);
     document.body.appendChild(audio);
 
-    let ultimo = 0, intero = false, scaricando = false, salvato = 0;
+    let ultimo = 0, intero = false, scaricando = false, salvato = 0, blobUrl = null, vuole = false, timer = 0;
     const en = () => document.body.classList.contains('en');
 
     function leggi() { try { return JSON.parse(localStorage.getItem(CHIAVE)) || {}; } catch (e) { return {}; } }
@@ -56,26 +56,39 @@
         tasto.title = stato === 'attesa' ? (en() ? 'Music: tap to continue' : 'Musica: tocca per riprendere')
                     : en() ? (on ? 'Music: off' : 'Music: on') : (on ? 'Musica: spegni' : 'Musica: accendi');
     }
+    // Il brano intero si scarica in sottofondo, ma prende il posto dello streaming solo
+    // quando non si sente: a musica spenta, alla fine del brano o se la rete si interrompe.
+    // Cambiarlo mentre suonava faceva incespicare l'avvio (Mex, 21/12).
+    function usaIntero(riparti) {
+        if (intero || !blobUrl) return false;
+        const t = audio.currentTime || ultimo;
+        audio.src = blobUrl;
+        intero = true;
+        audio.addEventListener('loadedmetadata', () => {
+            try { audio.currentTime = t; } catch (e) {}
+            if (riparti) audio.play().catch(() => {});
+        }, { once: true });
+        return true;
+    }
     function scaricaIntero() {
-        if (intero || scaricando || !window.fetch) return;
+        if (intero || blobUrl || scaricando || !window.fetch) return;
         scaricando = true;
         fetch(base + 'musica.mp3').then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(b => {
-            const t = audio.currentTime || ultimo, suonava = !audio.paused;
-            audio.src = URL.createObjectURL(b);
-            intero = true;
-            audio.addEventListener('loadedmetadata', function riprendi() {
-                audio.removeEventListener('loadedmetadata', riprendi);
-                try { audio.currentTime = t; } catch (e) {}
-                if (suonava) audio.play().catch(() => {});
-            });
+            blobUrl = URL.createObjectURL(b);
+            if (audio.paused) usaIntero(vuole);         // spenta, o ferma per la rete: si cambia subito
         }).catch(() => {}).finally(() => { scaricando = false; });
     }
+    function scaricaDopo() {                        // nei primi secondi la banda va tutta allo streaming
+        clearTimeout(timer);
+        timer = setTimeout(scaricaIntero, 12000);
+    }
     function suona(da) {
+        vuole = true;
         if (da > 0) {
             const vai = () => { try { audio.currentTime = da; } catch (e) {} };
             if (audio.readyState >= 1) vai(); else audio.addEventListener('loadedmetadata', vai, { once: true });
         }
-        return audio.play().then(() => { etichetta('on'); salva(true); scaricaIntero(); });
+        return audio.play().then(() => { etichetta('on'); salva(true); scaricaDopo(); });
     }
 
     audio.addEventListener('timeupdate', () => {
@@ -86,16 +99,17 @@
         // Fine vera: si ricomincia dall'inizio. Fine anticipata (rete persa): si riprende da dove era.
         const vera = audio.duration && isFinite(audio.duration) && ultimo >= audio.duration - 2;
         ultimo = vera ? 0 : ultimo;
+        if (usaIntero(true)) return;                // il brano intero è pronto: si riparte da lì
         try { audio.currentTime = ultimo; } catch (e) {}
         audio.play().catch(() => etichetta('off'));
         if (!vera) scaricaIntero();
     });
-    audio.addEventListener('error', () => { if (!intero) scaricaIntero(); });
+    audio.addEventListener('error', () => { if (!intero && !usaIntero(vuole)) scaricaIntero(); });
     window.addEventListener('pagehide', () => { if (!audio.paused) salva(true); });
 
     tasto.addEventListener('click', () => {
         if (audio.paused) { suona(ultimo).catch(() => etichetta('off')); }
-        else { audio.pause(); etichetta('off'); salva(false); }
+        else { vuole = false; audio.pause(); etichetta('off'); salva(false); usaIntero(false); }
     });
 
 
