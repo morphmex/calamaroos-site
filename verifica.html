@@ -213,8 +213,8 @@
                     <span class="lang-en">From your edition's folder on <a href="https://sourceforge.net/projects/calamaroos/files/" target="_blank" rel="noopener">SourceForge</a>, download into the same folder: the ISO, the <code>.iso.sha256</code> file, the <code>.iso.sha256.asc</code> signature (classic) and the <code>.iso.sha256.sig</code> signature (post-quantum). The two public keys are on the main files page: <a href="https://sourceforge.net/projects/calamaroos/files/calamaroos-chiave-classica.asc/download" target="_blank" rel="noopener"><code>calamaroos-chiave-classica.asc</code></a> and <a href="https://sourceforge.net/projects/calamaroos/files/calamaroos-chiave-pqc.asc/download" target="_blank" rel="noopener"><code>calamaroos-chiave-pqc.asc</code></a>.</span>
                 </p>
                 <p class="step-desc">
-                    <span class="lang-it">Negli esempi uso <code>CalamaroOS-LXDE-openrc-20261217-1813.iso</code>: sostituiscilo con il nome della ISO che hai scaricato.</span>
-                    <span class="lang-en">The examples use <code>CalamaroOS-LXDE-openrc-20261217-1813.iso</code>: replace it with the name of the ISO you downloaded.</span>
+                    <span class="lang-it">Negli esempi uso <code>CalamaroOS-LXDE-openrc-20261222-1836.iso</code>: sostituiscilo con il nome della ISO che hai scaricato.</span>
+                    <span class="lang-en">The examples use <code>CalamaroOS-LXDE-openrc-20261222-1836.iso</code>: replace it with the name of the ISO you downloaded.</span>
                 </p>
             </div>
 
@@ -231,8 +231,8 @@
                     <span class="lang-it">Dimostra che il download è integro. Deve rispondere <code>OK</code>.</span>
                     <span class="lang-en">Proves the download is intact. It must answer <code>OK</code>.</span>
                 </p>
-                <div class="code-block"><span class="cmd-prompt">$ </span>sha256sum -c CalamaroOS-LXDE-openrc-20261217-1813.iso.sha256
-<span class="cmd-comment">CalamaroOS-LXDE-openrc-20261217-1813.iso: OK</span></div>
+                <div class="code-block"><span class="cmd-prompt">$ </span>sha256sum -c CalamaroOS-LXDE-openrc-20261222-1836.iso.sha256
+<span class="cmd-comment">CalamaroOS-LXDE-openrc-20261222-1836.iso: OK</span></div>
             </div>
 
             <!-- STEP 3 -->
@@ -250,7 +250,7 @@
                 </p>
                 <div class="code-block"><span class="cmd-prompt">$ </span>gpg --import calamaroos-chiave-classica.asc
 <span class="cmd-prompt">$ </span>gpg --fingerprint A4ED0261F8CAE27537018E0ED1D30A71460A0D8A
-<span class="cmd-prompt">$ </span>gpg --verify CalamaroOS-LXDE-openrc-20261217-1813.iso.sha256.asc CalamaroOS-LXDE-openrc-20261217-1813.iso.sha256</div>
+<span class="cmd-prompt">$ </span>gpg --verify CalamaroOS-LXDE-openrc-20261222-1836.iso.sha256.asc CalamaroOS-LXDE-openrc-20261222-1836.iso.sha256</div>
                 <p class="step-desc">
                     <span class="lang-it">Il risultato deve contenere <code>Firma valida da "CalamaroOS firma ISO"</code> (in inglese <code>Good signature</code>).</span>
                     <span class="lang-en">The output must contain <code>Good signature from "CalamaroOS firma ISO"</code>.</span>
@@ -277,7 +277,7 @@
                     <span class="lang-it">Questa firma resiste anche ai futuri computer quantistici. Serve <code>sq</code> versione 1.5 o più recente, compilato con il backend OpenSSL 3.5 o più recente: controllalo con <code>sq version</code>. gpg non la può leggere.</span>
                     <span class="lang-en">This signature also withstands future quantum computers. You need <code>sq</code> 1.5 or newer, built with the OpenSSL 3.5 (or newer) backend: check with <code>sq version</code>. gpg cannot read it.</span>
                 </p>
-                <div class="code-block"><span class="cmd-prompt">$ </span>sq verify --signer-file calamaroos-chiave-pqc.asc --signature-file=CalamaroOS-LXDE-openrc-20261217-1813.iso.sha256.sig CalamaroOS-LXDE-openrc-20261217-1813.iso.sha256</div>
+                <div class="code-block"><span class="cmd-prompt">$ </span>sq verify --signer-file calamaroos-chiave-pqc.asc --signature-file=CalamaroOS-LXDE-openrc-20261222-1836.iso.sha256.sig CalamaroOS-LXDE-openrc-20261222-1836.iso.sha256</div>
                 <p class="step-desc">
                     <span class="lang-it">Il risultato deve dire <code>1 authenticated signature</code>, con l'impronta <strong>A427 9730 … 075F 253D</strong>.</span>
                     <span class="lang-en">The output must say <code>1 authenticated signature</code>, with fingerprint <strong>A427 9730 … 075F 253D</strong>.</span>
