@@ -163,9 +163,12 @@
             .scelte-desktop { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .scelte-desktop .scelta label { padding: 14px 12px; }
             .scelte-desktop .scelta-breve { display: none !important; }
-            .scelte-desktop .scelta-nome { font-size: 1.05rem; }
+            .scelte-desktop .scelta-nome { font-size: 1rem; }
+            .scelte-desktop .scelta-testa { gap: 7px; }
+            .scelte-desktop .scelta-icona { font-size: 1.3rem; }
             .scelte-desktop .scelta-segno { width: 18px; height: 18px; }
         }
+        @media (max-width: 385px) { .scelte-desktop .scelta-icona { display: none; } }   /* telefoni stretti: il nome intero conta più dell'icona */
         .scelte-avvio { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
         .scelta { position: relative; min-width: 0; }
         .scelta-testa > * { min-width: 0; }
@@ -219,6 +222,13 @@
         .password { display: flex; gap: 12px; align-items: center; margin-top: 18px; color: var(--nebbia); font-size: 0.97rem; }
         .password code { font-family: ui-monospace, 'DejaVu Sans Mono', monospace; color: var(--faro); background: rgba(242,196,107,0.1); padding: 2px 8px; border-radius: 6px; font-size: 0.95rem; }
         .password strong { color: var(--spuma); }
+        .attivita { margin-top: 44px; max-width: 640px; }
+        .attivita ol { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--linea); }
+        .attivita li { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 16px; padding: 11px 0; border-bottom: 1px solid var(--linea); }
+        .attivita strong { color: var(--spuma); font-weight: 700; }
+        .attivita time { color: var(--nebbia); font-size: 0.95rem; text-align: right; }
+        .attivita p { margin-top: 14px; }
+        .attivita p a { color: var(--calamaro); text-underline-offset: 3px; }
 
         /* ───────── Dopo il download ───────── */
         .dopo { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); border-top: 1px solid var(--linea); }
@@ -416,6 +426,12 @@
                         <span lang="en">Before booting the ISO, turn off <strong>Secure Boot</strong> in your PC's firmware. If you have Windows with BitLocker, keep your recovery key at hand: it may ask for it at the next start.</span>
                     </span>
                 </p>
+
+                <div class="attivita" id="attivita">
+                    <h3><span lang="it">Attività del progetto</span><span lang="en">Project activity</span></h3>
+                    <ol id="ultimeUscite"></ol>
+                    <p><a href="https://sourceforge.net/p/calamaroos/activity/" target="_blank" rel="noopener"><span lang="it">Tutte le uscite su SourceForge</span><span lang="en">All releases on SourceForge</span></a></p>
+                </div>
             </div>
         </section>
 
@@ -708,6 +724,12 @@ const EDITIONS = [
         if (ultima) document.getElementById('ultimaUscita').innerHTML =
             bi(`Ultima uscita: <strong>${esc(ultima.nome)} ${ultima.avvio}</strong>, ${fmtIt(ultima.data)}`,
                `Latest release: <strong>${esc(ultima.nome)} ${ultima.avvio}</strong>, ${fmtEn(ultima.data)}`);
+
+        /* ---- Attività del progetto: le ultime quattro uscite (dai dati EDITIONS, si aggiorna da sola) ---- */
+        document.getElementById('ultimeUscite').innerHTML = EDITIONS
+            .flatMap(e => ['openrc', 'systemd'].filter(k => e[k]).map(k => ({ data: e[k], nome: e.name, avvio: NOMI_AVVIO[k] })))
+            .sort((x, y) => y.data.localeCompare(x.data)).slice(0, 4)
+            .map(u => `<li><strong>${esc(u.nome)} ${u.avvio}</strong><time datetime="${u.data}">${bi(fmtIt(u.data), fmtEn(u.data))}</time></li>`).join('');
 
         /* ---- Passo 1: le tessere dei desktop ---- */
         const scelteDesktop = document.getElementById('scelteDesktop');
