@@ -222,13 +222,17 @@
         .password { display: flex; gap: 12px; align-items: center; margin-top: 18px; color: var(--nebbia); font-size: 0.97rem; }
         .password code { font-family: ui-monospace, 'DejaVu Sans Mono', monospace; color: var(--faro); background: rgba(242,196,107,0.1); padding: 2px 8px; border-radius: 6px; font-size: 0.95rem; }
         .password strong { color: var(--spuma); }
-        .attivita { margin-top: 44px; max-width: 640px; }
-        .attivita ol { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--linea); }
-        .attivita li { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 16px; padding: 11px 0; border-bottom: 1px solid var(--linea); }
-        .attivita strong { color: var(--spuma); font-weight: 700; }
-        .attivita time { color: var(--nebbia); font-size: 0.95rem; text-align: right; }
-        .attivita p { margin-top: 14px; }
-        .attivita p a { color: var(--calamaro); text-underline-offset: 3px; }
+        .attivita { margin-top: 30px; max-width: 820px; }
+        .attivita-titolo { font-size: 1.15rem; }
+        .attivita ol { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 20px; }
+        .attivita li { border-top: 1px solid rgba(230,242,240,0.35); padding: 10px 0; }
+        .attivita strong { display: block; color: var(--spuma); font-weight: 700; }
+        .attivita time { color: var(--nebbia); font-size: 0.95rem; }
+        .stato a { color: var(--calamaro); text-underline-offset: 3px; }
+        @media (max-width: 700px) {
+            .attivita ol { grid-template-columns: 1fr; }
+            .attivita li { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 7px 0; }
+        }
 
         /* ───────── Dopo il download ───────── */
         .dopo { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); border-top: 1px solid var(--linea); }
@@ -347,8 +351,12 @@
                     <a class="tasto-grande tasto-secondario" href="#dentro"><span lang="it">Cosa c'è dentro</span><span lang="en">What's inside</span></a>
                     <a class="tasto-grande tasto-dona" href="#sostieni"><span lang="it">Dona</span><span lang="en">Donate</span></a>
                 </div>
+                <div class="attivita" id="attivita">
+                    <h2 class="attivita-titolo"><span class="punto-faro" aria-hidden="true"></span><span lang="it">Attività del progetto</span><span lang="en">Project activity</span></h2>
+                    <ol id="ultimeUscite"></ol>
+                </div>
                 <p class="stato">
-                    <span><span class="punto-faro" aria-hidden="true"></span><span id="ultimaUscita"></span></span>
+                    <span><a href="https://sourceforge.net/p/calamaroos/activity/" target="_blank" rel="noopener"><span lang="it">Tutte le uscite su SourceForge</span><span lang="en">All releases on SourceForge</span></a></span>
                     <span><span lang="it">Sviluppato a Livorno, Italia</span><span lang="en">Developed in Livorno, Italy</span></span>
                 </p>
             </div>
@@ -426,12 +434,6 @@
                         <span lang="en">Before booting the ISO, turn off <strong>Secure Boot</strong> in your PC's firmware. If you have Windows with BitLocker, keep your recovery key at hand: it may ask for it at the next start.</span>
                     </span>
                 </p>
-
-                <div class="attivita" id="attivita">
-                    <h3><span lang="it">Attività del progetto</span><span lang="en">Project activity</span></h3>
-                    <ol id="ultimeUscite"></ol>
-                    <p><a href="https://sourceforge.net/p/calamaroos/activity/" target="_blank" rel="noopener"><span lang="it">Tutte le uscite su SourceForge</span><span lang="en">All releases on SourceForge</span></a></p>
-                </div>
             </div>
         </section>
 
@@ -717,13 +719,6 @@ const EDITIONS = [
         try { lin = localStorage.getItem('calamaroos-lingua') || 'it'; } catch (e) {}
         lingua(lin);
         document.getElementById('lingua').addEventListener('click', () => lingua(corpo.classList.contains('en') ? 'it' : 'en'));
-
-        /* ---- Ultima uscita (dai dati EDITIONS) ---- */
-        let ultima = null;
-        EDITIONS.forEach(e => ['systemd', 'openrc'].forEach(k => { if (e[k] && (!ultima || e[k] > ultima.data)) ultima = { data: e[k], nome: e.name, avvio: NOMI_AVVIO[k] }; }));
-        if (ultima) document.getElementById('ultimaUscita').innerHTML =
-            bi(`Ultima uscita: <strong>${esc(ultima.nome)} ${ultima.avvio}</strong>, ${fmtIt(ultima.data)}`,
-               `Latest release: <strong>${esc(ultima.nome)} ${ultima.avvio}</strong>, ${fmtEn(ultima.data)}`);
 
         /* ---- Attività del progetto: le ultime quattro uscite (dai dati EDITIONS, si aggiorna da sola) ---- */
         document.getElementById('ultimeUscite').innerHTML = EDITIONS
