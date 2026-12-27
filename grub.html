@@ -171,6 +171,8 @@
         .download-btn:hover { background: #1ec8c0; color: #fff; }
         .guide-subtitle { color: #8ef0e4; font-size: 1.25rem; font-weight: 800; margin: 0 0 18px; text-align: center; }
         .intro-box p + p { margin-top: 10px; }
+        .nota-sito { color: #c8d0dc; font-size: 0.97rem; line-height: 1.75; margin-top: 8px; }
+        .nota-sito code { background: rgba(0,0,0,0.4); padding: 1px 7px; border-radius: 5px; color: #8ef0e4; }
         .after-steps { margin-top: 24px; display: flex; flex-direction: column; gap: 14px; }
         .after-steps .step-desc { margin: 0; }
         .help-line { text-align: center; color: #c8d0dc; margin-top: 26px; font-size: 0.98rem; }
@@ -263,6 +265,7 @@ sudo grub-mkconfig -o /boot/grub/grub.cfg</div>
                 <div class="warning-box"><span class="warn-icon">!</span><p>Da non fare: usare <code>--removable</code> da solo; scrivere a mano una cartella diversa da quella che dà <code>findmnt</code>; in BIOS, con più sistemi sullo stesso disco, ricorda che <code>grub-install</code> sostituisce il GRUB dell'altro.</p></div>
                 <p class="help-line">Per chiedere aiuto: <a href="mailto:resorno@gmail.com">resorno@gmail.com</a></p>
             </div>
+            <div class="intro-box" style="margin-top:34px;"><h3>Rivedere tutte le righe all'avvio</h3><div class="nota-sito">Con LXQt systemd del 27/12/2026 e le ISO systemd successive l'avvio mostra i messaggi solo se qualcosa non va. Per vederli tutti, nel menu di GRUB premi <code>e</code>, togli <code>quiet systemd.show_status=auto</code> dalla riga che comincia con <code>linux</code> e premi <code>Ctrl+X</code>. Vale solo per quell'avvio. In Safe Mode si vedono già.</div></div>
         </div>
 
         <div class="lang-en">
@@ -317,6 +320,7 @@ sudo grub-mkconfig -o /boot/grub/grub.cfg</div>
                 <div class="warning-box"><span class="warn-icon">!</span><p>Do not: use <code>--removable</code> on its own; type by hand a folder other than the one <code>findmnt</code> gives; in BIOS with several systems on the same disk, remember that <code>grub-install</code> replaces the other system's GRUB.</p></div>
                 <p class="help-line">To ask for help: <a href="mailto:resorno@gmail.com">resorno@gmail.com</a></p>
             </div>
+            <div class="intro-box" style="margin-top:34px;"><h3>Seeing every line at boot</h3><div class="nota-sito">With LXQt systemd of December 27, 2026 and later systemd ISOs, boot messages appear only if something goes wrong. To see them all, press <code>e</code> in the GRUB menu, remove <code>quiet systemd.show_status=auto</code> from the line starting with <code>linux</code> and press <code>Ctrl+X</code>. It applies to that boot only. Safe Mode already shows them.</div></div>
         </div>
 
     </main>
