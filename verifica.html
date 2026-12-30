@@ -291,6 +291,29 @@
                 </div>
             </div>
 
+            <!-- TENTACLE -->
+            <div class="step" id="tentacle">
+                <div class="step-header">
+                    <div class="step-number">🐙</div>
+                    <div class="step-title">
+                        <span class="lang-it">Hai scaricato Tentacle?</span>
+                        <span class="lang-en">Did you download Tentacle?</span>
+                    </div>
+                </div>
+                <p class="step-desc">
+                    <span class="lang-it">Tentacle 0.7 ha le stesse due firme delle ISO, sul suo file <code>.sha256</code>. Estrai <code>tentacle-0.7-sviluppo-firmato.zip</code>, metti nella stessa cartella le due chiavi pubbliche del passo 1 e controllane le impronte come sopra. Poi:</span>
+                    <span class="lang-en">Tentacle 0.7 has the same two signatures as the ISOs, on its <code>.sha256</code> file. Extract <code>tentacle-0.7-sviluppo-firmato.zip</code>, put the two public keys from step 1 in the same folder and check their fingerprints as above. Then:</span>
+                </p>
+                <div class="code-block"><span class="cmd-prompt">$ </span>sha256sum -c tentacle-0.7-sviluppo.zip.sha256
+<span class="cmd-prompt">$ </span>gpg --import calamaroos-chiave-classica.asc
+<span class="cmd-prompt">$ </span>gpg --verify tentacle-0.7-sviluppo.zip.sha256.asc tentacle-0.7-sviluppo.zip.sha256
+<span class="cmd-prompt">$ </span>sq verify --signer-file calamaroos-chiave-pqc.asc --signature-file=tentacle-0.7-sviluppo.zip.sha256.sig tentacle-0.7-sviluppo.zip.sha256</div>
+                <p class="step-desc">
+                    <span class="lang-it">I risultati devono essere gli stessi delle ISO: <code>OK</code>, firma valida e, con <code>sq</code> (facoltativo), <code>1 authenticated signature</code>. Se un controllo fallisce, non usarlo.</span>
+                    <span class="lang-en">The results must be the same as for the ISOs: <code>OK</code>, a good signature and, with <code>sq</code> (optional), <code>1 authenticated signature</code>. If any check fails, do not use it.</span>
+                </p>
+            </div>
+
         </div>
     </main>
     <footer>

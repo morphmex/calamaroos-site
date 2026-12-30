@@ -458,8 +458,8 @@
                     </a>
                 </nav>
                 <p class="dopo-nota">
-                    <span lang="it">La manutenzione si fa dal terminale, come su ogni Gentoo. Quando sarà pronto potrai anche installare Tentacle, un aiuto facoltativo che ti guida passo passo: non è preinstallato e non lo sarà. <a href="blog/2026-12-21-tentacle-un-aiuto-se-lo-vuoi.html">Cos'è Tentacle</a></span>
-                    <span lang="en">Maintenance is done from the terminal, as on any Gentoo. When it's ready you will also be able to install Tentacle, an optional helper that guides you step by step: it isn't preinstalled and won't be. <a href="blog/2026-12-21-tentacle-un-aiuto-se-lo-vuoi.html">What Tentacle is</a></span>
+                    <span lang="it">La manutenzione si fa dal terminale, come su ogni Gentoo. Se vuoi, puoi provare Tentacle, un aiuto facoltativo che ti guida passo passo: è una versione in sviluppo, da usare con cautela, e non è preinstallato. <a href="blog/2026-12-30-tentacle-07-in-sviluppo.html">Tentacle 0.7</a></span>
+                    <span lang="en">Maintenance is done from the terminal, as on any Gentoo. If you like, you can try Tentacle, an optional helper that guides you step by step: it is a development version, to be used with care, and it isn't preinstalled. <a href="blog/2026-12-30-tentacle-07-in-sviluppo.html">Tentacle 0.7</a></span>
                 </p>
             </div>
         </section>
@@ -724,10 +724,12 @@ const EDITIONS = [
         document.getElementById('lingua').addEventListener('click', () => lingua(corpo.classList.contains('en') ? 'it' : 'en'));
 
         /* ---- Attività del progetto: le ultime quattro uscite (dai dati EDITIONS, si aggiorna da sola) ---- */
-        document.getElementById('ultimeUscite').innerHTML = EDITIONS
-            .flatMap(e => ['openrc', 'systemd'].filter(k => e[k]).map(k => ({ data: e[k], nome: e.name, avvio: NOMI_AVVIO[k] })))
+        /* Uscite che non sono ISO: a parità di data stanno davanti */
+        const ALTRE_USCITE = [{ data: '2026-12-30', it: 'Tentacle 0.7 (in sviluppo)', en: 'Tentacle 0.7 (development)', link: 'blog/2026-12-30-tentacle-07-in-sviluppo.html' }];
+        document.getElementById('ultimeUscite').innerHTML = ALTRE_USCITE.concat(EDITIONS
+            .flatMap(e => ['openrc', 'systemd'].filter(k => e[k]).map(k => ({ data: e[k], nome: e.name, avvio: NOMI_AVVIO[k] }))))
             .sort((x, y) => y.data.localeCompare(x.data)).slice(0, 4)
-            .map(u => `<li><strong>${esc(u.nome)} ${u.avvio}</strong><time datetime="${u.data}">${bi(fmtIt(u.data), fmtEn(u.data))}</time></li>`).join('');
+            .map(u => `<li><strong>${u.link ? `<a href="${u.link}">${bi(esc(u.it), esc(u.en))}</a>` : `${esc(u.nome)} ${u.avvio}`}</strong><time datetime="${u.data}">${bi(fmtIt(u.data), fmtEn(u.data))}</time></li>`).join('');
 
         /* ---- Passo 1: le tessere dei desktop ---- */
         const scelteDesktop = document.getElementById('scelteDesktop');
