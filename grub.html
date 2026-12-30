@@ -265,7 +265,7 @@ sudo grub-mkconfig -o /boot/grub/grub.cfg</div>
                 <div class="warning-box"><span class="warn-icon">!</span><p>Da non fare: usare <code>--removable</code> da solo; scrivere a mano una cartella diversa da quella che dà <code>findmnt</code>; in BIOS, con più sistemi sullo stesso disco, ricorda che <code>grub-install</code> sostituisce il GRUB dell'altro.</p></div>
                 <p class="help-line">Per chiedere aiuto: <a href="mailto:resorno@gmail.com">resorno@gmail.com</a></p>
             </div>
-            <div class="intro-box" style="margin-top:34px;"><h3>Rivedere tutte le righe all'avvio</h3><div class="nota-sito">Con LXQt systemd del 27/12/2026 e le ISO systemd successive l'avvio mostra i messaggi solo se qualcosa non va. Per vederli tutti, nel menu di GRUB premi <code>e</code>, togli <code>quiet systemd.show_status=auto</code> dalla riga che comincia con <code>linux</code> e premi <code>Ctrl+X</code>. Vale solo per quell'avvio. In Safe Mode si vedono già.</div></div>
+            <div class="intro-box" style="margin-top:34px;"><h3>Rivedere tutte le righe all'avvio</h3><div class="nota-sito">Con LXQt systemd del 27/12/2026 e le ISO systemd successive l'avvio mostra i messaggi solo se qualcosa non va. Per vederli tutti, nel menu di GRUB premi <code>e</code>, togli <code>quiet systemd.show_status=auto</code> dalla riga che comincia con <code>linux</code> e premi <code>Ctrl+X</code>. Con Plasma OpenRC del 30/12/2026 è uguale, ma le voci da togliere sono <code>quiet</code> e <code>EINFO_QUIET=yes</code>. Vale solo per quell'avvio. In Safe Mode si vedono già.</div></div>
         </div>
 
         <div class="lang-en">
@@ -320,7 +320,7 @@ sudo grub-mkconfig -o /boot/grub/grub.cfg</div>
                 <div class="warning-box"><span class="warn-icon">!</span><p>Do not: use <code>--removable</code> on its own; type by hand a folder other than the one <code>findmnt</code> gives; in BIOS with several systems on the same disk, remember that <code>grub-install</code> replaces the other system's GRUB.</p></div>
                 <p class="help-line">To ask for help: <a href="mailto:resorno@gmail.com">resorno@gmail.com</a></p>
             </div>
-            <div class="intro-box" style="margin-top:34px;"><h3>Seeing every line at boot</h3><div class="nota-sito">With LXQt systemd of December 27, 2026 and later systemd ISOs, boot messages appear only if something goes wrong. To see them all, press <code>e</code> in the GRUB menu, remove <code>quiet systemd.show_status=auto</code> from the line starting with <code>linux</code> and press <code>Ctrl+X</code>. It applies to that boot only. Safe Mode already shows them.</div></div>
+            <div class="intro-box" style="margin-top:34px;"><h3>Seeing every line at boot</h3><div class="nota-sito">With LXQt systemd of December 27, 2026 and later systemd ISOs, boot messages appear only if something goes wrong. To see them all, press <code>e</code> in the GRUB menu, remove <code>quiet systemd.show_status=auto</code> from the line starting with <code>linux</code> and press <code>Ctrl+X</code>. With Plasma OpenRC of December 30, 2026 it works the same way, but the entries to remove are <code>quiet</code> and <code>EINFO_QUIET=yes</code>. It applies to that boot only. Safe Mode already shows them.</div></div>
         </div>
 
     </main>
